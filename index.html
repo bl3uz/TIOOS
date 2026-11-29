@@ -84,11 +84,7 @@
       --blur: 0px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       height: 100%;
@@ -102,13 +98,12 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Custom tight scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border); }
     ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
-    button, input, textarea, select {
+    button, input, textarea {
       font-family: inherit;
       font-size: inherit;
       color: inherit;
@@ -116,10 +111,7 @@
       border: none;
       outline: none;
     }
-
-    button {
-      cursor: pointer;
-    }
+    button { cursor: pointer; }
 
     .app-shell {
       display: grid;
@@ -129,7 +121,7 @@
       gap: 8px;
     }
 
-    /* TOP BAR (Waybar / Polybar style) */
+    /* TOP BAR */
     .topbar {
       display: flex;
       align-items: center;
@@ -162,22 +154,9 @@
       transition: background 120ms ease, color 120ms ease;
       white-space: nowrap;
     }
-
-    .ws-pill:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-    }
-
-    .ws-pill.active {
-      background: var(--accent);
-      color: var(--accent-fg);
-      font-weight: 600;
-    }
-
-    .ws-num {
-      opacity: 0.65;
-      font-size: 11px;
-    }
+    .ws-pill:hover { background: var(--surface-hover); color: var(--text); }
+    .ws-pill.active { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+    .ws-num { opacity: 0.65; font-size: 11px; }
 
     .bar-center {
       flex: 1;
@@ -202,10 +181,7 @@
       background: var(--text-dim);
       flex-shrink: 0;
     }
-    .dot.live {
-      background: var(--ok);
-      box-shadow: 0 0 6px var(--ok);
-    }
+    .dot.live { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
 
     .mini-track-text {
       white-space: nowrap;
@@ -225,18 +201,10 @@
       font-size: 12px;
       white-space: nowrap;
     }
+    .bar-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .bar-btn strong { color: var(--text); font-weight: 600; }
 
-    .bar-btn:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-    }
-
-    .bar-btn strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    /* MAIN WORKSPACE GRID */
+    /* WORKSPACE */
     .workspace-frame {
       display: grid;
       grid-template-columns: 230px 1fr;
@@ -244,7 +212,6 @@
       min-height: 0;
     }
 
-    /* SIDEBAR TREE (ascii.rest + Quickshell style) */
     .sidebar {
       background: var(--surface);
       backdrop-filter: blur(var(--blur));
@@ -263,12 +230,7 @@
       padding: 8px 10px;
       border-bottom: 1px solid var(--border);
     }
-
-    .sidebar-search input {
-      width: 100%;
-      font-size: 12px;
-      color: var(--text);
-    }
+    .sidebar-search input { width: 100%; font-size: 12px; color: var(--text); }
     .sidebar-search input::placeholder { color: var(--text-dim); }
 
     .kbd {
@@ -280,15 +242,8 @@
       flex-shrink: 0;
     }
 
-    .sidebar-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 8px;
-    }
-
-    .tree-section {
-      margin-bottom: 14px;
-    }
+    .sidebar-scroll { flex: 1; overflow-y: auto; padding: 8px; }
+    .tree-section { margin-bottom: 14px; }
 
     .tree-heading {
       display: flex;
@@ -296,7 +251,6 @@
       justify-content: space-between;
       font-size: 11px;
       color: var(--text-dim);
-      text-transform: lowercase;
       padding: 2px 6px 4px;
       letter-spacing: 0.04em;
     }
@@ -313,26 +267,10 @@
       text-align: left;
       gap: 6px;
     }
-
-    .tree-item:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-    }
-
-    .tree-item.active {
-      background: var(--accent);
-      color: var(--accent-fg);
-      font-weight: 600;
-    }
-
-    .tree-item.hidden-by-filter {
-      display: none;
-    }
-
-    .tree-tag {
-      font-size: 10px;
-      opacity: 0.7;
-    }
+    .tree-item:hover { background: var(--surface-hover); color: var(--text); }
+    .tree-item.active { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+    .tree-item.hidden-by-filter { display: none; }
+    .tree-tag { font-size: 10px; opacity: 0.7; }
 
     .sidebar-footer {
       border-top: 1px solid var(--border);
@@ -344,24 +282,9 @@
       gap: 4px;
     }
 
-    /* MAIN VIEWPORT */
-    .main-pane {
-      min-width: 0;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .view {
-      display: none;
-      flex: 1;
-      min-height: 0;
-      gap: 8px;
-    }
-
-    .view.active {
-      display: grid;
-    }
+    .main-pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+    .view { display: none; flex: 1; min-height: 0; gap: 8px; }
+    .view.active { display: grid; }
 
     .panel {
       background: var(--surface);
@@ -374,10 +297,7 @@
       min-height: 0;
       overflow: hidden;
     }
-
-    .panel.focused {
-      border-color: var(--border-active);
-    }
+    .panel.focused { border-color: var(--border-active); }
 
     .panel-header {
       display: flex;
@@ -402,12 +322,7 @@
       text-overflow: ellipsis;
     }
 
-    .panel-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .panel-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .t-btn {
       padding: 2px 8px;
@@ -418,12 +333,7 @@
       background: var(--surface);
       white-space: nowrap;
     }
-
-    .t-btn:hover {
-      border-color: var(--border-active);
-      color: var(--text);
-    }
-
+    .t-btn:hover { border-color: var(--border-active); color: var(--text); }
     .t-btn.primary {
       background: var(--accent);
       color: var(--accent-fg);
@@ -433,8 +343,8 @@
 
     /* VIEW 1: SHELL */
     #view-shell {
-      grid-template-columns: 1.4fr 1fr;
-      grid-template-rows: 1fr 220px;
+      grid-template-columns: 1.35fr 1fr;
+      grid-template-rows: 1fr 230px;
     }
 
     .term-output {
@@ -446,7 +356,6 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
-
     .term-line { margin-bottom: 4px; }
     .term-cmd { color: var(--text); font-weight: 600; }
     .term-muted { color: var(--text-muted); }
@@ -461,18 +370,8 @@
       border-top: 1px solid var(--border);
       background: var(--surface-2);
     }
-
-    .prompt-prefix {
-      color: var(--highlight);
-      font-weight: 600;
-      white-space: nowrap;
-      font-size: 12px;
-    }
-
-    .term-input-row input {
-      flex: 1;
-      font-size: 12.5px;
-    }
+    .prompt-prefix { color: var(--highlight); font-weight: 600; white-space: nowrap; font-size: 12px; }
+    .term-input-row input { flex: 1; font-size: 12.5px; }
 
     .neofetch-box {
       padding: 12px;
@@ -483,62 +382,36 @@
       overflow-y: auto;
       font-size: 12px;
     }
-
     .ascii-logo {
       color: var(--highlight);
-      line-height: 1.25;
+      line-height: 1.22;
       font-size: 11px;
       white-space: pre;
       user-select: none;
     }
-
-    .sys-kv {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .sys-kv { display: flex; flex-direction: column; gap: 3px; }
     .sys-kv span.k { color: var(--highlight); font-weight: 600; }
-    .swatches {
-      display: flex;
-      gap: 4px;
-      margin-top: 8px;
-    }
-    .swatch {
-      width: 14px;
-      height: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .mini-ascii-wrap {
-      grid-column: 1 / -1;
-    }
+    .swatches { display: flex; gap: 4px; margin-top: 8px; }
+    .swatch { width: 14px; height: 14px; border: 1px solid var(--border); }
 
     .canvas-host {
       flex: 1;
       position: relative;
       overflow: hidden;
-      background: #060608;
+      background: #07080b;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      align-items: stretch;
+      justify-content: stretch;
     }
+    [data-theme="paper"] .canvas-host { background: #14120e; }
 
-    [data-theme="paper"] .canvas-host {
-      background: #211d16;
-    }
+    canvas.ascii-canvas { display: block; width: 100%; height: 100%; }
 
-    canvas.ascii-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* VIEW 2: GITHUB BROWSER */
+    /* VIEW 2: GITHUB */
     #view-github {
       grid-template-columns: 320px 1fr;
       grid-template-rows: auto 1fr;
     }
-
     .gh-toolbar {
       grid-column: 1 / -1;
       display: flex;
@@ -550,7 +423,6 @@
       border-radius: var(--radius);
       flex-wrap: wrap;
     }
-
     .gh-input {
       flex: 1;
       min-width: 200px;
@@ -562,12 +434,7 @@
     }
     .gh-input:focus { border-color: var(--border-active); }
 
-    .gh-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 6px;
-    }
-
+    .gh-list { flex: 1; overflow-y: auto; padding: 6px; }
     .gh-row {
       width: 100%;
       display: flex;
@@ -582,87 +449,33 @@
     }
     .gh-row:hover { background: var(--surface-hover); color: var(--text); }
     .gh-row.active { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+    .gh-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .gh-meta { font-size: 11px; opacity: 0.75; white-space: nowrap; }
 
-    .gh-row-name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .gh-meta {
-      font-size: 11px;
-      opacity: 0.75;
-      white-space: nowrap;
-    }
-
-    .code-viewer {
-      flex: 1;
-      overflow: auto;
-      padding: 10px 0;
-      font-size: 12px;
-      line-height: 1.55;
-    }
-
-    .code-line {
-      display: grid;
-      grid-template-columns: 48px 1fr;
-      padding: 0 12px 0 0;
-    }
+    .code-viewer { flex: 1; overflow: auto; padding: 10px 0; font-size: 12px; line-height: 1.55; }
+    .code-line { display: grid; grid-template-columns: 48px 1fr; padding: 0 12px 0 0; }
     .code-line:hover { background: var(--surface-hover); }
-    .ln {
-      text-align: right;
-      padding-right: 12px;
-      color: var(--text-dim);
-      user-select: none;
-    }
-    .lc {
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+    .ln { text-align: right; padding-right: 12px; color: var(--text-dim); user-select: none; }
+    .lc { white-space: pre-wrap; word-break: break-word; }
 
-    /* VIEW 3: AUDIO + CAVA */
+    /* VIEW 3: AUDIO */
     #view-audio {
       grid-template-columns: 320px 1fr;
       grid-template-rows: 1fr;
     }
-
-    .media-card {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      overflow-y: auto;
-    }
-
+    .media-card { padding: 14px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
     .cover-art {
       width: 100%;
-      aspect-ratio: 1 / 1;
-      max-height: 210px;
+      aspect-ratio: 16 / 10;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: var(--surface-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
+      background: #08090c;
       overflow: hidden;
+      position: relative;
     }
+    canvas#cover-canvas { width: 100%; height: 100%; display: block; }
 
-    .cover-ascii {
-      font-size: 10px;
-      line-height: 1.15;
-      color: var(--text-muted);
-      white-space: pre;
-      text-align: center;
-    }
-
-    .media-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
+    .media-controls { display: flex; align-items: center; justify-content: center; gap: 10px; }
     .ctrl-btn {
       width: 34px;
       height: 34px;
@@ -683,19 +496,8 @@
       font-weight: 700;
     }
 
-    .range-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
+    .range-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-muted); }
+    input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
 
     .track-list {
       border-top: 1px solid var(--border);
@@ -705,25 +507,14 @@
       gap: 4px;
     }
 
-    .viz-stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    canvas#viz-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .viz-stage { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    canvas#viz-canvas { width: 100%; height: 100%; display: block; }
 
     /* VIEW 4: ASCII STUDIO */
     #view-ascii {
       grid-template-columns: 1fr;
       grid-template-rows: auto 1fr;
     }
-
     .studio-bar {
       display: flex;
       align-items: center;
@@ -735,20 +526,10 @@
       border-radius: var(--radius);
       flex-wrap: wrap;
     }
+    .studio-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .studio-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* VIEW 5: NOTES (nvim style) */
-    #view-notes {
-      grid-template-columns: 1fr;
-      grid-template-rows: 1fr;
-    }
-
+    /* VIEW 5: NOTES */
+    #view-notes { grid-template-columns: 1fr; grid-template-rows: 1fr; }
     .editor-wrap {
       flex: 1;
       display: grid;
@@ -756,7 +537,6 @@
       min-height: 0;
       overflow: hidden;
     }
-
     .editor-gutter {
       background: var(--surface-2);
       border-right: 1px solid var(--border);
@@ -768,7 +548,6 @@
       overflow: hidden;
       user-select: none;
     }
-
     .editor-textarea {
       width: 100%;
       height: 100%;
@@ -779,7 +558,6 @@
       color: var(--text);
       overflow-y: auto;
     }
-
     .nvim-statusline {
       display: flex;
       align-items: center;
@@ -790,7 +568,6 @@
       font-size: 11px;
       color: var(--text-muted);
     }
-
     .mode-badge {
       background: var(--accent);
       color: var(--accent-fg);
@@ -799,7 +576,7 @@
       margin-right: 8px;
     }
 
-    /* FOOTER BAR */
+    /* FOOTER */
     .footer-bar {
       display: flex;
       align-items: center;
@@ -812,16 +589,9 @@
       color: var(--text-muted);
       gap: 12px;
     }
+    .footer-hints { display: flex; align-items: center; gap: 12px; overflow: hidden; white-space: nowrap; }
 
-    .footer-hints {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-
-    /* COMMAND PALETTE MODAL */
+    /* COMMAND PALETTE */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -834,7 +604,6 @@
       z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
-
     .palette {
       width: min(560px, 92vw);
       background: var(--surface);
@@ -843,7 +612,6 @@
       overflow: hidden;
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
     }
-
     .palette-input-wrap {
       display: flex;
       align-items: center;
@@ -852,18 +620,8 @@
       border-bottom: 1px solid var(--border);
       background: var(--surface-2);
     }
-
-    .palette-input-wrap input {
-      flex: 1;
-      font-size: 13px;
-    }
-
-    .palette-list {
-      max-height: 300px;
-      overflow-y: auto;
-      padding: 6px;
-    }
-
+    .palette-input-wrap input { flex: 1; font-size: 13px; }
+    .palette-list { max-height: 300px; overflow-y: auto; padding: 6px; }
     .palette-item {
       width: 100%;
       display: flex;
@@ -875,7 +633,6 @@
       color: var(--text-muted);
       text-align: left;
     }
-
     .palette-item.selected, .palette-item:hover {
       background: var(--accent);
       color: var(--accent-fg);
@@ -961,10 +718,10 @@
 
           <div class="tree-section">
             <div class="tree-heading"><span>scenes</span><span>4</span></div>
-            <button class="tree-item" data-action="scene:aurora"><span>aurora fjord</span><span class="tree-tag">color</span></button>
+            <button class="tree-item" data-action="scene:aurora"><span>aurora fjord</span><span class="tree-tag">fbm</span></button>
             <button class="tree-item" data-action="scene:rain"><span>tokyo rain</span><span class="tree-tag">neon</span></button>
+            <button class="tree-item" data-action="scene:contour"><span>topo contour</span><span class="tree-tag">iso</span></button>
             <button class="tree-item" data-action="scene:torus"><span>solar torus</span><span class="tree-tag">3d</span></button>
-            <button class="tree-item" data-action="scene:wave"><span>topo wave</span><span class="tree-tag">grid</span></button>
           </div>
 
           <div class="tree-section">
@@ -1021,9 +778,9 @@
             <div class="neofetch-box" id="neofetch-box"></div>
           </div>
 
-          <div class="panel mini-ascii-wrap" style="grid-column: 2;">
+          <div class="panel" style="grid-column: 2;">
             <div class="panel-header">
-              <div class="panel-title">live scene — <span id="mini-scene-name">aurora fjord</span></div>
+              <div class="panel-title">scene — <span id="mini-scene-name">aurora fjord</span></div>
               <div class="panel-actions">
                 <button class="t-btn" id="goto-ascii-btn">[expand ↗]</button>
               </div>
@@ -1054,7 +811,7 @@
             </div>
             <div class="gh-list" id="gh-list">
               <div style="padding:12px;color:var(--text-muted);font-size:12px;">
-                Press [fetch] or pick a repo in the sidebar to browse live GitHub repositories & files.
+                Press [fetch] or pick a repo in the sidebar to browse live GitHub repositories &amp; files.
               </div>
             </div>
           </div>
@@ -1090,12 +847,12 @@
 
             <div class="media-card">
               <div class="cover-art">
-                <pre class="cover-ascii" id="cover-ascii"></pre>
+                <canvas id="cover-canvas"></canvas>
               </div>
 
               <div>
                 <div id="track-title" style="font-weight:700;font-size:14px;">01. midnight terminal</div>
-                <div id="track-artist" style="color:var(--text-muted);font-size:12px;">procedural web synth • 92 bpm</div>
+                <div id="track-artist" style="color:var(--text-muted);font-size:12px;">procedural web synth • 90 bpm</div>
               </div>
 
               <div class="media-controls">
@@ -1140,14 +897,16 @@
               <button class="t-btn primary" id="ascii-play-btn">[pause]</button>
               <button class="t-btn" data-scene-pick="aurora">aurora fjord</button>
               <button class="t-btn" data-scene-pick="rain">tokyo rain</button>
+              <button class="t-btn" data-scene-pick="contour">topo contour</button>
               <button class="t-btn" data-scene-pick="torus">solar torus</button>
-              <button class="t-btn" data-scene-pick="wave">topo wave</button>
             </div>
             <div class="studio-controls">
+              <span id="ascii-dims" style="font-size:11px;color:var(--text-dim);">0×0</span>
               <label style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:6px;">
                 speed
-                <input type="range" id="ascii-speed" min="0.2" max="2.5" step="0.1" value="1" style="width:80px;" />
+                <input type="range" id="ascii-speed" min="0.2" max="2.5" step="0.1" value="1" style="width:76px;" />
               </label>
+              <button class="t-btn" id="ascii-density-btn">[density: fine]</button>
               <button class="t-btn" id="ascii-color-btn">[color: on]</button>
               <button class="t-btn" id="ascii-copy-btn">[copy frame]</button>
               <button class="t-btn" id="ascii-export-btn">[export .txt]</button>
@@ -1216,9 +975,6 @@
 
   <script>
     (() => {
-      /* =========================================================
-       * STATE & HELPERS
-       * ======================================================= */
       const $ = (sel, root = document) => root.querySelector(sel);
       const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -1228,6 +984,7 @@
         scene: localStorage.getItem('rice.scene') || 'aurora',
         asciiPlaying: true,
         asciiColor: true,
+        asciiFine: true,
         asciiSpeed: 1,
         clock24h: true,
         startTime: Date.now(),
@@ -1237,7 +994,7 @@
           repo: '',
           branch: 'main',
           path: '',
-          mode: 'idle', // 'repo' | 'user'
+          mode: 'idle',
           currentFileText: '',
           currentFileName: ''
         }
@@ -1262,7 +1019,7 @@
       }
 
       /* =========================================================
-       * WORKSPACE & THEME SWITCHING
+       * WORKSPACE & THEME
        * ======================================================= */
       function setWorkspace(ws) {
         if (!['shell', 'github', 'audio', 'ascii', 'notes'].includes(ws)) return;
@@ -1279,7 +1036,7 @@
         if (ws === 'shell') setTimeout(() => $('#term-input').focus(), 20);
         if (ws === 'notes') setTimeout(() => $('#notes-editor').focus(), 20);
         if (ws === 'ascii' || ws === 'shell') resizeAsciiCanvases();
-        if (ws === 'audio') resizeVizCanvas();
+        if (ws === 'audio') resizeAudioCanvases();
       }
 
       const THEMES = ['obsidian', 'forest', 'paper'];
@@ -1300,7 +1057,7 @@
       });
 
       /* =========================================================
-       * TOP BAR CLOCK, FULLSCREEN, VIEWPORT & SIDEBAR FILTER
+       * CLOCK, FULLSCREEN, VIEWPORT, SIDEBAR
        * ======================================================= */
       function updateClock() {
         const d = new Date();
@@ -1331,18 +1088,16 @@
       window.addEventListener('resize', () => {
         updateTelemetry();
         resizeAsciiCanvases();
-        resizeVizCanvas();
+        resizeAudioCanvases();
       });
       window.addEventListener('online', updateTelemetry);
       window.addEventListener('offline', updateTelemetry);
       updateTelemetry();
 
-      // Sidebar tree actions & search filter
       $('#sidebar-filter').addEventListener('input', e => {
         const q = e.target.value.trim().toLowerCase();
         $$('.tree-item', $('#sidebar-tree')).forEach(item => {
-          const match = item.textContent.toLowerCase().includes(q);
-          item.classList.toggle('hidden-by-filter', !match);
+          item.classList.toggle('hidden-by-filter', !item.textContent.toLowerCase().includes(q));
         });
       });
 
@@ -1351,10 +1106,7 @@
           const [kind, val] = item.dataset.action.split(':');
           if (kind === 'ws') setWorkspace(val);
           if (kind === 'theme') setTheme(val);
-          if (kind === 'scene') {
-            setScene(val);
-            setWorkspace('ascii');
-          }
+          if (kind === 'scene') { setScene(val); setWorkspace('ascii'); }
           if (kind === 'repo') {
             setWorkspace('github');
             $('#gh-query').value = val;
@@ -1364,7 +1116,7 @@
       });
 
       /* =========================================================
-       * 1. TERMINAL (SHELL) & NEOFETCH
+       * 1. SHELL & NEOFETCH
        * ======================================================= */
       const termOut = $('#term-output');
       const termInput = $('#term-input');
@@ -1392,15 +1144,18 @@
           ? ['#141c16', '#e06c75', '#98c379', '#e0b973', '#61afef', '#b7c99c', '#e6eadf']
           : ['#16161b', '#d94848', '#50fa7b', '#f1fa8c', '#8be9fd', '#bd93f9', '#ededf0'];
 
+        const archLogo = [
+          '       /\\',
+          '      /  \\',
+          '     /\\   \\',
+          '    /      \\',
+          '   /   ,,   \\',
+          '  /   |  |  -\\',
+          ' /_-\'\'    \'\'-_\\'
+        ].join('\n');
+
         $('#neofetch-box').innerHTML = `
-          <pre class="ascii-logo">
-      /\\
-     /  \\
-    /\\   \\
-   /      \\
-  /   ,,   \\
- /   |  |  -\\
-/_-''    ''-_\\</pre>
+          <pre class="ascii-logo">${archLogo}</pre>
           <div class="sys-kv">
             <div><span class="k">guest@rice.sh</span></div>
             <div style="color:var(--text-dim)">-------------</div>
@@ -1417,10 +1172,7 @@
         `;
       }
 
-      $('#refresh-fetch-btn').addEventListener('click', () => {
-        renderNeofetch();
-        toast('neofetch refreshed');
-      });
+      $('#refresh-fetch-btn').addEventListener('click', () => { renderNeofetch(); toast('neofetch refreshed'); });
 
       const HELP_TEXT = [
         'available commands:',
@@ -1429,7 +1181,7 @@
         '  go <ws>               switch workspace (shell|github|audio|ascii|notes)',
         '  theme <name>          switch theme (obsidian|forest|paper)',
         '  gh <user|owner/repo>  open & fetch target in github browser',
-        '  ascii <scene>         set scene (aurora|rain|torus|wave)',
+        '  ascii <scene>         set scene (aurora|rain|contour|torus)',
         '  play | pause          control audio synth/player',
         '  calc <expr>           evaluate math expression',
         '  date                  print local timestamp',
@@ -1448,12 +1200,8 @@
         const rest = args.join(' ');
 
         switch (cmd.toLowerCase()) {
-          case 'help':
-            printTerm(HELP_TEXT, 'term-muted');
-            break;
-          case 'clear':
-            termOut.innerHTML = '';
-            break;
+          case 'help': printTerm(HELP_TEXT, 'term-muted'); break;
+          case 'clear': termOut.innerHTML = ''; break;
           case 'neofetch':
             renderNeofetch();
             printTerm(`Host: ${navigator.platform || 'Web'} | Theme: ${state.theme} | Res: ${innerWidth}x${innerHeight}`, 'term-ok');
@@ -1462,22 +1210,15 @@
             if (['shell', 'github', 'audio', 'ascii', 'notes'].includes(rest)) {
               setWorkspace(rest);
               printTerm(`switched -> ${rest}`, 'term-ok');
-            } else {
-              printTerm('usage: go <shell|github|audio|ascii|notes>', 'term-err');
-            }
+            } else printTerm('usage: go <shell|github|audio|ascii|notes>', 'term-err');
             break;
           case 'theme':
-            if (THEMES.includes(rest)) {
-              setTheme(rest);
-              printTerm(`theme -> ${rest}`, 'term-ok');
-            } else {
-              printTerm('usage: theme <obsidian|forest|paper>', 'term-err');
-            }
+            if (THEMES.includes(rest)) { setTheme(rest); printTerm(`theme -> ${rest}`, 'term-ok'); }
+            else printTerm('usage: theme <obsidian|forest|paper>', 'term-err');
             break;
           case 'gh':
-            if (!rest) {
-              printTerm('usage: gh <username> or gh <owner/repo>', 'term-err');
-            } else {
+            if (!rest) printTerm('usage: gh <username> or gh <owner/repo>', 'term-err');
+            else {
               setWorkspace('github');
               $('#gh-query').value = rest;
               fetchGithubTarget(rest);
@@ -1485,37 +1226,20 @@
             }
             break;
           case 'ascii':
-            if (['aurora', 'rain', 'torus', 'wave'].includes(rest)) {
+            if (['aurora', 'rain', 'contour', 'torus'].includes(rest)) {
               setScene(rest);
               printTerm(`scene -> ${rest}`, 'term-ok');
-            } else {
-              printTerm('usage: ascii <aurora|rain|torus|wave>', 'term-err');
-            }
+            } else printTerm('usage: ascii <aurora|rain|contour|torus>', 'term-err');
             break;
-          case 'play':
-            audioEngine.play();
-            printTerm('audio playing', 'term-ok');
-            break;
-          case 'pause':
-            audioEngine.pause();
-            printTerm('audio paused', 'term-muted');
-            break;
-          case 'date':
-            printTerm(new Date().toString(), 'term-muted');
-            break;
-          case 'echo':
-            printTerm(rest);
-            break;
+          case 'play': audioEngine.play(); printTerm('audio playing', 'term-ok'); break;
+          case 'pause': audioEngine.pause(); printTerm('audio paused', 'term-muted'); break;
+          case 'date': printTerm(new Date().toString(), 'term-muted'); break;
+          case 'echo': printTerm(rest); break;
           case 'calc':
-            if (!rest || !/^[0-9+\-*/().%\s]+$/.test(rest)) {
-              printTerm('invalid expression (numbers and + - * / % ( ) only)', 'term-err');
-            } else {
-              try {
-                const res = Function(`"use strict"; return (${rest})`)();
-                printTerm(`= ${res}`, 'term-ok');
-              } catch {
-                printTerm('math error', 'term-err');
-              }
+            if (!rest || !/^[0-9+\-*/().%\s]+$/.test(rest)) printTerm('invalid expression', 'term-err');
+            else {
+              try { printTerm(`= ${Function(`"use strict"; return (${rest})`)()}`, 'term-ok'); }
+              catch { printTerm('math error', 'term-err'); }
             }
             break;
           default:
@@ -1532,19 +1256,11 @@
       termInput.addEventListener('keydown', e => {
         if (e.key === 'ArrowUp') {
           e.preventDefault();
-          if (histIdx < cmdHistory.length - 1) {
-            histIdx++;
-            termInput.value = cmdHistory[histIdx];
-          }
+          if (histIdx < cmdHistory.length - 1) termInput.value = cmdHistory[++histIdx];
         } else if (e.key === 'ArrowDown') {
           e.preventDefault();
-          if (histIdx > 0) {
-            histIdx--;
-            termInput.value = cmdHistory[histIdx];
-          } else {
-            histIdx = -1;
-            termInput.value = '';
-          }
+          if (histIdx > 0) termInput.value = cmdHistory[--histIdx];
+          else { histIdx = -1; termInput.value = ''; }
         } else if (e.key === 'Tab') {
           e.preventDefault();
           const v = termInput.value.trim();
@@ -1563,7 +1279,7 @@
       renderNeofetch();
 
       /* =========================================================
-       * 2. LIVE GITHUB BROWSER (Real public REST API)
+       * 2. LIVE GITHUB BROWSER
        * ======================================================= */
       const ghList = $('#gh-list');
       const ghViewer = $('#gh-viewer');
@@ -1614,25 +1330,17 @@
         try {
           if (target.includes('/')) {
             const [owner, repo] = target.split('/');
-            state.gh.owner = owner;
-            state.gh.repo = repo;
-            state.gh.path = '';
-            state.gh.mode = 'repo';
-
+            state.gh.owner = owner; state.gh.repo = repo; state.gh.path = ''; state.gh.mode = 'repo';
             const info = await ghFetchJson(`https://api.github.com/repos/${owner}/${repo}`);
             state.gh.branch = info.default_branch || 'main';
             $('#gh-repo-stats').textContent = `★ ${info.stargazers_count.toLocaleString()} • ${info.language || 'repo'}`;
             await loadRepoDir('');
-            // Auto-load README if present
             const readmeBtn = $$('.gh-row', ghList).find(b => /^readme/i.test(b.dataset.name || ''));
             if (readmeBtn) readmeBtn.click();
           } else {
-            state.gh.owner = target;
-            state.gh.repo = '';
-            state.gh.mode = 'user';
+            state.gh.owner = target; state.gh.repo = ''; state.gh.mode = 'user';
             $('#gh-tree-title').textContent = `@${target} repos`;
             $('#gh-repo-stats').textContent = 'user';
-
             const repos = await ghFetchJson(`https://api.github.com/users/${target}/repos?sort=updated&per_page=40`);
             ghList.innerHTML = '';
             if (!repos.length) {
@@ -1662,12 +1370,10 @@
         state.gh.path = path;
         $('#gh-tree-title').textContent = `${owner}/${repo}${path ? '/' + path : ''}`;
         ghList.innerHTML = `<div style="padding:12px;color:var(--text-muted);">reading tree...</div>`;
-
         const items = await ghFetchJson(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`);
         const sorted = Array.isArray(items)
           ? items.sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : a.type === 'dir' ? -1 : 1))
           : [];
-
         ghList.innerHTML = '';
         sorted.forEach(entry => {
           const btn = document.createElement('button');
@@ -1679,11 +1385,8 @@
           btn.addEventListener('click', async () => {
             $$('.gh-row', ghList).forEach(x => x.classList.remove('active'));
             btn.classList.add('active');
-            if (entry.type === 'dir') {
-              await loadRepoDir(entry.path);
-            } else {
-              await loadRepoFile(entry);
-            }
+            if (entry.type === 'dir') await loadRepoDir(entry.path);
+            else await loadRepoFile(entry);
           });
           ghList.appendChild(btn);
         });
@@ -1698,113 +1401,46 @@
           }
           const res = await fetch(entry.download_url);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const text = await res.text();
-          renderCodeLines(text, entry.path);
+          renderCodeLines(await res.text(), entry.path);
         } catch (err) {
           ghViewer.innerHTML = `<div style="padding:14px;color:var(--highlight);">failed to load file: ${err.message}</div>`;
         }
       }
 
-      $('#gh-form').addEventListener('submit', e => {
-        e.preventDefault();
-        fetchGithubTarget($('#gh-query').value);
-      });
-
+      $('#gh-form').addEventListener('submit', e => { e.preventDefault(); fetchGithubTarget($('#gh-query').value); });
       $('#gh-up-btn').addEventListener('click', () => {
         if (state.gh.mode !== 'repo' || !state.gh.path) return toast('already at repo root');
-        const parts = state.gh.path.split('/');
-        parts.pop();
-        loadRepoDir(parts.join('/'));
+        const parts = state.gh.path.split('/'); parts.pop(); loadRepoDir(parts.join('/'));
       });
-
       $('#gh-clone-btn').addEventListener('click', () => {
         if (!state.gh.owner || !state.gh.repo) return toast('load a repo first');
         copyText(`git clone https://github.com/${state.gh.owner}/${state.gh.repo}.git`, 'clone command copied');
       });
-
       $('#gh-open-btn').addEventListener('click', () => {
         const q = $('#gh-query').value.trim();
-        if (!q) return;
-        window.open(`https://github.com/${q}`, '_blank', 'noopener');
+        if (q) window.open(`https://github.com/${q}`, '_blank', 'noopener');
       });
-
-      $('#gh-copy-file-btn').addEventListener('click', () => {
-        copyText(state.gh.currentFileText, 'file contents copied');
-      });
-
+      $('#gh-copy-file-btn').addEventListener('click', () => copyText(state.gh.currentFileText, 'file contents copied'));
       $('#gh-to-notes-btn').addEventListener('click', () => {
         if (!state.gh.currentFileText) return toast('open a file first');
         const ed = $('#notes-editor');
         ed.value += `\n\n// --- ${state.gh.owner}/${state.gh.repo}:${state.gh.currentFileName} ---\n${state.gh.currentFileText}\n`;
-        syncNotesUI();
-        saveNotes();
-        setWorkspace('notes');
-        toast('appended to notes');
+        syncNotesUI(); saveNotes(); setWorkspace('notes'); toast('appended to notes');
       });
 
       /* =========================================================
-       * 3. AUDIO ENGINE (Web Audio Synth + Local File + Cava/Mirror)
+       * 3. AUDIO ENGINE + LIVE ASCII COVER ART + CAVA/MIRROR
        * ======================================================= */
       const SYNTH_TRACKS = [
-        {
-          title: '01. midnight terminal',
-          artist: 'web synth • dm9 pad • 90 bpm',
-          tempo: 90,
-          notes: [146.83, 174.61, 220.00, 261.63, 329.63],
-          type: 'triangle',
-          art: [
-            '  ┌──────────────────┐  ',
-            '  │  ╔═╗ ╦ ╦ ╔╗╔     │  ',
-            '  │  ╚═╗ ╚╦╝ ║║║     │  ',
-            '  │  ╚═╝  ╩  ╝╚╝ 01  │  ',
-            '  └──────────────────┘  '
-          ].join('\n')
-        },
-        {
-          title: '02. kyoto rain',
-          artist: 'web synth • am11 drift • 76 bpm',
-          tempo: 76,
-          notes: [220.00, 261.63, 329.63, 392.00, 493.88],
-          type: 'sine',
-          art: [
-            '  ┌──────────────────┐  ',
-            '  │  / / / / / / /   │  ',
-            '  │   / /  rain  /   │  ',
-            '  │  / / / / / / 02  │  ',
-            '  └──────────────────┘  '
-          ].join('\n')
-        },
-        {
-          title: '03. phosphor pulse',
-          artist: 'web synth • em arp • 112 bpm',
-          tempo: 112,
-          notes: [164.81, 196.00, 246.94, 293.66, 392.00],
-          type: 'sawtooth',
-          art: [
-            '  ┌──────────────────┐  ',
-            '  │  ▄▀▄▀▄▀▄▀▄▀▄▀▄   │  ',
-            '  │  █ PHOSPHOR  █   │  ',
-            '  │  ▀▄▀▄▀▄▀▄▀▄▀ 03  │  ',
-            '  └──────────────────┘  '
-          ].join('\n')
-        }
+        { title: '01. midnight terminal', artist: 'web synth • dm9 pad • 90 bpm', tempo: 90, notes: [146.83, 174.61, 220.00, 261.63, 329.63], type: 'triangle' },
+        { title: '02. kyoto rain', artist: 'web synth • am11 drift • 76 bpm', tempo: 76, notes: [220.00, 261.63, 329.63, 392.00, 493.88], type: 'sine' },
+        { title: '03. phosphor pulse', artist: 'web synth • em arp • 112 bpm', tempo: 112, notes: [164.81, 196.00, 246.94, 293.66, 392.00], type: 'sawtooth' }
       ];
 
       const audioEngine = (() => {
-        let ctx = null;
-        let masterGain = null;
-        let analyser = null;
-        let stepTimer = null;
-        let step = 0;
-        let playing = false;
-        let muted = false;
-        let volume = 0.65;
-        let trackIdx = 0;
-        let vizMode = 'bars'; // 'bars' | 'mirror'
-        let customUrl = null;
-        let customName = '';
-        let mediaEl = null;
-        let mediaSource = null;
+        let ctx = null, masterGain = null, analyser = null, stepTimer = null, step = 0;
+        let playing = false, muted = false, volume = 0.65, trackIdx = 0, vizMode = 'bars';
+        let customUrl = null, customName = '', mediaEl = null, mediaSource = null;
 
         function ensureCtx() {
           if (!ctx) {
@@ -1825,75 +1461,50 @@
           const tr = SYNTH_TRACKS[trackIdx];
           const now = ctx.currentTime;
           const freq = tr.notes[(step * 2 + (step % 3)) % tr.notes.length];
-
-          // Main melodic voice
-          const osc = ctx.createOscillator();
-          const filter = ctx.createBiquadFilter();
-          const env = ctx.createGain();
+          const osc = ctx.createOscillator(), filter = ctx.createBiquadFilter(), env = ctx.createGain();
           osc.type = tr.type;
           osc.frequency.setValueAtTime(freq, now);
           filter.type = 'lowpass';
           filter.frequency.setValueAtTime(tr.type === 'sawtooth' ? 950 : 1400, now);
-
           env.gain.setValueAtTime(0.001, now);
           env.gain.exponentialRampToValueAtTime(0.16, now + 0.04);
           env.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.connect(filter); filter.connect(env); env.connect(masterGain);
+          osc.start(now); osc.stop(now + 0.58);
 
-          osc.connect(filter);
-          filter.connect(env);
-          env.connect(masterGain);
-          osc.start(now);
-          osc.stop(now + 0.58);
-
-          // Soft sub pulse on beats 0 and 4
           if (step % 4 === 0) {
-            const sub = ctx.createOscillator();
-            const subEnv = ctx.createGain();
-            sub.type = 'sine';
-            sub.frequency.setValueAtTime(tr.notes[0] / 2, now);
+            const sub = ctx.createOscillator(), subEnv = ctx.createGain();
+            sub.type = 'sine'; sub.frequency.setValueAtTime(tr.notes[0] / 2, now);
             subEnv.gain.setValueAtTime(0.001, now);
             subEnv.gain.exponentialRampToValueAtTime(0.24, now + 0.02);
             subEnv.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-            sub.connect(subEnv);
-            subEnv.connect(masterGain);
-            sub.start(now);
-            sub.stop(now + 0.48);
+            sub.connect(subEnv); subEnv.connect(masterGain);
+            sub.start(now); sub.stop(now + 0.48);
           }
-
           step++;
         }
 
         function updateUI() {
-          const btn = $('#play-pause-btn');
-          const dot = $('#bar-audio-dot');
-          const barLabel = $('#bar-audio-label');
-          btn.textContent = playing ? '❚❚' : '▶';
-          dot.classList.toggle('live', playing);
-
+          $('#play-pause-btn').textContent = playing ? '❚❚' : '▶';
+          $('#bar-audio-dot').classList.toggle('live', playing);
           if (customUrl) {
             $('#track-title').textContent = customName;
             $('#track-artist').textContent = 'local audio file';
-            $('#cover-ascii').textContent = '  ┌──────────────────┐\n  │   LOCAL AUDIO    │\n  │    [LOADED]      │\n  └──────────────────┘';
-            barLabel.textContent = `${playing ? '▶' : '❚❚'} ${customName}`;
+            $('#bar-audio-label').textContent = `${playing ? '▶' : '❚❚'} ${customName}`;
           } else {
             const tr = SYNTH_TRACKS[trackIdx];
             $('#track-title').textContent = tr.title;
             $('#track-artist').textContent = tr.artist;
-            $('#cover-ascii').textContent = tr.art;
-            barLabel.textContent = playing ? `▶ ${tr.title}` : `audio: ${tr.title} (paused)`;
+            $('#bar-audio-label').textContent = playing ? `▶ ${tr.title}` : `audio: ${tr.title} (paused)`;
           }
-
-          $$('.track-pick').forEach((b, i) => {
-            b.classList.toggle('active', !customUrl && i === trackIdx);
-          });
+          $$('.track-pick').forEach((b, i) => b.classList.toggle('active', !customUrl && i === trackIdx));
         }
 
         function startLoop() {
           clearInterval(stepTimer);
           const tr = SYNTH_TRACKS[trackIdx];
-          const ms = (60 / tr.tempo / 2) * 1000;
           triggerSynthStep();
-          stepTimer = setInterval(triggerSynthStep, ms);
+          stepTimer = setInterval(triggerSynthStep, (60 / tr.tempo / 2) * 1000);
         }
 
         return {
@@ -1915,53 +1526,37 @@
             updateUI();
           },
           play() {
-            ensureCtx();
-            playing = true;
-            if (customUrl && mediaEl) {
-              mediaEl.play();
-            } else {
-              startLoop();
-            }
+            ensureCtx(); playing = true;
+            if (customUrl && mediaEl) mediaEl.play(); else startLoop();
             updateUI();
           },
           pause() {
-            playing = false;
-            clearInterval(stepTimer);
+            playing = false; clearInterval(stepTimer);
             if (mediaEl) mediaEl.pause();
             updateUI();
           },
-          toggle() {
-            playing ? this.pause() : this.play();
-          },
+          toggle() { playing ? this.pause() : this.play(); },
           next() {
-            customUrl = null;
-            if (mediaEl) mediaEl.pause();
+            customUrl = null; if (mediaEl) mediaEl.pause();
             trackIdx = (trackIdx + 1) % SYNTH_TRACKS.length;
-            if (playing) startLoop();
-            updateUI();
+            if (playing) startLoop(); updateUI();
           },
           prev() {
-            customUrl = null;
-            if (mediaEl) mediaEl.pause();
+            customUrl = null; if (mediaEl) mediaEl.pause();
             trackIdx = (trackIdx - 1 + SYNTH_TRACKS.length) % SYNTH_TRACKS.length;
-            if (playing) startLoop();
-            updateUI();
+            if (playing) startLoop(); updateUI();
           },
           setVolume(v) {
             volume = v;
-            if (masterGain && ctx) {
-              masterGain.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.02);
-            }
+            if (masterGain && ctx) masterGain.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.02);
             $('#vol-pct').textContent = `${Math.round(v * 100)}%`;
           },
           toggleMute() {
-            muted = !muted;
-            this.setVolume(volume);
+            muted = !muted; this.setVolume(volume);
             $('#mute-btn').textContent = muted ? '[muted]' : '[vol]';
           },
           loadLocalFile(file) {
-            ensureCtx();
-            clearInterval(stepTimer);
+            ensureCtx(); clearInterval(stepTimer);
             if (customUrl) URL.revokeObjectURL(customUrl);
             customUrl = URL.createObjectURL(file);
             customName = file.name;
@@ -1971,24 +1566,16 @@
               mediaSource.connect(masterGain);
               mediaEl.addEventListener('timeupdate', () => {
                 if (!mediaEl.duration) return;
-                const pct = (mediaEl.currentTime / mediaEl.duration) * 100;
-                $('#audio-seek').value = pct;
+                $('#audio-seek').value = (mediaEl.currentTime / mediaEl.duration) * 100;
                 $('#audio-time-cur').textContent = fmtTime(mediaEl.currentTime);
                 $('#audio-time-dur').textContent = fmtTime(mediaEl.duration);
               });
-              mediaEl.addEventListener('ended', () => {
-                playing = false;
-                updateUI();
-              });
+              mediaEl.addEventListener('ended', () => { playing = false; updateUI(); });
             }
             mediaEl.src = customUrl;
             this.play();
           },
-          seek(pct) {
-            if (mediaEl && mediaEl.duration) {
-              mediaEl.currentTime = (pct / 100) * mediaEl.duration;
-            }
-          },
+          seek(pct) { if (mediaEl && mediaEl.duration) mediaEl.currentTime = (pct / 100) * mediaEl.duration; },
           toggleVizMode() {
             vizMode = vizMode === 'bars' ? 'mirror' : 'bars';
             $('#viz-mode-label').textContent = vizMode === 'bars' ? 'cava bars' : 'symmetric wave';
@@ -1999,14 +1586,13 @@
             return true;
           },
           getVizMode: () => vizMode,
+          getTrackIdx: () => trackIdx,
           isPlaying: () => playing
         };
       })();
 
       function fmtTime(s) {
-        const m = Math.floor(s / 60);
-        const sec = Math.floor(s % 60).toString().padStart(2, '0');
-        return `${m}:${sec}`;
+        return `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
       }
 
       audioEngine.initList();
@@ -2025,20 +1611,23 @@
 
       const vizCanvas = $('#viz-canvas');
       const vizCtx = vizCanvas.getContext('2d');
+      const coverCanvas = $('#cover-canvas');
+      const coverCtx = coverCanvas.getContext('2d');
       const freqBuf = new Uint8Array(128);
 
-      function resizeVizCanvas() {
-        const rect = vizCanvas.parentElement.getBoundingClientRect();
-        if (rect.width < 10) return;
-        vizCanvas.width = rect.width * devicePixelRatio;
-        vizCanvas.height = rect.height * devicePixelRatio;
+      function resizeAudioCanvases() {
+        [vizCanvas, coverCanvas].forEach(c => {
+          const rect = c.parentElement.getBoundingClientRect();
+          if (rect.width < 10 || rect.height < 10) return;
+          c.width = Math.floor(rect.width * devicePixelRatio);
+          c.height = Math.floor(rect.height * devicePixelRatio);
+        });
       }
 
-      function drawViz(t) {
+      function drawAudioVisuals(t) {
         if (state.ws === 'audio') {
-          if (vizCanvas.width === 0) resizeVizCanvas();
-          const w = vizCanvas.width;
-          const h = vizCanvas.height;
+          if (vizCanvas.width === 0) resizeAudioCanvases();
+          const w = vizCanvas.width, h = vizCanvas.height;
           const cs = getComputedStyle(document.documentElement);
           const accent = cs.getPropertyValue('--accent').trim();
           const highlight = cs.getPropertyValue('--highlight').trim();
@@ -2054,15 +1643,12 @@
             for (let i = 0; i < count; i++) {
               const val = live
                 ? freqBuf[Math.floor(i * 1.3)] / 255
-                : (Math.sin(t * 0.002 + i * 0.35) * 0.1 + 0.12) * 0.45;
+                : (Math.sin(t * 0.002 + i * 0.35) * 0.08 + 0.1) * 0.45;
               const bh = Math.max(4, val * h * 0.82);
-              const x = gap + i * (barW + gap);
-              const y = h - bh;
               vizCtx.fillStyle = val > 0.72 ? highlight : accent;
-              vizCtx.fillRect(x, y, barW, bh);
+              vizCtx.fillRect(gap + i * (barW + gap), h - bh, barW, bh);
             }
           } else {
-            // Centered symmetric horizontal bars (exact homage to Ref #4)
             const cx = w / 2;
             const rowGap = 3 * devicePixelRatio;
             const rowH = Math.max(2, (h * 0.82) / count - rowGap);
@@ -2075,35 +1661,160 @@
                 ? (freqBuf[idx] / 255) * env
                 : (0.14 + 0.06 * Math.sin(t * 0.003 + i * 0.4)) * env;
               const halfW = Math.max(4, val * (w * 0.42));
-              const y = topOffset + i * (rowH + rowGap);
               vizCtx.fillStyle = live ? accent : muted;
-              vizCtx.fillRect(cx - halfW, y, halfW * 2, rowH);
+              vizCtx.fillRect(cx - halfW, topOffset + i * (rowH + rowGap), halfW * 2, rowH);
+            }
+          }
+
+          // Live ASCII Vinyl/Sphere cover art
+          const cw = coverCanvas.width / devicePixelRatio;
+          const ch = coverCanvas.height / devicePixelRatio;
+          if (cw > 20 && ch > 20) {
+            coverCtx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+            coverCtx.clearRect(0, 0, cw, ch);
+            const cellW = 6, cellH = 10;
+            const cols = Math.floor(cw / cellW), rows = Math.floor(ch / cellH);
+            coverCtx.font = `9.5px ${getComputedStyle(document.body).fontFamily}`;
+            coverCtx.textBaseline = 'top';
+            const spin = audioEngine.isPlaying() ? t * 0.0022 : 0.4;
+            const bass = live ? freqBuf[2] / 255 : 0.18;
+            const ramp = ' .·:;+=*#%@';
+            for (let y = 0; y < rows; y++) {
+              for (let x = 0; x < cols; x++) {
+                const dx = (x - cols / 2) * (cellW / cellH);
+                const dy = (y - rows / 2);
+                const r = Math.hypot(dx, dy);
+                const maxR = Math.min(cols * (cellW / cellH), rows) * 0.43;
+                if (r > maxR) continue;
+                if (r < maxR * 0.14) {
+                  coverCtx.fillStyle = highlight;
+                  coverCtx.fillText('o', x * cellW, y * cellH);
+                  continue;
+                }
+                const ang = Math.atan2(dy, dx) + spin;
+                const groove = Math.sin(r * 2.2 - bass * 3) * 0.5 + 0.5;
+                const gleam = Math.pow(Math.abs(Math.cos(ang * 2)), 3) * 0.65;
+                const lum = Math.min(1, groove * 0.45 + gleam * 0.65 + bass * 0.25);
+                const chGlyph = ramp[Math.floor(lum * (ramp.length - 1))];
+                if (chGlyph !== ' ') {
+                  coverCtx.fillStyle = gleam > 0.4 ? accent : '#6e7280';
+                  coverCtx.fillText(chGlyph, x * cellW, y * cellH);
+                }
+              }
             }
           }
         }
-        requestAnimationFrame(drawViz);
+        requestAnimationFrame(drawAudioVisuals);
       }
-      requestAnimationFrame(drawViz);
+      requestAnimationFrame(drawAudioVisuals);
 
       /* =========================================================
-       * 4. PROCEDURAL FULL-COLOR ASCII SCENE ENGINE (Ref #5)
+       * 4. HIGH-RES DITHERED FBM ASCII ENGINE (ascii.rest grade)
        * ======================================================= */
       const miniCanvas = $('#mini-ascii-canvas');
       const studioCanvas = $('#studio-ascii-canvas');
+
+      // Fast deterministic 2D hash + smooth value noise + FBM
+      function hash2(ix, iy) {
+        let n = (ix * 374761393 + iy * 668265263) ^ 0x5bf03635;
+        n = Math.imul(n ^ (n >>> 13), 1274126177);
+        return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+      }
+
+      function vnoise(x, y) {
+        const ix = Math.floor(x), iy = Math.floor(y);
+        const fx = x - ix, fy = y - iy;
+        const ux = fx * fx * (3 - 2 * fx);
+        const uy = fy * fy * (3 - 2 * fy);
+        const a = hash2(ix, iy), b = hash2(ix + 1, iy);
+        const c = hash2(ix, iy + 1), d = hash2(ix + 1, iy + 1);
+        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+      }
+
+      function fbm(x, y, oct = 4) {
+        let v = 0, amp = 0.5, freq = 1;
+        for (let i = 0; i < oct; i++) {
+          v += amp * vnoise(x * freq, y * freq);
+          freq *= 2.03;
+          amp *= 0.5;
+        }
+        return v;
+      }
+
+      // 4x4 Ordered Bayer matrix normalized [0..1)
+      const BAYER4 = [
+        0 / 16,  8 / 16,  2 / 16, 10 / 16,
+       12 / 16,  4 / 16, 14 / 16,  6 / 16,
+        3 / 16, 11 / 16,  1 / 16,  9 / 16,
+       15 / 16,  7 / 16, 13 / 16,  5 / 16
+      ];
+
+      function ditherRamp(lum, x, y, ramp) {
+        const b = BAYER4[(x & 3) + ((y & 3) << 2)] - 0.5;
+        const v = Math.max(0, Math.min(0.999, lum + b * 0.16));
+        return ramp[Math.floor(v * ramp.length)];
+      }
+
+      function lerpHex(c1, c2, t) {
+        const k = Math.max(0, Math.min(1, t));
+        const r1 = (c1 >> 16) & 255, g1 = (c1 >> 8) & 255, b1 = c1 & 255;
+        const r2 = (c2 >> 16) & 255, g2 = (c2 >> 8) & 255, b2 = c2 & 255;
+        const r = Math.round(r1 + (r2 - r1) * k);
+        const g = Math.round(g1 + (g2 - g1) * k);
+        const b = Math.round(b1 + (b2 - b1) * k);
+        return `rgb(${r},${g},${b})`;
+      }
+
+      // Cached static terrain slices per grid size so FBM mountains run at 0 cost per frame
+      const terrainCache = new Map();
+      function getTerrain(cols, rows) {
+        const key = `${cols}x${rows}`;
+        if (terrainCache.has(key)) return terrainCache.get(key);
+        const mtnY = new Float32Array(cols);
+        const mtnSlope = new Float32Array(cols);
+        const treeY = new Float32Array(cols);
+        const skyLine = new Float32Array(cols);
+        const shoreRow = Math.floor(rows * 0.67);
+
+        for (let x = 0; x < cols; x++) {
+          const nx = x / cols;
+          // Sharp multi-peak alpine profile
+          const ridge1 = fbm(nx * 4.2 + 1.7, 2.3, 4);
+          const ridge2 = Math.abs(fbm(nx * 9.0 + 7.1, 5.1, 3) - 0.5) * 2;
+          const peak = Math.pow(ridge1, 1.35) * 0.34 + (1 - ridge2) * 0.12;
+          // Dip a fjord valley slightly left-of-center
+          const valley = Math.exp(-Math.pow((nx - 0.38) * 5.2, 2)) * 0.11;
+          mtnY[x] = shoreRow - Math.floor((peak - valley) * rows * 1.15) - 2;
+          mtnSlope[x] = x > 0 ? mtnY[x] - mtnY[x - 1] : 0;
+
+          // Jagged pine forest along shoreline
+          const pine = hash2(x, 19) * 2.6 + (x % 3 === 0 ? 1.5 : 0);
+          treeY[x] = shoreRow - Math.floor(pine);
+
+          // Tokyo skyline step heights
+          const block = Math.floor(nx * 22);
+          const hNorm = 0.28 + hash2(block, 42) * 0.38;
+          skyLine[x] = Math.floor(rows * (0.76 - hNorm * 0.52));
+        }
+
+        const data = { mtnY, mtnSlope, treeY, skyLine, shoreRow };
+        terrainCache.set(key, data);
+        return data;
+      }
 
       function resizeAsciiCanvases() {
         [miniCanvas, studioCanvas].forEach(c => {
           const rect = c.parentElement.getBoundingClientRect();
           if (rect.width < 10 || rect.height < 10) return;
-          c.width = rect.width * devicePixelRatio;
-          c.height = rect.height * devicePixelRatio;
+          c.width = Math.floor(rect.width * devicePixelRatio);
+          c.height = Math.floor(rect.height * devicePixelRatio);
         });
       }
 
       function setScene(name) {
         state.scene = name;
         localStorage.setItem('rice.scene', name);
-        const labelMap = { aurora: 'aurora fjord', rain: 'tokyo rain', torus: 'solar torus', wave: 'topo wave' };
+        const labelMap = { aurora: 'aurora fjord', rain: 'tokyo rain', contour: 'topo contour', torus: 'solar torus' };
         $('#mini-scene-name').textContent = labelMap[name] || name;
         $$('.tree-item[data-action^="scene:"]').forEach(b => b.classList.toggle('active', b.dataset.action === `scene:${name}`));
         $$('[data-scene-pick]').forEach(b => b.classList.toggle('primary', b.dataset.scenePick === name));
@@ -2115,9 +1826,13 @@
         state.asciiPlaying = !state.asciiPlaying;
         $('#ascii-play-btn').textContent = state.asciiPlaying ? '[pause]' : '[play]';
       });
+      $('#ascii-density-btn').addEventListener('click', () => {
+        state.asciiFine = !state.asciiFine;
+        $('#ascii-density-btn').textContent = `[density: ${state.asciiFine ? 'fine' : 'med'}]`;
+      });
       $('#ascii-color-btn').addEventListener('click', () => {
         state.asciiColor = !state.asciiColor;
-        $('#ascii-color-btn').textContent = `color: ${state.asciiColor ? 'on' : 'off'}`;
+        $('#ascii-color-btn').textContent = `[color: ${state.asciiColor ? 'on' : 'off'}]`;
       });
       $('#ascii-copy-btn').addEventListener('click', () => copyText(state.lastAsciiFrame, 'ascii frame copied'));
       $('#ascii-export-btn').addEventListener('click', () => {
@@ -2128,123 +1843,243 @@
         a.click();
       });
 
-      let asciiTime = 0;
-      let lastTs = 0;
+      const RAMP_SOFT = ' .·,:;+*#%@';
+      const RAMP_TORUS = '.,-~:;=!*#$@';
 
-      function renderAsciiToCanvas(canvas, t, captureText) {
+      function sampleAuroraSky(nx, ny, t, x, y) {
+        // Dual sweeping FBM aurora curtains
+        const drift = t * 0.22;
+        const n1 = fbm(nx * 3.4 - drift, ny * 2.2 + drift * 0.3, 3);
+        const curtain1Y = 0.19 + 0.11 * Math.sin(nx * 5.2 + t * 0.45) + (n1 - 0.5) * 0.14;
+        const d1 = Math.abs(ny - curtain1Y);
+        const band1 = Math.exp(-d1 * 18) * (0.55 + 0.75 * vnoise(nx * 14 - t * 0.8, ny * 6));
+
+        const n2 = fbm(nx * 4.1 + drift * 0.7, ny * 2.8 - drift * 0.2, 3);
+        const curtain2Y = 0.30 + 0.08 * Math.cos(nx * 4.1 - t * 0.35) + (n2 - 0.5) * 0.12;
+        const d2 = Math.abs(ny - curtain2Y);
+        const band2 = Math.exp(-d2 * 22) * (0.45 + 0.65 * vnoise(nx * 18 + t * 0.6, ny * 8));
+
+        const aurora = Math.min(1, band1 * 0.95 + band2 * 0.75);
+        if (aurora > 0.12) {
+          const ch = ditherRamp(aurora, x, y, RAMP_SOFT);
+          const hueMix = Math.max(0, Math.min(1, (ny - curtain1Y + 0.08) * 5.5));
+          let col;
+          if (band2 > band1 * 1.15) col = lerpHex(0x34d399, 0xa78bfa, hueMix);
+          else col = lerpHex(0x22d3ee, 0x34d399, hueMix);
+          return { ch, col };
+        }
+
+        // Crisp sparse stars in dark sky
+        const star = hash2(x * 3 + 7, y * 5 + 11);
+        if (star > 0.986) {
+          const twinkle = Math.sin(t * 2.5 + x * 0.7 + y) * 0.5 + 0.5;
+          return {
+            ch: twinkle > 0.7 ? '+' : twinkle > 0.3 ? '·' : '.',
+            col: twinkle > 0.7 ? '#cbd5e1' : '#64748b'
+          };
+        }
+        return null;
+      }
+
+      function renderAsciiToCanvas(canvas, t, captureText, showDims) {
         const ctx = canvas.getContext('2d');
-        const w = canvas.width;
-        const h = canvas.height;
-        if (w < 20 || h < 20) return;
+        const cssW = canvas.width / devicePixelRatio;
+        const cssH = canvas.height / devicePixelRatio;
+        if (cssW < 20 || cssH < 20) return;
 
-        ctx.clearRect(0, 0, w, h);
-        const cellW = 8.5 * devicePixelRatio;
-        const cellH = 14 * devicePixelRatio;
-        const cols = Math.floor(w / cellW);
-        const rows = Math.floor(h / cellH);
-        ctx.font = `${12 * devicePixelRatio}px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+        ctx.clearRect(0, 0, cssW, cssH);
+
+        const cellW = state.asciiFine ? 6.2 : 8;
+        const cellH = state.asciiFine ? 10 : 13;
+        const fontSize = state.asciiFine ? 9.5 : 12;
+        const cols = Math.floor(cssW / cellW);
+        const rows = Math.floor(cssH / cellH);
+        if (showDims) $('#ascii-dims').textContent = `${cols}×${rows}`;
+
+        ctx.font = `${fontSize}px ${getComputedStyle(document.body).fontFamily}`;
         ctx.textBaseline = 'top';
 
         const scene = state.scene;
         const useColor = state.asciiColor;
+        const terr = getTerrain(cols, rows);
         let textOut = captureText ? [] : null;
+        let lastCol = '';
 
-        // Precompute torus buffer if active
-        let torusChars = null;
-        let torusZ = null;
+        // 3D Torus pre-pass with proper aspect-ratio correction
+        let torusChars = null, torusLum = null;
         if (scene === 'torus') {
           torusChars = new Array(cols * rows).fill(' ');
-          torusZ = new Array(cols * rows).fill(0);
-          const A = t * 0.9;
-          const B = t * 0.45;
-          const ramp = '.,-~:;=!*#$@';
-          for (let j = 0; j < 6.28; j += 0.08) {
-            for (let i = 0; i < 6.28; i += 0.03) {
-              const c = Math.sin(i), d = Math.cos(j), e = Math.sin(A), f = Math.sin(j);
-              const g = Math.cos(A), h2 = d + 2, D = 1 / (c * h2 * e + f * g + 5);
-              const l = Math.cos(i), m = Math.cos(B), n = Math.sin(B);
-              const t2 = c * h2 * g - f * e;
-              const x = Math.floor(cols / 2 + (cols * 0.42) * D * (l * h2 * m - t2 * n));
-              const y = Math.floor(rows / 2 + (rows * 0.55) * D * (l * h2 * n + t2 * m));
+          torusLum = new Float32Array(cols * rows);
+          const zBuf = new Float32Array(cols * rows);
+          const A = t * 0.85, B = t * 0.42;
+          const aspect = cellW / cellH;
+          const scaleX = Math.min(cols * aspect, rows) * 0.44 / aspect;
+          const scaleY = Math.min(cols * aspect, rows) * 0.44;
+          for (let j = 0; j < 6.283; j += 0.055) {
+            const ct = Math.cos(j), st = Math.sin(j);
+            for (let i = 0; i < 6.283; i += 0.022) {
+              const sp = Math.sin(i), cp = Math.cos(i);
+              const cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B);
+              const h2 = ct + 2.15;
+              const D = 1 / (sp * h2 * sA + st * cA + 5.2);
+              const t2 = sp * h2 * cA - st * sA;
+              const x = Math.floor(cols / 2 + scaleX * D * (cp * h2 * cB - t2 * sB) * 1.45);
+              const y = Math.floor(rows / 2 + scaleY * D * (cp * h2 * sB + t2 * cB) * 1.45);
+              if (x < 0 || x >= cols || y < 0 || y >= rows) continue;
               const o = x + cols * y;
-              const N = Math.floor(8 * ((f * e - c * d * g) * m - c * d * e - f * g - l * d * n));
-              if (y >= 0 && y < rows && x >= 0 && x < cols && D > torusZ[o]) {
-                torusZ[o] = D;
-                torusChars[o] = ramp[Math.max(0, Math.min(ramp.length - 1, N))];
+              if (D > zBuf[o]) {
+                zBuf[o] = D;
+                const N = ((st * sA - sp * ct * cA) * cB - sp * ct * sA - st * cA - cp * ct * sB);
+                const lum = Math.max(0.05, Math.min(1, (N + 0.3) * 0.72));
+                torusLum[o] = lum;
+                torusChars[o] = RAMP_TORUS[Math.floor(lum * (RAMP_TORUS.length - 1))];
               }
             }
           }
         }
 
+        const cabinX = Math.floor(cols * 0.77);
+        const cabinY = terr.shoreRow - 2;
+
         for (let y = 0; y < rows; y++) {
           let rowStr = '';
+          const ny = y / rows;
+
           for (let x = 0; x < cols; x++) {
-            let ch = ' ';
-            let col = '#666';
             const nx = x / cols;
-            const ny = y / rows;
+            let ch = ' ';
+            let col = '#d4d4d8';
 
             if (scene === 'aurora') {
-              const ridge = 0.54 - 0.14 * Math.sin(nx * 9.5) - 0.07 * Math.cos(nx * 21);
-              const water = 0.68;
-              const cabinX = Math.floor(cols * 0.78);
-              const cabinY = Math.floor(rows * 0.64);
-              if (Math.abs(x - cabinX) <= 2 && Math.abs(y - cabinY) <= 1) {
-                ch = y === cabinY ? '■' : '^';
-                col = '#ffb86c';
-              } else if (y < rows * ridge) {
-                const wave = Math.sin(nx * 7 + t * 0.8 + Math.sin(ny * 4)) * 0.5 + 0.5;
-                const band = Math.exp(-Math.pow((ny - (0.24 + 0.08 * Math.sin(nx * 5 + t))) * 7, 2));
-                if (band > 0.25) {
-                  ch = band > 0.72 ? '▓' : band > 0.45 ? '▒' : '░';
-                  col = wave > 0.5 ? '#50fa7b' : '#8be9fd';
-                } else if (((x * 37 + y * 91) % 73) === 0) {
-                  ch = (x + y) % 2 ? '.' : '*';
-                  col = '#9aa5b1';
-                }
-              } else if (y < rows * water) {
-                ch = ((x + y) % 5 === 0) ? '^' : '▲';
-                col = ny < ridge + 0.06 ? '#d8dee9' : '#4c566a';
+              const shore = terr.shoreRow;
+              // Cozy cabin on right bank
+              if (Math.abs(x - cabinX) <= 3 && y >= cabinY - 1 && y <= shore) {
+                if (y === cabinY - 1) { ch = Math.abs(x - cabinX) <= 2 ? '^' : ' '; col = '#94a3b8'; }
+                else if (y === cabinY && (x === cabinX - 1 || x === cabinX + 1)) { ch = '■'; col = '#fbbf24'; }
+                else { ch = '#'; col = '#475569'; }
+              } else if (y < terr.mtnY[x]) {
+                const skyPx = sampleAuroraSky(nx, ny, t, x, y);
+                if (skyPx) { ch = skyPx.ch; col = skyPx.col; }
+              } else if (y < terr.treeY[x]) {
+                // Shaded alpine rock face using slope + FBM texture
+                const depth = (y - terr.mtnY[x]) / Math.max(1, shore - terr.mtnY[x]);
+                const litSide = terr.mtnSlope[x] < 0 ? 0.28 : -0.14;
+                const snowCap = depth < 0.22 ? 0.32 : 0;
+                const rockTex = fbm(nx * 18, ny * 18, 2) * 0.35;
+                const lum = Math.max(0.08, Math.min(0.95, 0.22 + litSide + snowCap + rockTex));
+                ch = ditherRamp(lum, x, y, RAMP_SOFT);
+                col = lum > 0.66 ? '#cbd5e1' : lum > 0.38 ? '#64748b' : '#334155';
+              } else if (y <= shore) {
+                // Dark pine silhouette
+                ch = (x + y) % 2 === 0 ? '▲' : '▓';
+                col = '#1e293b';
               } else {
-                const ripple = Math.sin(nx * 14 + t * 2 + y * 0.8);
-                if (Math.abs(x - cabinX) <= 1 && y < rows * 0.84) {
-                  ch = ripple > 0 ? '~' : ':';
-                  col = '#ffb86c';
+                // Fjord water reflection: flip sky/mountain/cabin across shoreline with ripple
+                const dist = y - shore;
+                const ripple = Math.sin(dist * 0.75 - t * 2.6 + nx * 12) * 1.4;
+                const rx = Math.max(0, Math.min(cols - 1, Math.round(x + ripple)));
+                const mirrorY = shore - dist;
+
+                // Cabin window reflection column
+                if (Math.abs(rx - cabinX) <= 2 && dist < rows * 0.24 && (hash2(x, Math.floor(y + t * 5)) > 0.42)) {
+                  ch = dist % 2 === 0 ? '~' : '-';
+                  col = '#f59e0b';
+                } else if (mirrorY >= 0 && mirrorY < terr.mtnY[rx]) {
+                  const refSky = sampleAuroraSky(rx / cols, mirrorY / rows, t, rx, mirrorY);
+                  if (refSky && ((x + y) % 2 === 0 || dist % 3 !== 0)) {
+                    ch = refSky.ch === '@' || refSky.ch === '#' ? '~' : refSky.ch;
+                    col = refSky.col;
+                  } else {
+                    ch = dist % 3 === 0 ? '·' : ' ';
+                    col = '#1e293b';
+                  }
                 } else {
-                  ch = ripple > 0.35 ? '~' : '·';
-                  col = ripple > 0 ? '#3b6e6c' : '#263445';
+                  const wave = Math.sin(nx * 18 + t * 1.8 + dist * 0.5);
+                  ch = wave > 0.45 ? '~' : (dist % 2 === 0 ? '·' : ' ');
+                  col = '#273549';
                 }
               }
             } else if (scene === 'rain') {
-              const drop = (y * 0.35 - t * 6 + Math.sin(x * 1.7) * 5) % 8;
-              const skyLine = 0.62 + 0.14 * Math.sin(Math.floor(nx * 16) * 2.3);
-              if (ny > skyLine && ny < 0.86) {
-                ch = (x + y) % 4 === 0 ? '▫' : '█';
-                col = (x % 7 === 0 && y % 3 === 0) ? '#ff79c6' : '#252838';
-              } else if (Math.abs(drop) < 0.85 && (x % 2 === 0)) {
-                ch = '|';
-                col = (x % 6 === 0) ? '#ff79c6' : '#8be9fd';
-              } else if (ny >= 0.86) {
-                ch = Math.sin(nx * 20 + t * 3) > 0.2 ? '─' : '·';
-                col = (x % 5 === 0) ? '#ff79c6' : '#44475a';
+              const skyY = terr.skyLine[x];
+              const streetY = Math.floor(rows * 0.79);
+              // Neon sign strip on one tall building
+              const neonCol = Math.floor(cols * 0.24);
+              const isNeonSign = Math.abs(x - neonCol) <= 1 && y > skyY + 3 && y < streetY - 3;
+              // Rain streaks (2 depth layers)
+              const rainFast = ((y * 0.7 - x * 0.35 - t * 14 + hash2(x, 1) * 12) % 9 + 9) % 9;
+              const rainSlow = ((y * 0.9 - x * 0.45 - t * 9 + hash2(x, 7) * 15) % 13 + 13) % 13;
+
+              if (isNeonSign) {
+                ch = (y % 2 === 0) ? '█' : '▓';
+                col = ((y + Math.floor(t * 2)) % 4 === 0) ? '#f472b6' : '#fb7185';
+              } else if (y >= skyY && y < streetY) {
+                // Building silhouette + lit window pixels
+                const winX = x % 4 === 1;
+                const winY = y % 3 === 1;
+                const lit = hash2(Math.floor(x / 4), Math.floor(y / 3)) > 0.62;
+                if (winX && winY && lit) {
+                  ch = '▪';
+                  col = hash2(x, y) > 0.75 ? '#38bdf8' : '#fcd34d';
+                } else if (rainFast < 0.7 && (x % 3 === 0)) {
+                  ch = '/';
+                  col = '#475569';
+                } else {
+                  ch = (x + y) % 5 === 0 ? ':' : ' ';
+                  col = '#1e293b';
+                }
+              } else if (y >= streetY) {
+                // Wet street neon reflection
+                const refNeon = Math.abs(x - neonCol) <= 3 && hash2(x, Math.floor(y + t * 6)) > 0.45;
+                const puddle = vnoise(nx * 16, ny * 12 - t * 1.5);
+                if (refNeon) {
+                  ch = '~'; col = '#f472b6';
+                } else if (puddle > 0.56) {
+                  ch = puddle > 0.72 ? '=' : '-';
+                  col = puddle > 0.7 ? '#38bdf8' : '#334155';
+                } else if (rainFast < 0.6) {
+                  ch = '/'; col = '#64748b';
+                }
+              } else {
+                // Rain in dark night sky
+                if (rainFast < 0.9) {
+                  ch = '/';
+                  col = (x % 9 === 0) ? '#f472b6' : '#38bdf8';
+                } else if (rainSlow < 0.75) {
+                  ch = '|';
+                  col = '#475569';
+                }
+              }
+            } else if (scene === 'contour') {
+              // Real topographic elevation contour isolines
+              const hVal = fbm(nx * 3.8 + t * 0.14, ny * 3.8 - t * 0.10, 4);
+              const levels = 9;
+              const scaled = hVal * levels;
+              const frac = Math.abs((scaled % 1) - 0.5);
+              if (frac < 0.085) {
+                const band = Math.floor(scaled);
+                ch = frac < 0.03 ? '#' : frac < 0.06 ? '=' : '·';
+                col = band >= 6 ? '#f1fa8c' : band >= 4 ? '#50fa7b' : band >= 2 ? '#38bdf8' : '#64748b';
+              } else if (hVal > 0.62 && (x + y) % 4 === 0) {
+                ch = '.';
+                col = '#1e293b';
               }
             } else if (scene === 'torus') {
-              ch = torusChars[x + cols * y];
+              const o = x + cols * y;
+              ch = torusChars[o];
               if (ch !== ' ') {
-                const idx = '.,-~:;=!*#$@'.indexOf(ch);
-                col = idx > 7 ? '#f1fa8c' : idx > 4 ? '#ffb86c' : '#d94848';
+                const lum = torusLum[o];
+                col = lum > 0.78 ? '#fef08a' : lum > 0.52 ? '#fb923c' : lum > 0.28 ? '#dc2626' : '#7f1d1d';
               }
-            } else if (scene === 'wave') {
-              const v = Math.sin(nx * 10 + t * 1.4) * Math.cos(ny * 8 - t * 0.9);
-              const q = Math.floor((v + 1) * 3.5);
-              const glyphs = ' .:-=+*#';
-              ch = glyphs[Math.max(0, Math.min(7, q))];
-              col = q > 5 ? '#b7c99c' : q > 3 ? '#6272a4' : '#323846';
             }
 
             if (captureText) rowStr += ch;
             if (ch !== ' ') {
-              ctx.fillStyle = useColor ? col : '#d8d8de';
+              const finalCol = useColor ? col : '#d4d4d8';
+              if (finalCol !== lastCol) {
+                ctx.fillStyle = finalCol;
+                lastCol = finalCol;
+              }
               ctx.fillText(ch, x * cellW, y * cellH);
             }
           }
@@ -2253,20 +2088,27 @@
         if (captureText) state.lastAsciiFrame = textOut.join('\n');
       }
 
+      let asciiTime = 0;
+      let lastTs = 0;
+      let lastDraw = 0;
       function asciiLoop(ts) {
         if (!lastTs) lastTs = ts;
         const dt = Math.min(0.05, (ts - lastTs) / 1000);
         lastTs = ts;
         if (state.asciiPlaying) asciiTime += dt * state.asciiSpeed;
 
-        if (state.ws === 'shell') renderAsciiToCanvas(miniCanvas, asciiTime, false);
-        if (state.ws === 'ascii') renderAsciiToCanvas(studioCanvas, asciiTime, true);
+        // Smooth ~28fps terminal cadence
+        if (ts - lastDraw > 34) {
+          lastDraw = ts;
+          if (state.ws === 'shell') renderAsciiToCanvas(miniCanvas, asciiTime, false, false);
+          if (state.ws === 'ascii') renderAsciiToCanvas(studioCanvas, asciiTime, true, true);
+        }
         requestAnimationFrame(asciiLoop);
       }
       requestAnimationFrame(asciiLoop);
 
       /* =========================================================
-       * 5. NOTES (nvim scratchpad with localStorage)
+       * 5. NOTES (nvim scratchpad)
        * ======================================================= */
       const notesEl = $('#notes-editor');
       const gutterEl = $('#notes-gutter');
@@ -2276,12 +2118,7 @@
         'Welcome to your browser TUI scratchpad.',
         '- Press `1-5` (when not typing) to switch workspaces.',
         '- Press `Ctrl+K` for the command palette.',
-        '- Send any file from the `github` browser directly here.',
-        '',
-        '## Next features to add:',
-        '- [ ] Custom wallpaper URL / local upload',
-        '- [ ] Bookmark / launcher dock',
-        '- [ ] Whatever else you want'
+        '- Send any file from the `github` browser directly here.'
       ].join('\n');
 
       notesEl.value = localStorage.getItem('rice.notes') ?? DEFAULT_NOTES;
@@ -2291,13 +2128,10 @@
         const lines = val.split('\n');
         gutterEl.innerHTML = lines.map((_, i) => i + 1).join('<br>');
         gutterEl.scrollTop = notesEl.scrollTop;
-
         const pos = notesEl.selectionStart || 0;
         const before = val.slice(0, pos).split('\n');
-        const ln = before.length;
-        const col = before[before.length - 1].length + 1;
         const words = val.trim() ? val.trim().split(/\s+/).length : 0;
-        $('#notes-cursor-info').textContent = `Ln ${ln}, Col ${col} • ${lines.length} lines • ${words} words`;
+        $('#notes-cursor-info').textContent = `Ln ${before.length}, Col ${before[before.length - 1].length + 1} • ${lines.length} lines • ${words} words`;
       }
 
       function saveNotes() {
@@ -2305,33 +2139,25 @@
         $('#notes-save-state').textContent = 'saved to localStorage';
       }
 
-      notesEl.addEventListener('input', () => {
-        syncNotesUI();
-        saveNotes();
-      });
+      notesEl.addEventListener('input', () => { syncNotesUI(); saveNotes(); });
       notesEl.addEventListener('scroll', () => { gutterEl.scrollTop = notesEl.scrollTop; });
       notesEl.addEventListener('click', syncNotesUI);
       notesEl.addEventListener('keyup', syncNotesUI);
 
       $('#notes-new-btn').addEventListener('click', () => {
         if (notesEl.value && !confirm('Clear scratchpad buffer?')) return;
-        notesEl.value = '';
-        syncNotesUI();
-        saveNotes();
-        toast('buffer cleared');
+        notesEl.value = ''; syncNotesUI(); saveNotes(); toast('buffer cleared');
       });
       $('#notes-copy-btn').addEventListener('click', () => copyText(notesEl.value, 'notes copied'));
       $('#notes-export-btn').addEventListener('click', () => {
         const blob = new Blob([notesEl.value], { type: 'text/markdown' });
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'scratchpad.md';
-        a.click();
+        a.href = URL.createObjectURL(blob); a.download = 'scratchpad.md'; a.click();
       });
       syncNotesUI();
 
       /* =========================================================
-       * COMMAND PALETTE (Ctrl+K) & GLOBAL SHORTCUTS
+       * COMMAND PALETTE & HOTKEYS
        * ======================================================= */
       const paletteBackdrop = $('#palette-backdrop');
       const paletteInput = $('#palette-input');
@@ -2352,15 +2178,14 @@
         { label: 'audio: toggle cava / mirror visualizer', tag: 'viz', run: () => { audioEngine.toggleVizMode(); setWorkspace('audio'); } },
         { label: 'ascii: aurora fjord', tag: 'scene', run: () => { setScene('aurora'); setWorkspace('ascii'); } },
         { label: 'ascii: tokyo rain', tag: 'scene', run: () => { setScene('rain'); setWorkspace('ascii'); } },
+        { label: 'ascii: topo contour', tag: 'scene', run: () => { setScene('contour'); setWorkspace('ascii'); } },
         { label: 'ascii: solar torus', tag: 'scene', run: () => { setScene('torus'); setWorkspace('ascii'); } },
-        { label: 'ascii: topo wave', tag: 'scene', run: () => { setScene('wave'); setWorkspace('ascii'); } },
         { label: 'github: load hyprwm/Hyprland', tag: 'repo', run: () => { setWorkspace('github'); $('#gh-query').value = 'hyprwm/Hyprland'; fetchGithubTarget('hyprwm/Hyprland'); } },
         { label: 'github: load neovim/neovim', tag: 'repo', run: () => { setWorkspace('github'); $('#gh-query').value = 'neovim/neovim'; fetchGithubTarget('neovim/neovim'); } },
         { label: 'system: toggle fullscreen', tag: 'fs', run: () => $('#fs-btn').click() }
       ];
 
       let filteredPal = PALETTE_ACTIONS;
-
       function renderPalette() {
         const q = paletteInput.value.trim().toLowerCase();
         filteredPal = PALETTE_ACTIONS.filter(a => a.label.toLowerCase().includes(q) || a.tag.includes(q));
@@ -2370,46 +2195,25 @@
           const btn = document.createElement('button');
           btn.className = `palette-item ${i === palIdx ? 'selected' : ''}`;
           btn.innerHTML = `<span>${item.label}</span><span class="kbd">${item.tag}</span>`;
-          btn.addEventListener('click', () => {
-            closePalette();
-            item.run();
-          });
+          btn.addEventListener('click', () => { closePalette(); item.run(); });
           paletteList.appendChild(btn);
         });
       }
 
       function openPalette() {
-        paletteBackdrop.classList.add('open');
-        paletteInput.value = '';
-        palIdx = 0;
-        renderPalette();
+        paletteBackdrop.classList.add('open'); paletteInput.value = ''; palIdx = 0; renderPalette();
         setTimeout(() => paletteInput.focus(), 10);
       }
-
-      function closePalette() {
-        paletteBackdrop.classList.remove('open');
-      }
+      function closePalette() { paletteBackdrop.classList.remove('open'); }
 
       $('#open-palette-btn').addEventListener('click', openPalette);
       paletteBackdrop.addEventListener('click', e => { if (e.target === paletteBackdrop) closePalette(); });
       paletteInput.addEventListener('input', () => { palIdx = 0; renderPalette(); });
       paletteInput.addEventListener('keydown', e => {
-        if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          palIdx = Math.min(filteredPal.length - 1, palIdx + 1);
-          renderPalette();
-        } else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          palIdx = Math.max(0, palIdx - 1);
-          renderPalette();
-        } else if (e.key === 'Enter' && filteredPal[palIdx]) {
-          e.preventDefault();
-          const run = filteredPal[palIdx].run;
-          closePalette();
-          run();
-        } else if (e.key === 'Escape') {
-          closePalette();
-        }
+        if (e.key === 'ArrowDown') { e.preventDefault(); palIdx = Math.min(filteredPal.length - 1, palIdx + 1); renderPalette(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); palIdx = Math.max(0, palIdx - 1); renderPalette(); }
+        else if (e.key === 'Enter' && filteredPal[palIdx]) { e.preventDefault(); const r = filteredPal[palIdx].run; closePalette(); r(); }
+        else if (e.key === 'Escape') closePalette();
       });
 
       document.addEventListener('keydown', e => {
@@ -2418,23 +2222,13 @@
           paletteBackdrop.classList.contains('open') ? closePalette() : openPalette();
           return;
         }
-        if (e.key === 'Escape' && paletteBackdrop.classList.contains('open')) {
-          closePalette();
-          return;
-        }
+        if (e.key === 'Escape' && paletteBackdrop.classList.contains('open')) { closePalette(); return; }
         const tag = document.activeElement?.tagName;
-        const typing = tag === 'INPUT' || tag === 'TEXTAREA';
-        if (typing) return;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
-        if (e.key === '/') {
-          e.preventDefault();
-          $('#sidebar-filter').focus();
-        } else if (['1', '2', '3', '4', '5'].includes(e.key)) {
-          setWorkspace(['shell', 'github', 'audio', 'ascii', 'notes'][Number(e.key) - 1]);
-        } else if (e.key === ' ' && state.ws === 'audio') {
-          e.preventDefault();
-          audioEngine.toggle();
-        }
+        if (e.key === '/') { e.preventDefault(); $('#sidebar-filter').focus(); }
+        else if (['1', '2', '3', '4', '5'].includes(e.key)) setWorkspace(['shell', 'github', 'audio', 'ascii', 'notes'][Number(e.key) - 1]);
+        else if (e.key === ' ' && state.ws === 'audio') { e.preventDefault(); audioEngine.toggle(); }
       });
 
       /* =========================================================
@@ -2444,7 +2238,7 @@
       setScene(state.scene);
       setWorkspace(state.ws);
       resizeAsciiCanvases();
-      resizeVizCanvas();
+      resizeAudioCanvases();
     })();
   </script>
 </body>
