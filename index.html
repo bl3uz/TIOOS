@@ -1,736 +1,189 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="obsidian">
+<html lang="en" data-theme="suzume">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>rice.sh — browser tui workspace</title>
+  <title>suzume.sh — tojime browser workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
-      --radius: 4px;
-      --radius-pill: 4px;
-      --blur: 0px;
-    }
-
-    /* THEME 1: OBSIDIAN (Refs #4 & #5) */
-    [data-theme="obsidian"] {
-      --bg: #08080a;
-      --bg-backdrop: radial-gradient(circle at 80% 15%, rgba(217, 72, 72, 0.08), transparent 45%), #08080a;
-      --surface: #101013;
-      --surface-2: #16161b;
-      --surface-hover: #1d1d24;
-      --border: #25252c;
-      --border-active: #ededf0;
-      --text: #ededf0;
-      --text-muted: #767682;
-      --text-dim: #4c4c56;
-      --accent: #ededf0;
-      --accent-fg: #08080a;
-      --highlight: #d94848;
-      --ok: #50fa7b;
-      --warn: #f1fa8c;
-      --radius: 4px;
-      --radius-pill: 4px;
-      --blur: 0px;
-    }
-
-    /* THEME 2: FOREST GLASS (Refs #2 & #3) */
-    [data-theme="forest"] {
-      --bg: #0d120e;
-      --bg-backdrop:
-        radial-gradient(circle at 18% 22%, rgba(122, 168, 116, 0.20), transparent 45%),
-        radial-gradient(circle at 82% 75%, rgba(212, 178, 106, 0.14), transparent 50%),
-        linear-gradient(145deg, #0d130f 0%, #141c16 55%, #0c100d 100%);
-      --surface: rgba(18, 24, 20, 0.82);
-      --surface-2: rgba(26, 34, 28, 0.85);
-      --surface-hover: rgba(38, 49, 41, 0.88);
-      --border: rgba(183, 201, 156, 0.18);
-      --border-active: #b7c99c;
-      --text: #e6eadf;
-      --text-muted: #8a9986;
-      --text-dim: #556352;
-      --accent: #b7c99c;
-      --accent-fg: #101511;
-      --highlight: #e0b973;
-      --ok: #98c379;
-      --warn: #e0b973;
-      --radius: 8px;
-      --radius-pill: 6px;
-      --blur: 14px;
-    }
-
-    /* THEME 3: ARCHIVAL PAPER (Ref #1) */
-    [data-theme="paper"] {
-      --bg: #d9cfb1;
-      --bg-backdrop: linear-gradient(180deg, #cfc5a6 0%, #dcd2b4 100%);
-      --surface: #efe5c7;
-      --surface-2: #e5dab8;
-      --surface-hover: #dcd0ac;
-      --border: #3a3327;
-      --border-active: #b5332a;
-      --text: #1e1b16;
-      --text-muted: #695f4d;
-      --text-dim: #968a73;
-      --accent: #b5332a;
-      --accent-fg: #efe5c7;
-      --highlight: #2e6b46;
-      --ok: #2e6b46;
-      --warn: #9c5a14;
-      --radius: 0px;
-      --radius-pill: 0px;
-      --blur: 0px;
-    }
-
+    :root { --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace; --radius: 0px; --radius-pill: 0px; --blur: 10px; }
+    [data-theme="suzume"] { --bg:#2a74be; --surface:rgba(246,238,218,.88); --surface-2:rgba(235,224,198,.92); --surface-hover:rgba(219,206,176,.9); --border:#3a342c; --border-active:#c23b2b; --text:#1b2229; --text-muted:#585f66; --text-dim:#8a8476; --accent:#c23b2b; --accent-fg:#fbf4e4; --ok:#276e4a; --warn:#b36215; --radius:0px; --radius-pill:0px; --blur:10px; }
+    [data-theme="tokoyo"] { --bg:#0c0d1f; --surface:rgba(13,14,28,.80); --surface-2:rgba(21,22,42,.86); --surface-hover:rgba(36,35,64,.88); --border:rgba(243,184,125,.22); --border-active:#f07167; --text:#f5ebe0; --text-muted:#a89fb5; --text-dim:#665f75; --accent:#f07167; --accent-fg:#0c0d1f; --ok:#72dec2; --warn:#f4b476; --radius:6px; --radius-pill:4px; --blur:14px; }
+    [data-theme="obsidian"] { --bg:#08080a; --surface:rgba(16,16,19,.92); --surface-2:rgba(22,22,27,.95); --surface-hover:#1d1d24; --border:#25252c; --border-active:#ededf0; --text:#ededf0; --text-muted:#767682; --text-dim:#4c4c56; --accent:#ededf0; --accent-fg:#08080a; --ok:#50fa7b; --warn:#f1fa8c; --radius:4px; --radius-pill:4px; --blur:0px; }
+    [data-theme="paper"] { --bg:#d9cfb1; --surface:#efe5c7; --surface-2:#e5dab8; --surface-hover:#dcd0ac; --border:#3a3327; --border-active:#b5332a; --text:#1e1b16; --text-muted:#695f4d; --text-dim:#968a73; --accent:#b5332a; --accent-fg:#efe5c7; --ok:#2e6b46; --warn:#9c5a14; --radius:0px; --radius-pill:0px; --blur:0px; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      height: 100%;
-      width: 100%;
-      background: var(--bg-backdrop);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.5;
-      overflow: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
+    html, body { height: 100%; width: 100%; background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: 13px; line-height: 1.5; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    #bg-scene-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border); }
-    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
-
-    button, input, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-      background: transparent;
-      border: none;
-      outline: none;
-    }
+    button, input, textarea { font-family: inherit; font-size: inherit; color: inherit; background: transparent; border: none; outline: none; }
     button { cursor: pointer; }
-
-    .app-shell {
-      display: grid;
-      grid-template-rows: 40px 1fr 28px;
-      height: 100vh;
-      padding: 8px;
-      gap: 8px;
-    }
-
-    /* TOP BAR */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .bar-group {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--surface);
-      backdrop-filter: blur(var(--blur));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 3px;
-      height: 36px;
-    }
-
-    .ws-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 500;
-      transition: background 120ms ease, color 120ms ease;
-      white-space: nowrap;
-    }
-    .ws-pill:hover { background: var(--surface-hover); color: var(--text); }
+    .app-shell { position: relative; z-index: 1; display: grid; grid-template-rows: 40px 1fr 28px; height: 100vh; padding: 10px; gap: 10px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+    .bar-group { display: flex; align-items: center; gap: 4px; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); padding: 3px; height: 36px; }
+    .ws-pill, .bar-btn { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: var(--radius-pill); color: var(--text-muted); font-size: 12px; white-space: nowrap; }
+    .ws-pill:hover, .bar-btn:hover { background: var(--surface-hover); color: var(--text); }
     .ws-pill.active { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
-    .ws-num { opacity: 0.65; font-size: 11px; }
-
-    .bar-center {
-      flex: 1;
-      max-width: 460px;
-      justify-content: space-between;
-      padding: 3px 8px;
-      overflow: hidden;
-    }
-
-    .now-playing-mini {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--text-dim);
-      flex-shrink: 0;
-    }
+    .ws-num { opacity: .65; font-size: 11px; }
+    .bar-center { flex: 1; max-width: 440px; justify-content: space-between; padding: 3px 8px; overflow: hidden; }
+    .now-playing-mini { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-dim); flex-shrink: 0; }
     .dot.live { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
-
-    .mini-track-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .bar-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-      color: var(--text-muted);
-      font-size: 12px;
-      white-space: nowrap;
-    }
-    .bar-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .mini-track-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: var(--text-muted); }
     .bar-btn strong { color: var(--text); font-weight: 600; }
-
-    /* WORKSPACE */
-    .workspace-frame {
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 8px;
-      min-height: 0;
-    }
-
-    .sidebar {
-      background: var(--surface);
-      backdrop-filter: blur(var(--blur));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      overflow: hidden;
-    }
-
-    .sidebar-search {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .sidebar-search input { width: 100%; font-size: 12px; color: var(--text); }
+    .bar-btn.sealed { color: var(--accent); font-weight: 600; }
+    .workspace-frame { display: grid; grid-template-columns: 230px 1fr; gap: 10px; min-height: 0; transition: opacity 180ms ease, transform 180ms ease; }
+    .app-shell.peeking .workspace-frame { opacity: 0; pointer-events: none; transform: scale(.985); }
+    .sidebar, .panel { background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+    .panel.focused { border-color: var(--border-active); }
+    .sidebar-search { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    .sidebar-search input { width: 100%; font-size: 12px; }
     .sidebar-search input::placeholder { color: var(--text-dim); }
-
-    .kbd {
-      font-size: 10px;
-      padding: 1px 5px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
+    .kbd { font-size: 10px; padding: 1px 5px; border: 1px solid var(--border); border-radius: var(--radius-pill); color: var(--text-muted); flex-shrink: 0; }
     .sidebar-scroll { flex: 1; overflow-y: auto; padding: 8px; }
     .tree-section { margin-bottom: 14px; }
-
-    .tree-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-dim);
-      padding: 2px 6px 4px;
-      letter-spacing: 0.04em;
-    }
-
-    .tree-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 5px 8px;
-      border-radius: var(--radius-pill);
-      color: var(--text-muted);
-      font-size: 12px;
-      text-align: left;
-      gap: 6px;
-    }
+    .tree-heading { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); padding: 2px 6px 4px; }
+    .tree-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 5px 8px; border-radius: var(--radius-pill); color: var(--text-muted); font-size: 12px; text-align: left; gap: 6px; }
     .tree-item:hover { background: var(--surface-hover); color: var(--text); }
     .tree-item.active { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
     .tree-item.hidden-by-filter { display: none; }
-    .tree-tag { font-size: 10px; opacity: 0.7; }
-
-    .sidebar-footer {
-      border-top: 1px solid var(--border);
-      padding: 8px 10px;
-      font-size: 11px;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    .tree-tag { font-size: 10px; opacity: .72; }
+    .sidebar-footer { border-top: 1px solid var(--border); padding: 8px 10px; font-size: 11px; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px; }
     .main-pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
-    .view { display: none; flex: 1; min-height: 0; gap: 8px; }
+    .view { display: none; flex: 1; min-height: 0; gap: 10px; }
     .view.active { display: grid; }
-
-    .panel {
-      background: var(--surface);
-      backdrop-filter: blur(var(--blur));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      min-height: 0;
-      overflow: hidden;
-    }
-    .panel.focused { border-color: var(--border-active); }
-
-    .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 7px 12px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-2);
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .panel-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
+    .panel-header { display: flex; align-items: center; justify-content: space-between; padding: 7px 12px; border-bottom: 1px solid var(--border); background: var(--surface-2); gap: 8px; flex-shrink: 0; }
+    .panel-title { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .panel-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-    .t-btn {
-      padding: 2px 8px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      font-size: 11px;
-      color: var(--text-muted);
-      background: var(--surface);
-      white-space: nowrap;
-    }
+    .t-btn { padding: 2px 8px; border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: 11px; color: var(--text-muted); background: var(--surface); white-space: nowrap; }
     .t-btn:hover { border-color: var(--border-active); color: var(--text); }
-    .t-btn.primary {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* VIEW 1: SHELL */
-    #view-shell {
-      grid-template-columns: 1.35fr 1fr;
-      grid-template-rows: 1fr 230px;
-    }
-
-    .term-output {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      font-size: 12.5px;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+    .t-btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+    #view-shell { grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 230px; }
+    .term-output { flex: 1; overflow-y: auto; padding: 12px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
     .term-line { margin-bottom: 4px; }
-    .term-cmd { color: var(--text); font-weight: 600; }
+    .term-cmd { font-weight: 600; }
     .term-muted { color: var(--text-muted); }
     .term-ok { color: var(--ok); }
-    .term-err { color: var(--highlight); }
-
-    .term-input-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-top: 1px solid var(--border);
-      background: var(--surface-2);
-    }
-    .prompt-prefix { color: var(--highlight); font-weight: 600; white-space: nowrap; font-size: 12px; }
+    .term-err { color: var(--accent); font-weight: 600; }
+    .term-input-row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--border); background: var(--surface-2); }
+    .prompt-prefix { color: var(--accent); font-weight: 700; white-space: nowrap; font-size: 12px; }
     .term-input-row input { flex: 1; font-size: 12.5px; }
-
-    .neofetch-box {
-      padding: 12px;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 14px;
-      align-items: start;
-      overflow-y: auto;
-      font-size: 12px;
-    }
-    .ascii-logo {
-      color: var(--highlight);
-      line-height: 1.22;
-      font-size: 11px;
-      white-space: pre;
-      user-select: none;
-    }
+    .neofetch-box { padding: 12px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; overflow-y: auto; font-size: 12px; }
+    .ascii-logo { color: var(--accent); line-height: 1.22; font-size: 11px; white-space: pre; user-select: none; font-weight: 600; }
     .sys-kv { display: flex; flex-direction: column; gap: 3px; }
-    .sys-kv span.k { color: var(--highlight); font-weight: 600; }
+    .sys-kv span.k { color: var(--accent); font-weight: 700; }
     .swatches { display: flex; gap: 4px; margin-top: 8px; }
     .swatch { width: 14px; height: 14px; border: 1px solid var(--border); }
-
-    .canvas-host {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-      background: #07080b;
-      display: flex;
-      align-items: stretch;
-      justify-content: stretch;
-    }
-    [data-theme="paper"] .canvas-host { background: #14120e; }
-
-    canvas.ascii-canvas { display: block; width: 100%; height: 100%; }
-
-    /* VIEW 2: GITHUB */
-    #view-github {
-      grid-template-columns: 320px 1fr;
-      grid-template-rows: auto 1fr;
-    }
-    .gh-toolbar {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      flex-wrap: wrap;
-    }
-    .gh-input {
-      flex: 1;
-      min-width: 200px;
-      padding: 5px 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      background: var(--surface-2);
-      font-size: 12px;
-    }
+    .canvas-host { flex: 1; position: relative; overflow: hidden; background: #070b14; display: flex; }
+    canvas.ascii-canvas, canvas#viz-canvas, canvas#cover-canvas { display: block; width: 100%; height: 100%; }
+    #view-github { grid-template-columns: 320px 1fr; grid-template-rows: auto 1fr; }
+    .gh-toolbar, .studio-bar { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); flex-wrap: wrap; }
+    .gh-input { flex: 1; min-width: 200px; padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--surface-2); font-size: 12px; }
     .gh-input:focus { border-color: var(--border-active); }
-
     .gh-list { flex: 1; overflow-y: auto; padding: 6px; }
-    .gh-row {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: var(--radius-pill);
-      text-align: left;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .gh-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: var(--radius-pill); text-align: left; font-size: 12px; color: var(--text-muted); }
     .gh-row:hover { background: var(--surface-hover); color: var(--text); }
     .gh-row.active { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
     .gh-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .gh-meta { font-size: 11px; opacity: 0.75; white-space: nowrap; }
-
+    .gh-meta { font-size: 11px; opacity: .75; white-space: nowrap; }
     .code-viewer { flex: 1; overflow: auto; padding: 10px 0; font-size: 12px; line-height: 1.55; }
     .code-line { display: grid; grid-template-columns: 48px 1fr; padding: 0 12px 0 0; }
     .code-line:hover { background: var(--surface-hover); }
     .ln { text-align: right; padding-right: 12px; color: var(--text-dim); user-select: none; }
     .lc { white-space: pre-wrap; word-break: break-word; }
-
-    /* VIEW 3: AUDIO */
-    #view-audio {
-      grid-template-columns: 320px 1fr;
-      grid-template-rows: 1fr;
-    }
+    #view-audio { grid-template-columns: 320px 1fr; grid-template-rows: 1fr; }
     .media-card { padding: 14px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
-    .cover-art {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: #08090c;
-      overflow: hidden;
-      position: relative;
-    }
-    canvas#cover-canvas { width: 100%; height: 100%; display: block; }
-
+    .cover-art { width: 100%; aspect-ratio: 16/10; border: 1px solid var(--border); border-radius: var(--radius); background: #070b14; overflow: hidden; }
     .media-controls { display: flex; align-items: center; justify-content: center; gap: 10px; }
-    .ctrl-btn {
-      width: 34px;
-      height: 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      color: var(--text);
-    }
+    .ctrl-btn { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--radius-pill); }
     .ctrl-btn:hover { border-color: var(--border-active); background: var(--surface-hover); }
-    .ctrl-btn.play {
-      width: 42px;
-      height: 42px;
-      background: var(--accent);
-      color: var(--accent-fg);
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
+    .ctrl-btn.play { width: 42px; height: 42px; background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 700; }
     .range-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-muted); }
     input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
-
-    .track-list {
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .viz-stage { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-    canvas#viz-canvas { width: 100%; height: 100%; display: block; }
-
-    /* VIEW 4: ASCII STUDIO */
-    #view-ascii {
-      grid-template-columns: 1fr;
-      grid-template-rows: auto 1fr;
-    }
-    .studio-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      flex-wrap: wrap;
-    }
+    .track-list { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+    #view-ascii { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
     .studio-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    /* VIEW 5: NOTES */
     #view-notes { grid-template-columns: 1fr; grid-template-rows: 1fr; }
-    .editor-wrap {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 48px 1fr;
-      min-height: 0;
-      overflow: hidden;
-    }
-    .editor-gutter {
-      background: var(--surface-2);
-      border-right: 1px solid var(--border);
-      padding: 12px 8px 12px 0;
-      text-align: right;
-      color: var(--text-dim);
-      font-size: 12.5px;
-      line-height: 1.6;
-      overflow: hidden;
-      user-select: none;
-    }
-    .editor-textarea {
-      width: 100%;
-      height: 100%;
-      padding: 12px;
-      resize: none;
-      font-size: 12.5px;
-      line-height: 1.6;
-      color: var(--text);
-      overflow-y: auto;
-    }
-    .nvim-statusline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 12px;
-      background: var(--surface-2);
-      border-top: 1px solid var(--border);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .mode-badge {
-      background: var(--accent);
-      color: var(--accent-fg);
-      padding: 1px 6px;
-      font-weight: 700;
-      margin-right: 8px;
-    }
-
-    /* FOOTER */
-    .footer-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      font-size: 11px;
-      color: var(--text-muted);
-      gap: 12px;
-    }
+    .editor-wrap { flex: 1; display: grid; grid-template-columns: 48px 1fr; min-height: 0; overflow: hidden; }
+    .editor-gutter { background: var(--surface-2); border-right: 1px solid var(--border); padding: 12px 8px 12px 0; text-align: right; color: var(--text-dim); font-size: 12.5px; line-height: 1.6; overflow: hidden; user-select: none; }
+    .editor-textarea { width: 100%; height: 100%; padding: 12px; resize: none; font-size: 12.5px; line-height: 1.6; overflow-y: auto; }
+    .nvim-statusline { display: flex; align-items: center; justify-content: space-between; padding: 4px 12px; background: var(--surface-2); border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); }
+    .mode-badge { background: var(--accent); color: var(--accent-fg); padding: 1px 6px; font-weight: 700; margin-right: 8px; }
+    .footer-bar { display: flex; align-items: center; justify-content: space-between; padding: 0 10px; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); font-size: 11px; color: var(--text-muted); gap: 12px; }
     .footer-hints { display: flex; align-items: center; gap: 12px; overflow: hidden; white-space: nowrap; }
-
-    /* COMMAND PALETTE */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 12vh;
-      z-index: 100;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.55); backdrop-filter: blur(4px); display: none; align-items: flex-start; justify-content: center; padding-top: 12vh; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .palette {
-      width: min(560px, 92vw);
-      background: var(--surface);
-      border: 1px solid var(--border-active);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
-    }
-    .palette-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-2);
-    }
+    .palette { width: min(560px, 92vw); background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border-active); border-radius: var(--radius); overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+    .palette-input-wrap { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
     .palette-input-wrap input { flex: 1; font-size: 13px; }
     .palette-list { max-height: 300px; overflow-y: auto; padding: 6px; }
-    .palette-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 7px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: left;
-    }
-    .palette-item.selected, .palette-item:hover {
-      background: var(--accent);
-      color: var(--accent-fg);
-      font-weight: 600;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 44px;
-      right: 16px;
-      padding: 6px 12px;
-      background: var(--accent);
-      color: var(--accent-fg);
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 600;
-      opacity: 0;
-      transform: translateY(8px);
-      pointer-events: none;
-      transition: opacity 160ms ease, transform 160ms ease;
-      z-index: 200;
-    }
+    .palette-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: var(--radius-pill); font-size: 12px; color: var(--text-muted); text-align: left; }
+    .palette-item.selected, .palette-item:hover { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+    .toast { position: fixed; bottom: 44px; right: 16px; padding: 6px 12px; background: var(--accent); color: var(--accent-fg); border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 160ms ease, transform 160ms ease; z-index: 200; }
     .toast.show { opacity: 1; transform: translateY(0); }
-
     @media (max-width: 900px) {
-      .workspace-frame { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
+      .workspace-frame { grid-template-columns: 1fr; } .sidebar, .bar-center { display: none; }
       #view-shell { grid-template-columns: 1fr; grid-template-rows: 1fr 200px 180px; }
       #view-github, #view-audio { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-      .bar-center { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- TOP BAR -->
+  <canvas id="bg-scene-canvas"></canvas>
+  <div class="app-shell" id="app-shell">
     <header class="topbar">
-      <div class="bar-group" role="tablist" aria-label="Workspaces">
+      <div class="bar-group">
         <button class="ws-pill active" data-ws="shell"><span class="ws-num">1</span>shell</button>
         <button class="ws-pill" data-ws="github"><span class="ws-num">2</span>github</button>
         <button class="ws-pill" data-ws="audio"><span class="ws-num">3</span>audio</button>
         <button class="ws-pill" data-ws="ascii"><span class="ws-num">4</span>ascii</button>
         <button class="ws-pill" data-ws="notes"><span class="ws-num">5</span>notes</button>
       </div>
-
       <div class="bar-group bar-center">
-        <button class="now-playing-mini" id="bar-audio-toggle" title="Click to Play/Pause audio">
+        <button class="now-playing-mini" id="bar-audio-toggle" title="Play/Pause audio">
           <span class="dot" id="bar-audio-dot"></span>
-          <span class="mini-track-text" id="bar-audio-label">audio: idle — click to play synth</span>
+          <span class="mini-track-text" id="bar-audio-label">audio: suzume — sky doorway (idle)</span>
         </button>
-        <button class="bar-btn" id="open-palette-btn" title="Open Command Palette (Ctrl+K)">
-          <span>cmd</span> <span class="kbd">^K</span>
-        </button>
+        <button class="bar-btn" id="open-palette-btn"><span>cmd</span><span class="kbd">^K</span></button>
       </div>
-
       <div class="bar-group">
-        <button class="bar-btn" id="theme-cycle-btn" title="Cycle theme (obsidian / forest / paper)">
-          <span>theme:</span><strong id="theme-name-label">obsidian</strong>
-        </button>
-        <button class="bar-btn" id="fs-btn" title="Toggle Fullscreen">[fs]</button>
-        <button class="bar-btn" id="clock-btn" title="Toggle 24h / 12h clock">00:00:00</button>
+        <button class="bar-btn" id="door-lock-btn"><span>door:</span><strong id="door-state-label">open</strong></button>
+        <button class="bar-btn" id="peek-btn">[peek]</button>
+        <button class="bar-btn" id="theme-cycle-btn"><span>theme:</span><strong id="theme-name-label">suzume</strong></button>
+        <button class="bar-btn" id="fs-btn">[fs]</button>
+        <button class="bar-btn" id="clock-btn">00:00:00</button>
       </div>
     </header>
 
-    <!-- MAIN FRAME -->
     <div class="workspace-frame">
-      <!-- SIDEBAR TREE -->
       <aside class="sidebar">
-        <div class="sidebar-search">
-          <input id="sidebar-filter" type="text" placeholder="filter modules..." autocomplete="off" />
-          <span class="kbd">/</span>
-        </div>
-
+        <div class="sidebar-search"><input id="sidebar-filter" type="text" placeholder="filter modules..." autocomplete="off" /><span class="kbd">/</span></div>
         <div class="sidebar-scroll" id="sidebar-tree">
           <div class="tree-section">
             <div class="tree-heading"><span>workspaces</span><span>5</span></div>
-            <button class="tree-item active" data-action="ws:shell"><span>~ shell</span><span class="tree-tag">tui</span></button>
+            <button class="tree-item active" data-action="ws:shell"><span>~ shell</span><span class="tree-tag">tojime</span></button>
             <button class="tree-item" data-action="ws:github"><span>~ github</span><span class="tree-tag">api</span></button>
             <button class="tree-item" data-action="ws:audio"><span>~ audio</span><span class="tree-tag">cava</span></button>
             <button class="tree-item" data-action="ws:ascii"><span>~ ascii</span><span class="tree-tag">canvas</span></button>
-            <button class="tree-item" data-action="ws:notes"><span>~ notes</span><span class="tree-tag">nvim</span></button>
+            <button class="tree-item" data-action="ws:notes"><span>~ notes</span><span class="tree-tag">log</span></button>
           </div>
-
           <div class="tree-section">
-            <div class="tree-heading"><span>scenes</span><span>4</span></div>
+            <div class="tree-heading"><span>ascii scenes</span><span>5</span></div>
+            <button class="tree-item active" data-action="scene:doorway"><span>suzume doorway</span><span class="tree-tag">main</span></button>
             <button class="tree-item" data-action="scene:aurora"><span>aurora fjord</span><span class="tree-tag">fbm</span></button>
             <button class="tree-item" data-action="scene:rain"><span>tokyo rain</span><span class="tree-tag">neon</span></button>
             <button class="tree-item" data-action="scene:contour"><span>topo contour</span><span class="tree-tag">iso</span></button>
             <button class="tree-item" data-action="scene:torus"><span>solar torus</span><span class="tree-tag">3d</span></button>
           </div>
-
           <div class="tree-section">
-            <div class="tree-heading"><span>themes</span><span>3</span></div>
+            <div class="tree-heading"><span>themes</span><span>4</span></div>
+            <button class="tree-item" data-action="theme:suzume"><span>suzume sky</span><span class="tree-tag">day</span></button>
+            <button class="tree-item" data-action="theme:tokoyo"><span>ever-after</span><span class="tree-tag">dusk</span></button>
             <button class="tree-item" data-action="theme:obsidian"><span>obsidian</span><span class="tree-tag">dark</span></button>
-            <button class="tree-item" data-action="theme:forest"><span>forest glass</span><span class="tree-tag">blur</span></button>
             <button class="tree-item" data-action="theme:paper"><span>archival paper</span><span class="tree-tag">dwm</span></button>
           </div>
-
           <div class="tree-section">
             <div class="tree-heading"><span>repos</span><span>quick</span></div>
             <button class="tree-item" data-action="repo:hyprwm/Hyprland"><span>hyprwm/Hyprland</span><span class="tree-tag">c++</span></button>
@@ -738,60 +191,35 @@
             <button class="tree-item" data-action="repo:elkowar/eww"><span>elkowar/eww</span><span class="tree-tag">rust</span></button>
           </div>
         </div>
-
         <div class="sidebar-footer">
-          <div style="display:flex;justify-content:space-between;">
-            <span>net</span><span id="net-status">online</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;">
-            <span>viewport</span><span id="vp-size">0x0</span>
-          </div>
+          <div style="display:flex;justify-content:space-between;"><span>keystone</span><span id="keystone-status">open</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>viewport</span><span id="vp-size">0x0</span></div>
         </div>
       </aside>
 
-      <!-- MAIN PANELS -->
       <main class="main-pane">
-        <!-- 1. SHELL VIEW -->
         <section class="view active" id="view-shell">
-          <div class="panel focused" style="grid-row: 1 / -1;">
+          <div class="panel focused" style="grid-row:1/-1;">
             <div class="panel-header">
-              <div class="panel-title"><span>urxvt — zsh</span></div>
-              <div class="panel-actions">
-                <button class="t-btn" id="term-help-btn">[help]</button>
-                <button class="t-btn" id="term-clear-btn">[clear]</button>
-              </div>
+              <div class="panel-title">urxvt — suzume@tojime</div>
+              <div class="panel-actions"><button class="t-btn" id="term-help-btn">[help]</button><button class="t-btn" id="term-clear-btn">[clear]</button></div>
             </div>
             <div class="term-output" id="term-output"></div>
             <form class="term-input-row" id="term-form">
-              <span class="prompt-prefix">guest@rice:~$</span>
-              <input id="term-input" type="text" placeholder="type 'help', 'neofetch', 'gh neovim/neovim', 'play'..." autocomplete="off" spellcheck="false" />
+              <span class="prompt-prefix">suzume@tojime:~$</span>
+              <input id="term-input" type="text" placeholder="try 'help', 'lock', 'theme tokoyo', 'gh neovim/neovim'..." autocomplete="off" spellcheck="false" />
             </form>
           </div>
-
           <div class="panel">
-            <div class="panel-header">
-              <div class="panel-title">neofetch</div>
-              <div class="panel-actions">
-                <button class="t-btn" id="refresh-fetch-btn">[refresh]</button>
-              </div>
-            </div>
+            <div class="panel-header"><div class="panel-title">neofetch — tojime</div><div class="panel-actions"><button class="t-btn" id="refresh-fetch-btn">[refresh]</button></div></div>
             <div class="neofetch-box" id="neofetch-box"></div>
           </div>
-
-          <div class="panel" style="grid-column: 2;">
-            <div class="panel-header">
-              <div class="panel-title">scene — <span id="mini-scene-name">aurora fjord</span></div>
-              <div class="panel-actions">
-                <button class="t-btn" id="goto-ascii-btn">[expand ↗]</button>
-              </div>
-            </div>
-            <div class="canvas-host">
-              <canvas class="ascii-canvas" id="mini-ascii-canvas"></canvas>
-            </div>
+          <div class="panel" style="grid-column:2;">
+            <div class="panel-header"><div class="panel-title">scene — <span id="mini-scene-name">suzume doorway</span></div><div class="panel-actions"><button class="t-btn" id="goto-ascii-btn">[expand ↗]</button></div></div>
+            <div class="canvas-host"><canvas class="ascii-canvas" id="mini-ascii-canvas"></canvas></div>
           </div>
         </section>
 
-        <!-- 2. GITHUB VIEW -->
         <section class="view" id="view-github">
           <form class="gh-toolbar" id="gh-form">
             <span style="color:var(--text-muted);font-size:12px;">github://</span>
@@ -801,100 +229,42 @@
             <button type="button" class="t-btn" id="gh-clone-btn">[copy clone]</button>
             <button type="button" class="t-btn" id="gh-open-btn">[open ↗]</button>
           </form>
-
           <div class="panel">
-            <div class="panel-header">
-              <div class="panel-title" id="gh-tree-title">tree</div>
-              <div class="panel-actions">
-                <span class="gh-meta" id="gh-repo-stats">—</span>
-              </div>
-            </div>
-            <div class="gh-list" id="gh-list">
-              <div style="padding:12px;color:var(--text-muted);font-size:12px;">
-                Press [fetch] or pick a repo in the sidebar to browse live GitHub repositories &amp; files.
-              </div>
-            </div>
+            <div class="panel-header"><div class="panel-title" id="gh-tree-title">tree</div><div class="panel-actions"><span class="gh-meta" id="gh-repo-stats">—</span></div></div>
+            <div class="gh-list" id="gh-list"><div style="padding:12px;color:var(--text-muted);font-size:12px;">Press [fetch] or pick a repo in the sidebar.</div></div>
           </div>
-
           <div class="panel focused">
-            <div class="panel-header">
-              <div class="panel-title" id="gh-file-title">viewer</div>
-              <div class="panel-actions">
-                <button class="t-btn" id="gh-copy-file-btn">[copy file]</button>
-                <button class="t-btn" id="gh-to-notes-btn">[send to notes]</button>
-              </div>
-            </div>
-            <div class="code-viewer" id="gh-viewer">
-              <div style="padding:16px;color:var(--text-muted);font-size:12px;">
-                Select any file from the repo tree to inspect its source directly in the browser.
-              </div>
-            </div>
+            <div class="panel-header"><div class="panel-title" id="gh-file-title">viewer</div><div class="panel-actions"><button class="t-btn" id="gh-copy-file-btn">[copy file]</button><button class="t-btn" id="gh-to-notes-btn">[send to notes]</button></div></div>
+            <div class="code-viewer" id="gh-viewer"><div style="padding:16px;color:var(--text-muted);font-size:12px;">Select any file from the repo tree to inspect its source.</div></div>
           </div>
         </section>
 
-        <!-- 3. AUDIO VIEW -->
         <section class="view" id="view-audio">
           <div class="panel">
             <div class="panel-header">
               <div class="panel-title">media</div>
-              <div class="panel-actions">
-                <label class="t-btn" style="cursor:pointer;">
-                  [+ load file]
-                  <input type="file" id="audio-file-input" accept="audio/*" style="display:none;" />
-                </label>
-              </div>
+              <div class="panel-actions"><label class="t-btn" style="cursor:pointer;">[+ load file]<input type="file" id="audio-file-input" accept="audio/*" style="display:none;" /></label></div>
             </div>
-
             <div class="media-card">
-              <div class="cover-art">
-                <canvas id="cover-canvas"></canvas>
-              </div>
-
-              <div>
-                <div id="track-title" style="font-weight:700;font-size:14px;">01. midnight terminal</div>
-                <div id="track-artist" style="color:var(--text-muted);font-size:12px;">procedural web synth • 90 bpm</div>
-              </div>
-
-              <div class="media-controls">
-                <button class="ctrl-btn" id="prev-track-btn" title="Previous track">|&lt;</button>
-                <button class="ctrl-btn play" id="play-pause-btn" title="Play / Pause">▶</button>
-                <button class="ctrl-btn" id="next-track-btn" title="Next track">&gt;|</button>
-              </div>
-
-              <div class="range-row">
-                <span id="audio-time-cur">0:00</span>
-                <input type="range" id="audio-seek" min="0" max="100" value="0" />
-                <span id="audio-time-dur">∞</span>
-              </div>
-
-              <div class="range-row">
-                <button class="t-btn" id="mute-btn">[vol]</button>
-                <input type="range" id="audio-vol" min="0" max="1" step="0.01" value="0.65" />
-                <span id="vol-pct">65%</span>
-              </div>
-
+              <div class="cover-art"><canvas id="cover-canvas"></canvas></div>
+              <div><div id="track-title" style="font-weight:700;font-size:14px;">01. suzume — sky doorway</div><div id="track-artist" style="color:var(--text-muted);font-size:12px;">web synth • pentatonic chime • 84 bpm</div></div>
+              <div class="media-controls"><button class="ctrl-btn" id="prev-track-btn">|&lt;</button><button class="ctrl-btn play" id="play-pause-btn">▶</button><button class="ctrl-btn" id="next-track-btn">&gt;|</button></div>
+              <div class="range-row"><span id="audio-time-cur">0:00</span><input type="range" id="audio-seek" min="0" max="100" value="0" /><span id="audio-time-dur">∞</span></div>
+              <div class="range-row"><button class="t-btn" id="mute-btn">[vol]</button><input type="range" id="audio-vol" min="0" max="1" step="0.01" value="0.65" /><span id="vol-pct">65%</span></div>
               <div class="track-list" id="track-list"></div>
             </div>
           </div>
-
-          <div class="panel focused viz-stage">
-            <div class="panel-header">
-              <div class="panel-title">visualizer — <span id="viz-mode-label">cava bars</span></div>
-              <div class="panel-actions">
-                <button class="t-btn" id="viz-toggle-btn">[mode: bars | mirror]</button>
-              </div>
-            </div>
-            <div class="canvas-host">
-              <canvas id="viz-canvas"></canvas>
-            </div>
+          <div class="panel focused">
+            <div class="panel-header"><div class="panel-title">visualizer — <span id="viz-mode-label">cava bars</span></div><div class="panel-actions"><button class="t-btn" id="viz-toggle-btn">[mode: bars | mirror]</button></div></div>
+            <div class="canvas-host"><canvas id="viz-canvas"></canvas></div>
           </div>
         </section>
 
-        <!-- 4. ASCII STUDIO VIEW -->
         <section class="view" id="view-ascii">
           <div class="studio-bar">
             <div class="studio-controls">
               <button class="t-btn primary" id="ascii-play-btn">[pause]</button>
+              <button class="t-btn primary" data-scene-pick="doorway">suzume doorway</button>
               <button class="t-btn" data-scene-pick="aurora">aurora fjord</button>
               <button class="t-btn" data-scene-pick="rain">tokyo rain</button>
               <button class="t-btn" data-scene-pick="contour">topo contour</button>
@@ -902,136 +272,72 @@
             </div>
             <div class="studio-controls">
               <span id="ascii-dims" style="font-size:11px;color:var(--text-dim);">0×0</span>
-              <label style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:6px;">
-                speed
-                <input type="range" id="ascii-speed" min="0.2" max="2.5" step="0.1" value="1" style="width:76px;" />
-              </label>
+              <label style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:6px;">speed<input type="range" id="ascii-speed" min="0.2" max="2.5" step="0.1" value="1" style="width:76px;" /></label>
               <button class="t-btn" id="ascii-density-btn">[density: fine]</button>
               <button class="t-btn" id="ascii-color-btn">[color: on]</button>
               <button class="t-btn" id="ascii-copy-btn">[copy frame]</button>
               <button class="t-btn" id="ascii-export-btn">[export .txt]</button>
             </div>
           </div>
-
-          <div class="panel focused">
-            <div class="canvas-host">
-              <canvas class="ascii-canvas" id="studio-ascii-canvas"></canvas>
-            </div>
-          </div>
+          <div class="panel focused"><div class="canvas-host"><canvas class="ascii-canvas" id="studio-ascii-canvas"></canvas></div></div>
         </section>
 
-        <!-- 5. NOTES VIEW -->
         <section class="view" id="view-notes">
           <div class="panel focused">
-            <div class="panel-header">
-              <div class="panel-title">nvim — ~/scratchpad.md</div>
-              <div class="panel-actions">
-                <button class="t-btn" id="notes-new-btn">[new]</button>
-                <button class="t-btn" id="notes-copy-btn">[copy]</button>
-                <button class="t-btn" id="notes-export-btn">[export .md]</button>
-              </div>
-            </div>
-            <div class="editor-wrap">
-              <div class="editor-gutter" id="notes-gutter">1</div>
-              <textarea class="editor-textarea" id="notes-editor" spellcheck="false" placeholder="-- start typing... auto-saved locally"></textarea>
-            </div>
-            <div class="nvim-statusline">
-              <div>
-                <span class="mode-badge">INSERT</span>
-                <span id="notes-save-state">saved to localStorage</span>
-              </div>
-              <div id="notes-cursor-info">Ln 1, Col 1 • 0 lines • 0 words</div>
-            </div>
+            <div class="panel-header"><div class="panel-title">nvim — ~/tojime-log.md</div><div class="panel-actions"><button class="t-btn" id="notes-new-btn">[new]</button><button class="t-btn" id="notes-copy-btn">[copy]</button><button class="t-btn" id="notes-export-btn">[export .md]</button></div></div>
+            <div class="editor-wrap"><div class="editor-gutter" id="notes-gutter">1</div><textarea class="editor-textarea" id="notes-editor" spellcheck="false"></textarea></div>
+            <div class="nvim-statusline"><div><span class="mode-badge">INSERT</span><span id="notes-save-state">saved</span></div><div id="notes-cursor-info">Ln 1, Col 1</div></div>
           </div>
         </section>
       </main>
     </div>
 
-    <!-- FOOTER STATUSLINE -->
     <footer class="footer-bar">
       <div class="footer-hints">
         <span><span class="kbd">1-5</span> workspace</span>
-        <span><span class="kbd">^K</span> command palette</span>
-        <span><span class="kbd">/</span> filter sidebar</span>
-        <span><span class="kbd">Space</span> play/pause (in audio)</span>
+        <span><span class="kbd">^K</span> palette</span>
+        <span><span class="kbd">h</span> peek sky</span>
+        <span><span class="kbd">/</span> filter</span>
       </div>
-      <div id="footer-status">ready • zero dead buttons</div>
+      <div id="footer-status">suzume.sh • door ajar</div>
     </footer>
   </div>
 
-  <!-- COMMAND PALETTE -->
   <div class="modal-backdrop" id="palette-backdrop">
-    <div class="palette" role="dialog" aria-label="Command Palette">
-      <div class="palette-input-wrap">
-        <span style="color:var(--highlight);font-weight:700;">&gt;</span>
-        <input id="palette-input" type="text" placeholder="type a command, workspace, theme, or scene..." autocomplete="off" />
-        <span class="kbd">esc</span>
-      </div>
+    <div class="palette" role="dialog">
+      <div class="palette-input-wrap"><span style="color:var(--accent);font-weight:700;">&gt;</span><input id="palette-input" type="text" placeholder="type command, theme, door action, or scene..." autocomplete="off" /><span class="kbd">esc</span></div>
       <div class="palette-list" id="palette-list"></div>
     </div>
   </div>
-
   <div class="toast" id="toast">copied</div>
 
   <script>
     (() => {
-      const $ = (sel, root = document) => root.querySelector(sel);
-      const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
       const state = {
-        ws: localStorage.getItem('rice.ws') || 'shell',
-        theme: localStorage.getItem('rice.theme') || 'obsidian',
-        scene: localStorage.getItem('rice.scene') || 'aurora',
-        asciiPlaying: true,
-        asciiColor: true,
-        asciiFine: true,
-        asciiSpeed: 1,
-        clock24h: true,
-        startTime: Date.now(),
-        lastAsciiFrame: '',
-        gh: {
-          owner: '',
-          repo: '',
-          branch: 'main',
-          path: '',
-          mode: 'idle',
-          currentFileText: '',
-          currentFileName: ''
-        }
+        ws: localStorage.getItem('suzume.ws') || 'shell',
+        theme: localStorage.getItem('suzume.theme') || 'suzume',
+        scene: localStorage.getItem('suzume.scene') || 'doorway',
+        doorLocked: localStorage.getItem('suzume.locked') === 'true',
+        peeking: false, asciiPlaying: true, asciiColor: true, asciiFine: true, asciiSpeed: 1, clock24h: true,
+        startTime: Date.now(), lastAsciiFrame: '',
+        gh: { owner: '', repo: '', branch: 'main', path: '', mode: 'idle', currentFileText: '', currentFileName: '' }
       };
 
-      const toastEl = $('#toast');
-      let toastTimer = null;
-      function toast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
-      }
+      const toastEl = $('#toast'); let toastT = null;
+      const toast = m => { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 1700); };
+      const setFooter = m => $('#footer-status').textContent = m;
+      const copyText = (t, l = 'copied') => t ? navigator.clipboard.writeText(t).then(() => toast(l)).catch(() => toast('clipboard blocked')) : toast('nothing to copy');
+      const THEMES = ['suzume', 'tokoyo', 'obsidian', 'paper'];
 
-      function setFooter(msg) {
-        $('#footer-status').textContent = msg;
-      }
-
-      function copyText(txt, label = 'copied to clipboard') {
-        if (!txt) return toast('nothing to copy');
-        navigator.clipboard.writeText(txt).then(() => toast(label)).catch(() => toast('clipboard blocked'));
-      }
-
-      /* =========================================================
-       * WORKSPACE & THEME
-       * ======================================================= */
       function setWorkspace(ws) {
         if (!['shell', 'github', 'audio', 'ascii', 'notes'].includes(ws)) return;
-        state.ws = ws;
-        localStorage.setItem('rice.ws', ws);
-
-        $$('.ws-pill').forEach(el => el.classList.toggle('active', el.dataset.ws === ws));
-        $$('.view').forEach(el => el.classList.toggle('active', el.id === `view-${ws}`));
-        $$('.tree-item[data-action^="ws:"]').forEach(el => {
-          el.classList.toggle('active', el.dataset.action === `ws:${ws}`);
-        });
-
+        state.ws = ws; localStorage.setItem('suzume.ws', ws);
+        if (state.peeking) togglePeek(false);
+        $$('.ws-pill').forEach(e => e.classList.toggle('active', e.dataset.ws === ws));
+        $$('.view').forEach(e => e.classList.toggle('active', e.id === `view-${ws}`));
+        $$('.tree-item[data-action^="ws:"]').forEach(e => e.classList.toggle('active', e.dataset.action === `ws:${ws}`));
         setFooter(`workspace: ${ws}`);
         if (ws === 'shell') setTimeout(() => $('#term-input').focus(), 20);
         if (ws === 'notes') setTimeout(() => $('#notes-editor').focus(), 20);
@@ -1039,562 +345,363 @@
         if (ws === 'audio') resizeAudioCanvases();
       }
 
-      const THEMES = ['obsidian', 'forest', 'paper'];
       function setTheme(theme) {
         if (!THEMES.includes(theme)) return;
-        state.theme = theme;
-        localStorage.setItem('rice.theme', theme);
+        state.theme = theme; localStorage.setItem('suzume.theme', theme);
         document.documentElement.setAttribute('data-theme', theme);
         $('#theme-name-label').textContent = theme;
+        $$('.tree-item[data-action^="theme:"]').forEach(b => b.classList.toggle('active', b.dataset.action === `theme:${theme}`));
+        renderNeofetch(); setFooter(`theme: ${theme}`);
+      }
+
+      function setDoorLocked(locked, silent = false) {
+        state.doorLocked = locked; localStorage.setItem('suzume.locked', String(locked));
+        $('#door-state-label').textContent = locked ? 'locked' : 'open';
+        $('#door-lock-btn').classList.toggle('sealed', locked);
+        $('#keystone-status').textContent = locked ? 'sealed' : 'open';
         renderNeofetch();
-        setFooter(`theme: ${theme}`);
+        setFooter(locked ? 'tojime: back door sealed' : 'door ajar — ever-after light');
+        if (!silent) { audioEngine.playDoorChime(locked); toast(locked ? 'door locked' : 'door opened'); }
       }
 
-      $$('.ws-pill').forEach(btn => btn.addEventListener('click', () => setWorkspace(btn.dataset.ws)));
-      $('#theme-cycle-btn').addEventListener('click', () => {
-        const next = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length];
-        setTheme(next);
-      });
-
-      /* =========================================================
-       * CLOCK, FULLSCREEN, VIEWPORT, SIDEBAR
-       * ======================================================= */
-      function updateClock() {
-        const d = new Date();
-        const opts = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: !state.clock24h };
-        $('#clock-btn').textContent = d.toLocaleTimeString([], opts);
+      function togglePeek(force) {
+        state.peeking = typeof force === 'boolean' ? force : !state.peeking;
+        $('#app-shell').classList.toggle('peeking', state.peeking);
+        $('#peek-btn').textContent = state.peeking ? '[show ui]' : '[peek]';
+        setFooter(state.peeking ? 'peeking sky (press h or [show ui])' : `workspace: ${state.ws}`);
       }
-      setInterval(updateClock, 1000);
-      updateClock();
 
-      $('#clock-btn').addEventListener('click', () => {
-        state.clock24h = !state.clock24h;
-        updateClock();
-        toast(state.clock24h ? '24h clock' : '12h clock');
-      });
+      $$('.ws-pill').forEach(b => b.addEventListener('click', () => setWorkspace(b.dataset.ws)));
+      $('#theme-cycle-btn').addEventListener('click', () => setTheme(THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length]));
+      $('#door-lock-btn').addEventListener('click', () => setDoorLocked(!state.doorLocked));
+      $('#peek-btn').addEventListener('click', () => togglePeek());
 
-      $('#fs-btn').addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen?.().catch(() => toast('fullscreen blocked'));
-        } else {
-          document.exitFullscreen?.();
+      // Shinkai Scenic Wallpaper Canvas
+      const bgCanvas = $('#bg-scene-canvas'), bgCtx = bgCanvas.getContext('2d');
+      const resizeBg = () => { bgCanvas.width = Math.floor(innerWidth * devicePixelRatio); bgCanvas.height = Math.floor(innerHeight * devicePixelRatio); };
+      window.addEventListener('resize', resizeBg); resizeBg();
+      const CLOUDS = [{x:.14,y:.44,s:1.25,v:.0045},{x:.46,y:.36,s:1.55,v:.0032},{x:.80,y:.42,s:1.30,v:.0052},{x:.96,y:.52,s:.95,v:.0065}];
+
+      function drawCumulus(ctx, cx, cy, s, night) {
+        const puffs = [[0,0,115],[-85,22,85],[90,26,88],[-150,48,60],[155,50,62],[-35,-45,78],[45,-35,72]];
+        ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
+        for (const [px, py, r] of puffs) {
+          const g = ctx.createRadialGradient(px, py+12, r*.2, px, py+10, r*1.15);
+          g.addColorStop(0, night ? 'rgba(130,58,92,.28)' : 'rgba(155,198,232,.72)');
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py+14, r*1.1, 0, Math.PI*2); ctx.fill();
         }
-      });
-
-      function updateTelemetry() {
-        $('#vp-size').textContent = `${window.innerWidth}x${window.innerHeight}`;
-        $('#net-status').textContent = navigator.onLine ? 'online' : 'offline';
+        for (const [px, py, r] of puffs) {
+          const g = ctx.createRadialGradient(px-r*.2, py-r*.35, r*.1, px, py, r);
+          if (night) { g.addColorStop(0,'rgba(247,174,128,.35)'); g.addColorStop(.65,'rgba(156,72,102,.18)'); g.addColorStop(1,'rgba(40,22,58,0)'); }
+          else { g.addColorStop(0,'rgba(255,253,246,.96)'); g.addColorStop(.7,'rgba(242,246,250,.75)'); g.addColorStop(1,'rgba(200,225,246,0)'); }
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.restore();
       }
-      window.addEventListener('resize', () => {
-        updateTelemetry();
-        resizeAsciiCanvases();
-        resizeAudioCanvases();
-      });
-      window.addEventListener('online', updateTelemetry);
-      window.addEventListener('offline', updateTelemetry);
-      updateTelemetry();
+
+      function drawDoor(ctx, dx, horizonY, doorH, tokoyo, locked, t) {
+        const doorW = doorH * .54, topY = horizonY - doorH + 10, leftX = dx - doorW / 2;
+        ctx.save();
+        ctx.save(); ctx.globalAlpha = .32; ctx.translate(0, (horizonY+10)*2); ctx.scale(1, -.78);
+        ctx.fillStyle = locked ? '#cbd5e1' : '#fde68a'; ctx.fillRect(leftX+4, topY, doorW-8, doorH); ctx.restore();
+        if (!locked) {
+          const glow = ctx.createRadialGradient(dx, topY+doorH*.5, 4, dx, topY+doorH*.5, doorH*1.15);
+          glow.addColorStop(0, 'rgba(255,242,185,.95)');
+          glow.addColorStop(.35, tokoyo ? 'rgba(244,130,92,.45)' : 'rgba(255,222,138,.40)');
+          glow.addColorStop(1, 'rgba(255,200,120,0)');
+          ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(dx, topY+doorH*.5, doorH*1.15, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.fillStyle = tokoyo ? '#e2d7d3' : '#fbf8f1'; ctx.fillRect(leftX, topY, doorW, doorH);
+        ctx.strokeStyle = tokoyo ? '#2d243b' : '#3a424d'; ctx.lineWidth = 1.5; ctx.strokeRect(leftX, topY, doorW, doorH);
+        const pad = 6, innerW = doorW - pad*2, innerH = doorH - pad;
+        if (locked) {
+          ctx.fillStyle = tokoyo ? '#cfc4c2' : '#efe9dc'; ctx.fillRect(leftX+pad, topY+pad, innerW, innerH);
+          ctx.strokeStyle = tokoyo ? '#584c68' : '#7b8085';
+          ctx.strokeRect(leftX+pad+5, topY+pad+6, innerW-10, innerH*.36);
+          ctx.strokeRect(leftX+pad+5, topY+pad+innerH*.48, innerW-10, innerH*.44);
+          ctx.fillStyle = `rgba(194,59,43,${.65+.35*Math.sin(t*3)})`;
+          ctx.beginPath(); ctx.arc(leftX+doorW-14, topY+doorH*.54, 4, 0, Math.PI*2); ctx.fill();
+        } else {
+          const pg = ctx.createLinearGradient(0, topY+pad, 0, topY+doorH);
+          pg.addColorStop(0,'#1c1845'); pg.addColorStop(.55,'#c8535d'); pg.addColorStop(1,'#ffe39b');
+          ctx.fillStyle = pg; ctx.fillRect(leftX+pad, topY+pad, innerW, innerH);
+          ctx.fillStyle = tokoyo ? '#dcd0cc' : '#f4efe4';
+          ctx.beginPath(); ctx.moveTo(leftX+pad, topY+pad); ctx.lineTo(leftX+pad+innerW*.52, topY+pad+10);
+          ctx.lineTo(leftX+pad+innerW*.52, topY+doorH-6); ctx.lineTo(leftX+pad, topY+doorH); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        ctx.strokeStyle = tokoyo ? 'rgba(255,214,153,.38)' : 'rgba(255,255,255,.58)'; ctx.lineWidth = 1;
+        for (let r = 0; r < 2; r++) {
+          const p = (t * .35 + r * .5) % 1; ctx.globalAlpha = (1 - p) * .55;
+          ctx.beginPath(); ctx.ellipse(dx, horizonY+10, doorW*(.65+p*1.1), 4+p*6, 0, 0, Math.PI*2); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function renderBg(ts) {
+        const t = ts * .001, theme = state.theme, w = innerWidth, h = innerHeight;
+        bgCtx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+        if (theme === 'obsidian' || theme === 'paper') {
+          bgCtx.fillStyle = theme === 'paper' ? '#d8ceb0' : '#08080a'; bgCtx.fillRect(0, 0, w, h);
+          requestAnimationFrame(renderBg); return;
+        }
+        const tokoyo = theme === 'tokoyo', hy = h * .72;
+        const sky = bgCtx.createLinearGradient(0, 0, 0, hy);
+        if (tokoyo) { sky.addColorStop(0,'#07081c'); sky.addColorStop(.42,'#221547'); sky.addColorStop(.76,'#87254d'); sky.addColorStop(.94,'#e47240'); sky.addColorStop(1,'#fbd085'); }
+        else { sky.addColorStop(0,'#14529e'); sky.addColorStop(.42,'#3d8fd8'); sky.addColorStop(.8,'#9bd6f4'); sky.addColorStop(1,'#f4ebd4'); }
+        bgCtx.fillStyle = sky; bgCtx.fillRect(0, 0, w, hy);
+        if (tokoyo) {
+          for (let i = 0; i < 65; i++) {
+            const sx = ((i*197+31)%997)/997*w, sy = ((i*313+17)%607)/607*(hy*.75);
+            bgCtx.fillStyle = `rgba(255,244,224,${.25+.55*(.5+.5*Math.sin(t*1.8+i))})`;
+            bgCtx.fillRect(sx, sy, i%5?1.2:2, i%5?1.2:2);
+          }
+          bgCtx.save(); bgCtx.strokeStyle='rgba(240,113,103,.22)'; bgCtx.lineWidth=18; bgCtx.lineCap='round';
+          bgCtx.beginPath(); bgCtx.moveTo(-40,hy*.25); bgCtx.bezierCurveTo(w*.35,hy*.1+Math.sin(t*.4)*28,w*.65,hy*.55,w+40,hy*.2); bgCtx.stroke(); bgCtx.restore();
+        }
+        for (const c of CLOUDS) drawCumulus(bgCtx, (((c.x - t*c.v)%1.3+1.3)%1.3-.15)*w, c.y*hy, c.s*(w/1400), tokoyo);
+        bgCtx.fillStyle = tokoyo ? '#1b1433' : '#2e556e'; bgCtx.beginPath(); bgCtx.moveTo(0, hy);
+        for (let x = 0; x <= w; x += 24) bgCtx.lineTo(x, hy - 14 - Math.sin(x*.0045)*18 - Math.cos(x*.011)*9);
+        bgCtx.lineTo(w, hy); bgCtx.closePath(); bgCtx.fill();
+        const water = bgCtx.createLinearGradient(0, hy, 0, h);
+        if (tokoyo) { water.addColorStop(0,'#c8644e'); water.addColorStop(.28,'#4e2046'); water.addColorStop(1,'#090a1c'); }
+        else { water.addColorStop(0,'#cbe8f2'); water.addColorStop(.32,'#5c9fd1'); water.addColorStop(1,'#163f73'); }
+        bgCtx.fillStyle = water; bgCtx.fillRect(0, hy, w, h-hy);
+        bgCtx.fillStyle = tokoyo ? 'rgba(255,214,150,.22)' : 'rgba(255,255,255,.28)';
+        for (let i = 0; i < 18; i++) {
+          const wy = hy + 10 + i*((h-hy)/18), wx = w*.65 + Math.sin(t*.9+i*1.3)*45, sw = 28 + (i%4)*16;
+          bgCtx.fillRect(wx - sw/2, wy, sw, 1.3);
+        }
+        drawDoor(bgCtx, w*.72, hy, Math.min(185, h*.26), tokoyo, state.doorLocked, t);
+        requestAnimationFrame(renderBg);
+      }
+      requestAnimationFrame(renderBg);
+
+      const updateClock = () => $('#clock-btn').textContent = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:!state.clock24h });
+      setInterval(updateClock, 1000); updateClock();
+      $('#clock-btn').addEventListener('click', () => { state.clock24h = !state.clock24h; updateClock(); toast(state.clock24h ? '24h clock' : '12h clock'); });
+      $('#fs-btn').addEventListener('click', () => !document.fullscreenElement ? document.documentElement.requestFullscreen?.().catch(() => toast('fullscreen blocked')) : document.exitFullscreen?.());
+      const updateVp = () => $('#vp-size').textContent = `${innerWidth}x${innerHeight}`;
+      window.addEventListener('resize', () => { updateVp(); resizeAsciiCanvases(); resizeAudioCanvases(); }); updateVp();
 
       $('#sidebar-filter').addEventListener('input', e => {
         const q = e.target.value.trim().toLowerCase();
-        $$('.tree-item', $('#sidebar-tree')).forEach(item => {
-          item.classList.toggle('hidden-by-filter', !item.textContent.toLowerCase().includes(q));
-        });
+        $$('.tree-item', $('#sidebar-tree')).forEach(i => i.classList.toggle('hidden-by-filter', !i.textContent.toLowerCase().includes(q)));
       });
+      $$('.tree-item', $('#sidebar-tree')).forEach(i => i.addEventListener('click', () => {
+        const [k, v] = i.dataset.action.split(':');
+        if (k === 'ws') setWorkspace(v);
+        if (k === 'theme') setTheme(v);
+        if (k === 'scene') { setScene(v); setWorkspace('ascii'); }
+        if (k === 'repo') { setWorkspace('github'); $('#gh-query').value = v; fetchGithubTarget(v); }
+      }));
 
-      $$('.tree-item', $('#sidebar-tree')).forEach(item => {
-        item.addEventListener('click', () => {
-          const [kind, val] = item.dataset.action.split(':');
-          if (kind === 'ws') setWorkspace(val);
-          if (kind === 'theme') setTheme(val);
-          if (kind === 'scene') { setScene(val); setWorkspace('ascii'); }
-          if (kind === 'repo') {
-            setWorkspace('github');
-            $('#gh-query').value = val;
-            fetchGithubTarget(val);
-          }
-        });
-      });
-
-      /* =========================================================
-       * 1. SHELL & NEOFETCH
-       * ======================================================= */
-      const termOut = $('#term-output');
-      const termInput = $('#term-input');
-      const cmdHistory = [];
-      let histIdx = -1;
-
-      function printTerm(text, cls = '') {
-        const div = document.createElement('div');
-        div.className = `term-line ${cls}`;
-        div.textContent = text;
-        termOut.appendChild(div);
-        termOut.scrollTop = termOut.scrollHeight;
-      }
-
+      // Shell & Pure-ASCII Neofetch
+      const termOut = $('#term-output'), termInput = $('#term-input'), cmdHist = []; let histIdx = -1;
+      const printTerm = (t, c = '') => { const d = document.createElement('div'); d.className = `term-line ${c}`; d.textContent = t; termOut.appendChild(d); termOut.scrollTop = termOut.scrollHeight; };
       function renderNeofetch() {
-        const uptimeSec = Math.floor((Date.now() - state.startTime) / 1000);
-        const mins = Math.floor(uptimeSec / 60);
-        const secs = uptimeSec % 60;
-        const ua = navigator.userAgent.includes('Firefox') ? 'Firefox' :
-                   navigator.userAgent.includes('Edg') ? 'Edge' :
-                   navigator.userAgent.includes('Chrome') ? 'Chromium' : 'Browser';
-        const paletteColors = state.theme === 'paper'
-          ? ['#1e1b16', '#b5332a', '#2e6b46', '#9c5a14', '#335c81', '#7d4e6d', '#efe5c7']
-          : state.theme === 'forest'
-          ? ['#141c16', '#e06c75', '#98c379', '#e0b973', '#61afef', '#b7c99c', '#e6eadf']
-          : ['#16161b', '#d94848', '#50fa7b', '#f1fa8c', '#8be9fd', '#bd93f9', '#ededf0'];
-
-        const archLogo = [
-          '       /\\',
-          '      /  \\',
-          '     /\\   \\',
-          '    /      \\',
-          '   /   ,,   \\',
-          '  /   |  |  -\\',
-          ' /_-\'\'    \'\'-_\\'
-        ].join('\n');
-
-        $('#neofetch-box').innerHTML = `
-          <pre class="ascii-logo">${archLogo}</pre>
-          <div class="sys-kv">
-            <div><span class="k">guest@rice.sh</span></div>
-            <div style="color:var(--text-dim)">-------------</div>
-            <div><span class="k">Host:</span> ${ua} (${navigator.platform || 'Web'})</div>
-            <div><span class="k">Theme:</span> ${state.theme}</div>
-            <div><span class="k">Shell:</span> web-zsh 1.0</div>
-            <div><span class="k">Display:</span> ${window.innerWidth}x${window.innerHeight}</div>
-            <div><span class="k">Uptime:</span> ${mins}m ${secs}s</div>
-            <div><span class="k">Scene:</span> ${state.scene}</div>
-            <div class="swatches">
-              ${paletteColors.map(c => `<span class="swatch" style="background:${c}"></span>`).join('')}
-            </div>
-          </div>
-        `;
+        const s = Math.floor((Date.now() - state.startTime) / 1000);
+        const ua = navigator.userAgent.includes('Firefox') ? 'Firefox' : navigator.userAgent.includes('Edg') ? 'Edge' : 'Chromium';
+        const sw = ['#2a74be','#f6eeda','#c23b2b','#f4b476','#22d3ee','#7a2048','#1b2229'];
+        const logo = state.doorLocked
+          ? '  +---------+\n  | +-----+ |\n  | |  x  | |\n  | +-----+ |\n  | +----o+ |\n  | |     | |\n==+=+=====+=+=='
+          : '  +---------+\n  | /\\  *   |\n  |/  \\   . |\n  |    \\    |\n  |  *  \\ . |\n  |      \\  |\n==+=======+=+==';
+        $('#neofetch-box').innerHTML = `<pre class="ascii-logo">${logo}</pre><div class="sys-kv"><div><span class="k">suzume@tojime</span></div><div style="color:var(--text-dim)">---------------</div><div><span class="k">Region:</span> Kyushu -> Tokyo</div><div><span class="k">Door:</span> ${state.doorLocked?'locked (tojime)':'ajar (ever-after)'}</div><div><span class="k">Theme:</span> ${state.theme}</div><div><span class="k">Host:</span> ${ua} (${innerWidth}x${innerHeight})</div><div><span class="k">Companion:</span> 3-leg chair, Daijin</div><div><span class="k">Uptime:</span> ${Math.floor(s/60)}m ${s%60}s</div><div class="swatches">${sw.map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</div></div>`;
       }
-
-      $('#refresh-fetch-btn').addEventListener('click', () => { renderNeofetch(); toast('neofetch refreshed'); });
-
-      const HELP_TEXT = [
-        'available commands:',
-        '  help                  show this reference',
-        '  neofetch              print system readout',
-        '  go <ws>               switch workspace (shell|github|audio|ascii|notes)',
-        '  theme <name>          switch theme (obsidian|forest|paper)',
-        '  gh <user|owner/repo>  open & fetch target in github browser',
-        '  ascii <scene>         set scene (aurora|rain|contour|torus)',
-        '  play | pause          control audio synth/player',
-        '  calc <expr>           evaluate math expression',
-        '  date                  print local timestamp',
-        '  echo <text>           print text',
-        '  clear                 clear terminal buffer'
-      ].join('\n');
+      $('#refresh-fetch-btn').addEventListener('click', () => { renderNeofetch(); toast('refreshed'); });
 
       function runCommand(raw) {
-        const line = raw.trim();
-        if (!line) return;
-        cmdHistory.unshift(line);
-        histIdx = -1;
-        printTerm(`guest@rice:~$ ${line}`, 'term-cmd');
-
-        const [cmd, ...args] = line.split(/\s+/);
-        const rest = args.join(' ');
-
+        const line = raw.trim(); if (!line) return;
+        cmdHist.unshift(line); histIdx = -1; printTerm(`suzume@tojime:~$ ${line}`, 'term-cmd');
+        const [cmd, ...args] = line.split(/\s+/), rest = args.join(' ');
         switch (cmd.toLowerCase()) {
-          case 'help': printTerm(HELP_TEXT, 'term-muted'); break;
+          case 'help': printTerm('commands: help | lock | unlock | peek | theme <name> | go <ws> | gh <repo> | ascii <scene> | play | pause | calc <expr> | neofetch | clear', 'term-muted'); break;
           case 'clear': termOut.innerHTML = ''; break;
-          case 'neofetch':
-            renderNeofetch();
-            printTerm(`Host: ${navigator.platform || 'Web'} | Theme: ${state.theme} | Res: ${innerWidth}x${innerHeight}`, 'term-ok');
-            break;
-          case 'go':
-            if (['shell', 'github', 'audio', 'ascii', 'notes'].includes(rest)) {
-              setWorkspace(rest);
-              printTerm(`switched -> ${rest}`, 'term-ok');
-            } else printTerm('usage: go <shell|github|audio|ascii|notes>', 'term-err');
-            break;
-          case 'theme':
-            if (THEMES.includes(rest)) { setTheme(rest); printTerm(`theme -> ${rest}`, 'term-ok'); }
-            else printTerm('usage: theme <obsidian|forest|paper>', 'term-err');
-            break;
-          case 'gh':
-            if (!rest) printTerm('usage: gh <username> or gh <owner/repo>', 'term-err');
-            else {
-              setWorkspace('github');
-              $('#gh-query').value = rest;
-              fetchGithubTarget(rest);
-              printTerm(`fetching github://${rest}...`, 'term-ok');
-            }
-            break;
-          case 'ascii':
-            if (['aurora', 'rain', 'contour', 'torus'].includes(rest)) {
-              setScene(rest);
-              printTerm(`scene -> ${rest}`, 'term-ok');
-            } else printTerm('usage: ascii <aurora|rain|contour|torus>', 'term-err');
-            break;
-          case 'play': audioEngine.play(); printTerm('audio playing', 'term-ok'); break;
-          case 'pause': audioEngine.pause(); printTerm('audio paused', 'term-muted'); break;
-          case 'date': printTerm(new Date().toString(), 'term-muted'); break;
+          case 'lock': setDoorLocked(true); printTerm('key turned. back door sealed.', 'term-ok'); break;
+          case 'unlock': case 'open': setDoorLocked(false); printTerm('door unlatched — ever-after light visible.', 'term-ok'); break;
+          case 'peek': togglePeek(); printTerm('toggled sky peek', 'term-ok'); break;
+          case 'neofetch': renderNeofetch(); printTerm(`Door: ${state.doorLocked?'locked':'ajar'} | Theme: ${state.theme}`, 'term-ok'); break;
+          case 'go': ['shell','github','audio','ascii','notes'].includes(rest) ? (setWorkspace(rest), printTerm(`switched -> ${rest}`,'term-ok')) : printTerm('usage: go <shell|github|audio|ascii|notes>','term-err'); break;
+          case 'theme': THEMES.includes(rest) ? (setTheme(rest), printTerm(`theme -> ${rest}`,'term-ok')) : printTerm('usage: theme <suzume|tokoyo|obsidian|paper>','term-err'); break;
+          case 'gh': rest ? (setWorkspace('github'), $('#gh-query').value=rest, fetchGithubTarget(rest), printTerm(`fetching github://${rest}...`,'term-ok')) : printTerm('usage: gh <user|owner/repo>','term-err'); break;
+          case 'ascii': ['doorway','aurora','rain','contour','torus'].includes(rest) ? (setScene(rest), printTerm(`scene -> ${rest}`,'term-ok')) : printTerm('usage: ascii <doorway|aurora|rain|contour|torus>','term-err'); break;
+          case 'play': audioEngine.play(); printTerm('audio playing','term-ok'); break;
+          case 'pause': audioEngine.pause(); printTerm('audio paused','term-muted'); break;
+          case 'date': printTerm(new Date().toString(),'term-muted'); break;
           case 'echo': printTerm(rest); break;
           case 'calc':
-            if (!rest || !/^[0-9+\-*/().%\s]+$/.test(rest)) printTerm('invalid expression', 'term-err');
-            else {
-              try { printTerm(`= ${Function(`"use strict"; return (${rest})`)()}`, 'term-ok'); }
-              catch { printTerm('math error', 'term-err'); }
-            }
+            if (!rest || !/^[0-9+\-*/().%\s]+$/.test(rest)) printTerm('invalid expression','term-err');
+            else { try { printTerm(`= ${Function(`"use strict"; return (${rest})`)()}`, 'term-ok'); } catch { printTerm('math error','term-err'); } }
             break;
-          default:
-            printTerm(`zsh: command not found: ${cmd} (try 'help')`, 'term-err');
+          default: printTerm(`zsh: command not found: ${cmd} (try 'help')`, 'term-err');
         }
       }
-
-      $('#term-form').addEventListener('submit', e => {
-        e.preventDefault();
-        runCommand(termInput.value);
-        termInput.value = '';
-      });
-
+      $('#term-form').addEventListener('submit', e => { e.preventDefault(); runCommand(termInput.value); termInput.value = ''; });
       termInput.addEventListener('keydown', e => {
-        if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          if (histIdx < cmdHistory.length - 1) termInput.value = cmdHistory[++histIdx];
-        } else if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          if (histIdx > 0) termInput.value = cmdHistory[--histIdx];
-          else { histIdx = -1; termInput.value = ''; }
-        } else if (e.key === 'Tab') {
-          e.preventDefault();
-          const v = termInput.value.trim();
-          const cmds = ['help', 'neofetch', 'go ', 'theme ', 'gh ', 'ascii ', 'play', 'pause', 'calc ', 'date', 'echo ', 'clear'];
-          const hit = cmds.find(c => c.startsWith(v));
-          if (hit) termInput.value = hit;
-        }
+        if (e.key === 'ArrowUp' && histIdx < cmdHist.length - 1) { e.preventDefault(); termInput.value = cmdHist[++histIdx]; }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); termInput.value = histIdx > 0 ? cmdHist[--histIdx] : (histIdx = -1, ''); }
+        else if (e.key === 'Tab') { e.preventDefault(); const h = ['help','lock','unlock','peek','neofetch','go ','theme ','gh ','ascii ','play','pause','calc ','clear'].find(c => c.startsWith(termInput.value.trim())); if (h) termInput.value = h; }
       });
-
       $('#term-help-btn').addEventListener('click', () => runCommand('help'));
       $('#term-clear-btn').addEventListener('click', () => runCommand('clear'));
       $('#goto-ascii-btn').addEventListener('click', () => setWorkspace('ascii'));
+      printTerm('suzume.sh — tojime workspace ready.', 'term-ok');
+      printTerm("type 'help' or 'lock' / 'theme tokoyo' / press 'h' to peek the sky.", 'term-muted');
 
-      printTerm('rice.sh — browser tui workspace initialized.', 'term-ok');
-      printTerm("type 'help' for commands, or use 1-5 / Ctrl+K.", 'term-muted');
-      renderNeofetch();
-
-      /* =========================================================
-       * 2. LIVE GITHUB BROWSER
-       * ======================================================= */
-      const ghList = $('#gh-list');
-      const ghViewer = $('#gh-viewer');
-
-      function renderCodeLines(text, filename = '') {
-        state.gh.currentFileText = text;
-        state.gh.currentFileName = filename;
-        $('#gh-file-title').textContent = filename || 'viewer';
-        const lines = text.split('\n');
+      // Live GitHub Browser
+      const ghList = $('#gh-list'), ghViewer = $('#gh-viewer');
+      function renderCodeLines(text, fn = '') {
+        state.gh.currentFileText = text; state.gh.currentFileName = fn; $('#gh-file-title').textContent = fn || 'viewer';
         const frag = document.createDocumentFragment();
-        lines.slice(0, 2500).forEach((ln, idx) => {
-          const row = document.createElement('div');
-          row.className = 'code-line';
-          const num = document.createElement('span');
-          num.className = 'ln';
-          num.textContent = idx + 1;
-          const code = document.createElement('span');
-          code.className = 'lc';
-          code.textContent = ln || ' ';
-          row.append(num, code);
-          frag.appendChild(row);
+        text.split('\n').slice(0, 2500).forEach((ln, i) => {
+          const r = document.createElement('div'); r.className = 'code-line';
+          const n = document.createElement('span'); n.className = 'ln'; n.textContent = i + 1;
+          const c = document.createElement('span'); c.className = 'lc'; c.textContent = ln || ' ';
+          r.append(n, c); frag.appendChild(r);
         });
-        ghViewer.innerHTML = '';
-        ghViewer.appendChild(frag);
-        if (lines.length > 2500) {
-          const note = document.createElement('div');
-          note.style.cssText = 'padding:10px 14px;color:var(--warn);font-size:12px;';
-          note.textContent = `... truncated display at 2500/${lines.length} lines`;
-          ghViewer.appendChild(note);
-        }
+        ghViewer.innerHTML = ''; ghViewer.appendChild(frag);
       }
-
-      async function ghFetchJson(url) {
-        const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
-        if (!res.ok) {
-          const msg = res.status === 403 ? 'GitHub API rate limit reached (60/hr unauthenticated)' : `GitHub HTTP ${res.status}`;
-          throw new Error(msg);
-        }
+      async function ghFetch(u) {
+        const res = await fetch(u, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) throw new Error(res.status === 403 ? 'GitHub API rate limit (60/hr)' : `GitHub HTTP ${res.status}`);
         return res.json();
       }
-
-      async function fetchGithubTarget(rawTarget) {
-        const target = rawTarget.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '');
-        if (!target) return;
-        ghList.innerHTML = `<div style="padding:12px;color:var(--text-muted);">loading ${target}...</div>`;
-        setFooter(`github: fetching ${target}...`);
-
+      async function fetchGithubTarget(raw) {
+        const t = raw.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, ''); if (!t) return;
+        ghList.innerHTML = `<div style="padding:12px;color:var(--text-muted);">loading ${t}...</div>`;
         try {
-          if (target.includes('/')) {
-            const [owner, repo] = target.split('/');
-            state.gh.owner = owner; state.gh.repo = repo; state.gh.path = ''; state.gh.mode = 'repo';
-            const info = await ghFetchJson(`https://api.github.com/repos/${owner}/${repo}`);
+          if (t.includes('/')) {
+            const [owner, repo] = t.split('/');
+            Object.assign(state.gh, { owner, repo, path: '', mode: 'repo' });
+            const info = await ghFetch(`https://api.github.com/repos/${owner}/${repo}`);
             state.gh.branch = info.default_branch || 'main';
             $('#gh-repo-stats').textContent = `★ ${info.stargazers_count.toLocaleString()} • ${info.language || 'repo'}`;
             await loadRepoDir('');
-            const readmeBtn = $$('.gh-row', ghList).find(b => /^readme/i.test(b.dataset.name || ''));
-            if (readmeBtn) readmeBtn.click();
+            const rm = $$('.gh-row', ghList).find(b => /^readme/i.test(b.dataset.name || '')); if (rm) rm.click();
           } else {
-            state.gh.owner = target; state.gh.repo = ''; state.gh.mode = 'user';
-            $('#gh-tree-title').textContent = `@${target} repos`;
-            $('#gh-repo-stats').textContent = 'user';
-            const repos = await ghFetchJson(`https://api.github.com/users/${target}/repos?sort=updated&per_page=40`);
-            ghList.innerHTML = '';
-            if (!repos.length) {
-              ghList.innerHTML = `<div style="padding:12px;color:var(--text-muted);">no public repos found</div>`;
-              return;
-            }
+            Object.assign(state.gh, { owner: t, repo: '', mode: 'user' });
+            $('#gh-tree-title').textContent = `@${t} repos`; $('#gh-repo-stats').textContent = 'user';
+            const repos = await ghFetch(`https://api.github.com/users/${t}/repos?sort=updated&per_page=40`);
+            ghList.innerHTML = repos.length ? '' : `<div style="padding:12px;color:var(--text-muted);">no public repos</div>`;
             repos.forEach(r => {
-              const btn = document.createElement('button');
-              btn.className = 'gh-row';
-              btn.innerHTML = `<span class="gh-row-name">${r.name}</span><span class="gh-meta">★${r.stargazers_count} ${r.language || ''}</span>`;
-              btn.addEventListener('click', () => {
-                $('#gh-query').value = r.full_name;
-                fetchGithubTarget(r.full_name);
-              });
-              ghList.appendChild(btn);
+              const b = document.createElement('button'); b.className = 'gh-row';
+              b.innerHTML = `<span class="gh-row-name">${r.name}</span><span class="gh-meta">★${r.stargazers_count} ${r.language||''}</span>`;
+              b.addEventListener('click', () => { $('#gh-query').value = r.full_name; fetchGithubTarget(r.full_name); });
+              ghList.appendChild(b);
             });
           }
-          setFooter(`github: loaded ${target}`);
-        } catch (err) {
-          ghList.innerHTML = `<div style="padding:12px;color:var(--highlight);">${err.message}</div>`;
-          setFooter(`github error: ${err.message}`);
-        }
+          setFooter(`github: loaded ${t}`);
+        } catch (err) { ghList.innerHTML = `<div style="padding:12px;color:var(--accent);">${err.message}</div>`; }
       }
-
       async function loadRepoDir(path) {
-        const { owner, repo } = state.gh;
-        state.gh.path = path;
+        const { owner, repo } = state.gh; state.gh.path = path;
         $('#gh-tree-title').textContent = `${owner}/${repo}${path ? '/' + path : ''}`;
-        ghList.innerHTML = `<div style="padding:12px;color:var(--text-muted);">reading tree...</div>`;
-        const items = await ghFetchJson(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`);
-        const sorted = Array.isArray(items)
-          ? items.sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : a.type === 'dir' ? -1 : 1))
-          : [];
+        const items = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`);
+        const sorted = Array.isArray(items) ? items.sort((a,b) => a.type === b.type ? a.name.localeCompare(b.name) : a.type === 'dir' ? -1 : 1) : [];
         ghList.innerHTML = '';
-        sorted.forEach(entry => {
-          const btn = document.createElement('button');
-          btn.className = 'gh-row';
-          btn.dataset.name = entry.name;
-          const prefix = entry.type === 'dir' ? '[dir] ' : '';
-          const size = entry.type === 'file' ? `${(entry.size / 1024).toFixed(1)}k` : '>';
-          btn.innerHTML = `<span class="gh-row-name">${prefix}${entry.name}</span><span class="gh-meta">${size}</span>`;
-          btn.addEventListener('click', async () => {
-            $$('.gh-row', ghList).forEach(x => x.classList.remove('active'));
-            btn.classList.add('active');
-            if (entry.type === 'dir') await loadRepoDir(entry.path);
-            else await loadRepoFile(entry);
+        sorted.forEach(e => {
+          const b = document.createElement('button'); b.className = 'gh-row'; b.dataset.name = e.name;
+          b.innerHTML = `<span class="gh-row-name">${e.type==='dir'?'[dir] ':''}${e.name}</span><span class="gh-meta">${e.type==='file'?(e.size/1024).toFixed(1)+'k':'>'}</span>`;
+          b.addEventListener('click', async () => {
+            $$('.gh-row', ghList).forEach(x => x.classList.remove('active')); b.classList.add('active');
+            if (e.type === 'dir') await loadRepoDir(e.path);
+            else {
+              ghViewer.innerHTML = `<div style="padding:14px;color:var(--text-muted);">fetching ${e.path}...</div>`;
+              try {
+                if (e.size > 600000) return renderCodeLines(`// File ${(e.size/1024).toFixed(0)} KB -> ${e.html_url}`, e.path);
+                const r = await fetch(e.download_url); renderCodeLines(await r.text(), e.path);
+              } catch (err) { ghViewer.innerHTML = `<div style="padding:14px;color:var(--accent);">${err.message}</div>`; }
+            }
           });
-          ghList.appendChild(btn);
+          ghList.appendChild(b);
         });
       }
-
-      async function loadRepoFile(entry) {
-        ghViewer.innerHTML = `<div style="padding:14px;color:var(--text-muted);">fetching ${entry.path}...</div>`;
-        try {
-          if (entry.size > 600000) {
-            renderCodeLines(`// File is ${(entry.size / 1024).toFixed(0)} KB.\n// Open directly: ${entry.html_url}`, entry.path);
-            return;
-          }
-          const res = await fetch(entry.download_url);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          renderCodeLines(await res.text(), entry.path);
-        } catch (err) {
-          ghViewer.innerHTML = `<div style="padding:14px;color:var(--highlight);">failed to load file: ${err.message}</div>`;
-        }
-      }
-
       $('#gh-form').addEventListener('submit', e => { e.preventDefault(); fetchGithubTarget($('#gh-query').value); });
-      $('#gh-up-btn').addEventListener('click', () => {
-        if (state.gh.mode !== 'repo' || !state.gh.path) return toast('already at repo root');
-        const parts = state.gh.path.split('/'); parts.pop(); loadRepoDir(parts.join('/'));
-      });
-      $('#gh-clone-btn').addEventListener('click', () => {
-        if (!state.gh.owner || !state.gh.repo) return toast('load a repo first');
-        copyText(`git clone https://github.com/${state.gh.owner}/${state.gh.repo}.git`, 'clone command copied');
-      });
-      $('#gh-open-btn').addEventListener('click', () => {
-        const q = $('#gh-query').value.trim();
-        if (q) window.open(`https://github.com/${q}`, '_blank', 'noopener');
-      });
-      $('#gh-copy-file-btn').addEventListener('click', () => copyText(state.gh.currentFileText, 'file contents copied'));
+      $('#gh-up-btn').addEventListener('click', () => { if (state.gh.mode !== 'repo' || !state.gh.path) return toast('at root'); const p = state.gh.path.split('/'); p.pop(); loadRepoDir(p.join('/')); });
+      $('#gh-clone-btn').addEventListener('click', () => state.gh.repo ? copyText(`git clone https://github.com/${state.gh.owner}/${state.gh.repo}.git`, 'clone cmd copied') : toast('load a repo first'));
+      $('#gh-open-btn').addEventListener('click', () => { const q = $('#gh-query').value.trim(); if (q) window.open(`https://github.com/${q}`, '_blank', 'noopener'); });
+      $('#gh-copy-file-btn').addEventListener('click', () => copyText(state.gh.currentFileText, 'file copied'));
       $('#gh-to-notes-btn').addEventListener('click', () => {
         if (!state.gh.currentFileText) return toast('open a file first');
-        const ed = $('#notes-editor');
-        ed.value += `\n\n// --- ${state.gh.owner}/${state.gh.repo}:${state.gh.currentFileName} ---\n${state.gh.currentFileText}\n`;
-        syncNotesUI(); saveNotes(); setWorkspace('notes'); toast('appended to notes');
+        $('#notes-editor').value += `\n\n// ${state.gh.owner}/${state.gh.repo}:${state.gh.currentFileName}\n${state.gh.currentFileText}\n`;
+        syncNotesUI(); saveNotes(); setWorkspace('notes'); toast('sent to notes');
       });
 
-      /* =========================================================
-       * 3. AUDIO ENGINE + LIVE ASCII COVER ART + CAVA/MIRROR
-       * ======================================================= */
-      const SYNTH_TRACKS = [
-        { title: '01. midnight terminal', artist: 'web synth • dm9 pad • 90 bpm', tempo: 90, notes: [146.83, 174.61, 220.00, 261.63, 329.63], type: 'triangle' },
-        { title: '02. kyoto rain', artist: 'web synth • am11 drift • 76 bpm', tempo: 76, notes: [220.00, 261.63, 329.63, 392.00, 493.88], type: 'sine' },
-        { title: '03. phosphor pulse', artist: 'web synth • em arp • 112 bpm', tempo: 112, notes: [164.81, 196.00, 246.94, 293.66, 392.00], type: 'sawtooth' }
+      // Audio Synth + Local File + Cava/Mirror
+      const TRACKS = [
+        { title:'01. suzume — sky doorway', artist:'web synth • pentatonic chime • 84 bpm', tempo:84, notes:[293.66,329.63,392.00,440.00,587.33], type:'triangle' },
+        { title:'02. ever-after — tokoyo', artist:'web synth • twilight pad • 70 bpm', tempo:70, notes:[220.00,261.63,329.63,440.00,523.25], type:'sine' },
+        { title:'03. kyushu morning train', artist:'web synth • coastal arp • 102 bpm', tempo:102, notes:[261.63,293.66,392.00,440.00,523.25], type:'triangle' }
       ];
-
       const audioEngine = (() => {
-        let ctx = null, masterGain = null, analyser = null, stepTimer = null, step = 0;
-        let playing = false, muted = false, volume = 0.65, trackIdx = 0, vizMode = 'bars';
-        let customUrl = null, customName = '', mediaEl = null, mediaSource = null;
-
-        function ensureCtx() {
-          if (!ctx) {
-            ctx = new (window.AudioContext || window.webkitAudioContext)();
-            masterGain = ctx.createGain();
-            masterGain.gain.value = muted ? 0 : volume;
-            analyser = ctx.createAnalyser();
-            analyser.fftSize = 256;
-            analyser.smoothingTimeConstant = 0.82;
-            masterGain.connect(analyser);
-            analyser.connect(ctx.destination);
-          }
+        let ctx=null, gain=null, analyser=null, timer=null, step=0, playing=false, muted=false, vol=.65, idx=0, viz='bars', url=null, name='', el=null, src=null;
+        const ensure = () => {
+          if (!ctx) { ctx = new (window.AudioContext||window.webkitAudioContext)(); gain = ctx.createGain(); gain.gain.value = muted?0:vol; analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = .82; gain.connect(analyser); analyser.connect(ctx.destination); }
           if (ctx.state === 'suspended') ctx.resume();
-        }
-
-        function triggerSynthStep() {
-          if (!ctx || !playing || customUrl) return;
-          const tr = SYNTH_TRACKS[trackIdx];
-          const now = ctx.currentTime;
-          const freq = tr.notes[(step * 2 + (step % 3)) % tr.notes.length];
-          const osc = ctx.createOscillator(), filter = ctx.createBiquadFilter(), env = ctx.createGain();
-          osc.type = tr.type;
-          osc.frequency.setValueAtTime(freq, now);
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(tr.type === 'sawtooth' ? 950 : 1400, now);
-          env.gain.setValueAtTime(0.001, now);
-          env.gain.exponentialRampToValueAtTime(0.16, now + 0.04);
-          env.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-          osc.connect(filter); filter.connect(env); env.connect(masterGain);
-          osc.start(now); osc.stop(now + 0.58);
-
+        };
+        const tick = () => {
+          if (!ctx || !playing || url) return;
+          const tr = TRACKS[idx], now = ctx.currentTime, pat = [0,2,4,2,1,3,4,1], freq = tr.notes[pat[step % pat.length]];
+          const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+          o.type = tr.type; o.frequency.setValueAtTime(freq, now); f.type = 'lowpass'; f.frequency.setValueAtTime(1650, now);
+          g.gain.setValueAtTime(.001, now); g.gain.exponentialRampToValueAtTime(.16, now+.03); g.gain.exponentialRampToValueAtTime(.001, now+.65);
+          o.connect(f); f.connect(g); g.connect(gain); o.start(now); o.stop(now+.68);
           if (step % 4 === 0) {
-            const sub = ctx.createOscillator(), subEnv = ctx.createGain();
-            sub.type = 'sine'; sub.frequency.setValueAtTime(tr.notes[0] / 2, now);
-            subEnv.gain.setValueAtTime(0.001, now);
-            subEnv.gain.exponentialRampToValueAtTime(0.24, now + 0.02);
-            subEnv.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-            sub.connect(subEnv); subEnv.connect(masterGain);
-            sub.start(now); sub.stop(now + 0.48);
+            const s = ctx.createOscillator(), sg = ctx.createGain(); s.type='sine'; s.frequency.setValueAtTime(tr.notes[0]/2, now);
+            sg.gain.setValueAtTime(.001, now); sg.gain.exponentialRampToValueAtTime(.22, now+.02); sg.gain.exponentialRampToValueAtTime(.001, now+.55);
+            s.connect(sg); sg.connect(gain); s.start(now); s.stop(now+.58);
           }
           step++;
-        }
-
-        function updateUI() {
-          $('#play-pause-btn').textContent = playing ? '❚❚' : '▶';
-          $('#bar-audio-dot').classList.toggle('live', playing);
-          if (customUrl) {
-            $('#track-title').textContent = customName;
-            $('#track-artist').textContent = 'local audio file';
-            $('#bar-audio-label').textContent = `${playing ? '▶' : '❚❚'} ${customName}`;
-          } else {
-            const tr = SYNTH_TRACKS[trackIdx];
-            $('#track-title').textContent = tr.title;
-            $('#track-artist').textContent = tr.artist;
-            $('#bar-audio-label').textContent = playing ? `▶ ${tr.title}` : `audio: ${tr.title} (paused)`;
-          }
-          $$('.track-pick').forEach((b, i) => b.classList.toggle('active', !customUrl && i === trackIdx));
-        }
-
-        function startLoop() {
-          clearInterval(stepTimer);
-          const tr = SYNTH_TRACKS[trackIdx];
-          triggerSynthStep();
-          stepTimer = setInterval(triggerSynthStep, (60 / tr.tempo / 2) * 1000);
-        }
-
+        };
+        const ui = () => {
+          $('#play-pause-btn').textContent = playing ? '❚❚' : '▶'; $('#bar-audio-dot').classList.toggle('live', playing);
+          $('#track-title').textContent = url ? name : TRACKS[idx].title;
+          $('#track-artist').textContent = url ? 'local audio file' : TRACKS[idx].artist;
+          $('#bar-audio-label').textContent = url ? `${playing?'▶':'❚❚'} ${name}` : (playing ? `▶ ${TRACKS[idx].title}` : `audio: ${TRACKS[idx].title} (idle)`);
+          $$('.track-pick').forEach((b, i) => b.classList.toggle('active', !url && i === idx));
+        };
+        const loop = () => { clearInterval(timer); tick(); timer = setInterval(tick, (60/TRACKS[idx].tempo/2)*1000); };
         return {
           initList() {
-            const list = $('#track-list');
-            list.innerHTML = '';
-            SYNTH_TRACKS.forEach((tr, i) => {
-              const btn = document.createElement('button');
-              btn.className = 'tree-item track-pick';
-              btn.innerHTML = `<span>${tr.title}</span><span class="tree-tag">${tr.tempo}bpm</span>`;
-              btn.addEventListener('click', () => {
-                customUrl = null;
-                if (mediaEl) mediaEl.pause();
-                trackIdx = i;
-                this.play();
-              });
-              list.appendChild(btn);
+            const l = $('#track-list'); l.innerHTML = '';
+            TRACKS.forEach((tr, i) => {
+              const b = document.createElement('button'); b.className = 'tree-item track-pick';
+              b.innerHTML = `<span>${tr.title}</span><span class="tree-tag">${tr.tempo}bpm</span>`;
+              b.addEventListener('click', () => { url = null; if (el) el.pause(); idx = i; this.play(); });
+              l.appendChild(b);
+            }); ui();
+          },
+          playDoorChime(locked) {
+            ensure(); const now = ctx.currentTime;
+            (locked ? [587.33,440] : [440,587.33,880]).forEach((f, i) => {
+              const o = ctx.createOscillator(), g = ctx.createGain(); o.type='sine'; o.frequency.setValueAtTime(f, now+i*.06);
+              g.gain.setValueAtTime(.001, now+i*.06); g.gain.exponentialRampToValueAtTime(.11, now+i*.06+.015); g.gain.exponentialRampToValueAtTime(.001, now+i*.06+.35);
+              o.connect(g); g.connect(gain); o.start(now+i*.06); o.stop(now+i*.06+.38);
             });
-            updateUI();
           },
-          play() {
-            ensureCtx(); playing = true;
-            if (customUrl && mediaEl) mediaEl.play(); else startLoop();
-            updateUI();
-          },
-          pause() {
-            playing = false; clearInterval(stepTimer);
-            if (mediaEl) mediaEl.pause();
-            updateUI();
-          },
+          play() { ensure(); playing = true; url && el ? el.play() : loop(); ui(); },
+          pause() { playing = false; clearInterval(timer); if (el) el.pause(); ui(); },
           toggle() { playing ? this.pause() : this.play(); },
-          next() {
-            customUrl = null; if (mediaEl) mediaEl.pause();
-            trackIdx = (trackIdx + 1) % SYNTH_TRACKS.length;
-            if (playing) startLoop(); updateUI();
-          },
-          prev() {
-            customUrl = null; if (mediaEl) mediaEl.pause();
-            trackIdx = (trackIdx - 1 + SYNTH_TRACKS.length) % SYNTH_TRACKS.length;
-            if (playing) startLoop(); updateUI();
-          },
-          setVolume(v) {
-            volume = v;
-            if (masterGain && ctx) masterGain.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.02);
-            $('#vol-pct').textContent = `${Math.round(v * 100)}%`;
-          },
-          toggleMute() {
-            muted = !muted; this.setVolume(volume);
-            $('#mute-btn').textContent = muted ? '[muted]' : '[vol]';
-          },
+          next() { url=null; if (el) el.pause(); idx=(idx+1)%TRACKS.length; if (playing) loop(); ui(); },
+          prev() { url=null; if (el) el.pause(); idx=(idx-1+TRACKS.length)%TRACKS.length; if (playing) loop(); ui(); },
+          setVolume(v) { vol=v; if (gain && ctx) gain.gain.setTargetAtTime(muted?0:vol, ctx.currentTime, .02); $('#vol-pct').textContent=`${Math.round(v*100)}%`; },
+          toggleMute() { muted=!muted; this.setVolume(vol); $('#mute-btn').textContent = muted?'[muted]':'[vol]'; },
           loadLocalFile(file) {
-            ensureCtx(); clearInterval(stepTimer);
-            if (customUrl) URL.revokeObjectURL(customUrl);
-            customUrl = URL.createObjectURL(file);
-            customName = file.name;
-            if (!mediaEl) {
-              mediaEl = new Audio();
-              mediaSource = ctx.createMediaElementSource(mediaEl);
-              mediaSource.connect(masterGain);
-              mediaEl.addEventListener('timeupdate', () => {
-                if (!mediaEl.duration) return;
-                $('#audio-seek').value = (mediaEl.currentTime / mediaEl.duration) * 100;
-                $('#audio-time-cur').textContent = fmtTime(mediaEl.currentTime);
-                $('#audio-time-dur').textContent = fmtTime(mediaEl.duration);
-              });
-              mediaEl.addEventListener('ended', () => { playing = false; updateUI(); });
+            ensure(); clearInterval(timer); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(file); name = file.name;
+            if (!el) {
+              el = new Audio(); src = ctx.createMediaElementSource(el); src.connect(gain);
+              el.addEventListener('timeupdate', () => { if (!el.duration) return; $('#audio-seek').value=(el.currentTime/el.duration)*100; $('#audio-time-cur').textContent=fmtT(el.currentTime); $('#audio-time-dur').textContent=fmtT(el.duration); });
+              el.addEventListener('ended', () => { playing=false; ui(); });
             }
-            mediaEl.src = customUrl;
-            this.play();
+            el.src = url; this.play();
           },
-          seek(pct) { if (mediaEl && mediaEl.duration) mediaEl.currentTime = (pct / 100) * mediaEl.duration; },
-          toggleVizMode() {
-            vizMode = vizMode === 'bars' ? 'mirror' : 'bars';
-            $('#viz-mode-label').textContent = vizMode === 'bars' ? 'cava bars' : 'symmetric wave';
-          },
-          getVizData(arr) {
-            if (!analyser || !playing) return false;
-            analyser.getByteFrequencyData(arr);
-            return true;
-          },
-          getVizMode: () => vizMode,
-          getTrackIdx: () => trackIdx,
-          isPlaying: () => playing
+          seek(p) { if (el && el.duration) el.currentTime = (p/100)*el.duration; },
+          toggleVizMode() { viz = viz==='bars'?'mirror':'bars'; $('#viz-mode-label').textContent = viz==='bars'?'cava bars':'symmetric wave'; },
+          getVizData(a) { if (!analyser || !playing) return false; analyser.getByteFrequencyData(a); return true; },
+          getVizMode: () => viz, isPlaying: () => playing
         };
       })();
-
-      function fmtTime(s) {
-        return `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
-      }
-
+      const fmtT = s => `${Math.floor(s/60)}:${Math.floor(s%60).toString().padStart(2,'0')}`;
       audioEngine.initList();
       $('#play-pause-btn').addEventListener('click', () => audioEngine.toggle());
       $('#bar-audio-toggle').addEventListener('click', () => audioEngine.toggle());
@@ -1604,641 +711,343 @@
       $('#mute-btn').addEventListener('click', () => audioEngine.toggleMute());
       $('#audio-seek').addEventListener('input', e => audioEngine.seek(parseFloat(e.target.value)));
       $('#viz-toggle-btn').addEventListener('click', () => audioEngine.toggleVizMode());
-      $('#audio-file-input').addEventListener('change', e => {
-        const f = e.target.files?.[0];
-        if (f) audioEngine.loadLocalFile(f);
-      });
+      $('#audio-file-input').addEventListener('change', e => e.target.files?.[0] && audioEngine.loadLocalFile(e.target.files[0]));
 
-      const vizCanvas = $('#viz-canvas');
-      const vizCtx = vizCanvas.getContext('2d');
-      const coverCanvas = $('#cover-canvas');
-      const coverCtx = coverCanvas.getContext('2d');
-      const freqBuf = new Uint8Array(128);
-
-      function resizeAudioCanvases() {
-        [vizCanvas, coverCanvas].forEach(c => {
-          const rect = c.parentElement.getBoundingClientRect();
-          if (rect.width < 10 || rect.height < 10) return;
-          c.width = Math.floor(rect.width * devicePixelRatio);
-          c.height = Math.floor(rect.height * devicePixelRatio);
-        });
-      }
-
-      function drawAudioVisuals(t) {
+      const vizC = $('#viz-canvas'), vizX = vizC.getContext('2d'), covC = $('#cover-canvas'), covX = covC.getContext('2d'), fBuf = new Uint8Array(128);
+      function resizeAudioCanvases() { [vizC, covC].forEach(c => { const r = c.parentElement.getBoundingClientRect(); if (r.width >= 10) { c.width = Math.floor(r.width*devicePixelRatio); c.height = Math.floor(r.height*devicePixelRatio); } }); }
+      function drawAudio(t) {
         if (state.ws === 'audio') {
-          if (vizCanvas.width === 0) resizeAudioCanvases();
-          const w = vizCanvas.width, h = vizCanvas.height;
-          const cs = getComputedStyle(document.documentElement);
-          const accent = cs.getPropertyValue('--accent').trim();
-          const highlight = cs.getPropertyValue('--highlight').trim();
-          const muted = cs.getPropertyValue('--text-muted').trim();
-
-          vizCtx.clearRect(0, 0, w, h);
-          const live = audioEngine.getVizData(freqBuf);
-          const count = 48;
-
+          if (!vizC.width) resizeAudioCanvases();
+          const w = vizC.width, h = vizC.height, live = audioEngine.getVizData(fBuf), n = 48;
+          vizX.clearRect(0, 0, w, h);
           if (audioEngine.getVizMode() === 'bars') {
-            const gap = Math.max(3, Math.floor(w * 0.008));
-            const barW = (w - gap * (count + 1)) / count;
-            for (let i = 0; i < count; i++) {
-              const val = live
-                ? freqBuf[Math.floor(i * 1.3)] / 255
-                : (Math.sin(t * 0.002 + i * 0.35) * 0.08 + 0.1) * 0.45;
-              const bh = Math.max(4, val * h * 0.82);
-              vizCtx.fillStyle = val > 0.72 ? highlight : accent;
-              vizCtx.fillRect(gap + i * (barW + gap), h - bh, barW, bh);
+            const g = Math.max(3, Math.floor(w*.008)), bw = (w - g*(n+1))/n;
+            for (let i = 0; i < n; i++) {
+              const v = live ? fBuf[Math.floor(i*1.3)]/255 : (Math.sin(t*.002+i*.35)*.08+.1)*.45, bh = Math.max(4, v*h*.82);
+              vizX.fillStyle = v > .72 ? '#f07167' : '#93c5fd'; vizX.fillRect(g+i*(bw+g), h-bh, bw, bh);
             }
           } else {
-            const cx = w / 2;
-            const rowGap = 3 * devicePixelRatio;
-            const rowH = Math.max(2, (h * 0.82) / count - rowGap);
-            const topOffset = (h - count * (rowH + rowGap)) / 2;
-            for (let i = 0; i < count; i++) {
-              const distFromCenter = Math.abs(i - count / 2) / (count / 2);
-              const env = Math.max(0.08, 1 - distFromCenter * 0.9);
-              const idx = Math.floor((1 - distFromCenter) * 40);
-              const val = live
-                ? (freqBuf[idx] / 255) * env
-                : (0.14 + 0.06 * Math.sin(t * 0.003 + i * 0.4)) * env;
-              const halfW = Math.max(4, val * (w * 0.42));
-              vizCtx.fillStyle = live ? accent : muted;
-              vizCtx.fillRect(cx - halfW, topOffset + i * (rowH + rowGap), halfW * 2, rowH);
+            const cx = w/2, rg = 3*devicePixelRatio, rh = Math.max(2, (h*.82)/n - rg), top = (h - n*(rh+rg))/2;
+            for (let i = 0; i < n; i++) {
+              const d = Math.abs(i-n/2)/(n/2), env = Math.max(.08, 1-d*.9), v = live ? (fBuf[Math.floor((1-d)*40)]/255)*env : (.14+.06*Math.sin(t*.003+i*.4))*env, hw = Math.max(4, v*(w*.42));
+              vizX.fillStyle = live ? '#f4b476' : '#64748b'; vizX.fillRect(cx-hw, top+i*(rh+rg), hw*2, rh);
             }
           }
-
-          // Live ASCII Vinyl/Sphere cover art
-          const cw = coverCanvas.width / devicePixelRatio;
-          const ch = coverCanvas.height / devicePixelRatio;
+          const cw = covC.width/devicePixelRatio, ch = covC.height/devicePixelRatio;
           if (cw > 20 && ch > 20) {
-            coverCtx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-            coverCtx.clearRect(0, 0, cw, ch);
-            const cellW = 6, cellH = 10;
-            const cols = Math.floor(cw / cellW), rows = Math.floor(ch / cellH);
-            coverCtx.font = `9.5px ${getComputedStyle(document.body).fontFamily}`;
-            coverCtx.textBaseline = 'top';
-            const spin = audioEngine.isPlaying() ? t * 0.0022 : 0.4;
-            const bass = live ? freqBuf[2] / 255 : 0.18;
-            const ramp = ' .·:;+=*#%@';
-            for (let y = 0; y < rows; y++) {
-              for (let x = 0; x < cols; x++) {
-                const dx = (x - cols / 2) * (cellW / cellH);
-                const dy = (y - rows / 2);
-                const r = Math.hypot(dx, dy);
-                const maxR = Math.min(cols * (cellW / cellH), rows) * 0.43;
-                if (r > maxR) continue;
-                if (r < maxR * 0.14) {
-                  coverCtx.fillStyle = highlight;
-                  coverCtx.fillText('o', x * cellW, y * cellH);
-                  continue;
-                }
-                const ang = Math.atan2(dy, dx) + spin;
-                const groove = Math.sin(r * 2.2 - bass * 3) * 0.5 + 0.5;
-                const gleam = Math.pow(Math.abs(Math.cos(ang * 2)), 3) * 0.65;
-                const lum = Math.min(1, groove * 0.45 + gleam * 0.65 + bass * 0.25);
-                const chGlyph = ramp[Math.floor(lum * (ramp.length - 1))];
-                if (chGlyph !== ' ') {
-                  coverCtx.fillStyle = gleam > 0.4 ? accent : '#6e7280';
-                  coverCtx.fillText(chGlyph, x * cellW, y * cellH);
-                }
-              }
+            covX.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); covX.clearRect(0,0,cw,ch);
+            const cols = Math.floor(cw/6), rows = Math.floor(ch/10), spin = audioEngine.isPlaying() ? t*.0022 : .4, bass = live ? fBuf[2]/255 : .18, ramp = ' .,:;+=*#%@';
+            covX.font = `9px ${getComputedStyle(document.body).fontFamily}`; covX.textBaseline = 'top';
+            for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+              const dx = (x-cols/2)*.6, dy = y-rows/2, r = Math.hypot(dx, dy), mr = Math.min(cols*.6, rows)*.43;
+              if (r > mr) continue;
+              if (r < mr*.14) { covX.fillStyle='#f07167'; covX.fillText('o', x*6, y*10); continue; }
+              const gleam = Math.pow(Math.abs(Math.cos((Math.atan2(dy,dx)+spin)*2)), 3)*.65;
+              const chG = ramp[Math.floor(Math.min(1, (Math.sin(r*2.2-bass*3)*.5+.5)*.45 + gleam*.65 + bass*.25)*(ramp.length-1))];
+              if (chG !== ' ') { covX.fillStyle = gleam>.4 ? '#fde68a' : '#7ea8d8'; covX.fillText(chG, x*6, y*10); }
             }
           }
         }
-        requestAnimationFrame(drawAudioVisuals);
+        requestAnimationFrame(drawAudio);
       }
-      requestAnimationFrame(drawAudioVisuals);
+      requestAnimationFrame(drawAudio);
 
-      /* =========================================================
-       * 4. HIGH-RES DITHERED FBM ASCII ENGINE (ascii.rest grade)
-       * ======================================================= */
-      const miniCanvas = $('#mini-ascii-canvas');
-      const studioCanvas = $('#studio-ascii-canvas');
+      // Pure 7-bit Aligned Atmospheric ASCII Engine (ascii.rest grade)
+      const miniC = $('#mini-ascii-canvas'), studC = $('#studio-ascii-canvas');
+      const hash2 = (x, y) => { let n = (x*374761393 + y*668265263)^0x5bf03635; n = Math.imul(n^(n>>>13), 1274126177); return ((n^(n>>>16))>>>0)/4294967295; };
+      const vnoise = (x, y) => { const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,ux=fx*fx*(3-2*fx),uy=fy*fy*(3-2*fy),a=hash2(ix,iy),b=hash2(ix+1,iy),c=hash2(ix,iy+1),d=hash2(ix+1,iy+1); return a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy; };
+      const fbm = (x, y, oct=4) => { let v=0,a=.5,f=1; for (let i=0;i<oct;i++){v+=a*vnoise(x*f,y*f);f*=2.03;a*=.5;} return v; };
+      const B4 = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => v/16 - .5);
+      const RAMP = ' .,:;irsXA253hMHGS#9B&@';
+      const RTORUS = '.,-~:;=!*#$@';
+      const dither = (l, x, y, r = RAMP) => r[Math.floor(Math.max(0, Math.min(.999, l + B4[(x&3)+((y&3)<<2)]*.15)) * r.length)];
+      const lerpHex = (c1, c2, t) => { const k=Math.max(0,Math.min(1,t)); return `rgb(${Math.round(((c1>>16)&255)*(1-k)+((c2>>16)&255)*k)},${Math.round(((c1>>8)&255)*(1-k)+((c2>>8)&255)*k)},${Math.round((c1&255)*(1-k)+(c2&255)*k)})`; };
 
-      // Fast deterministic 2D hash + smooth value noise + FBM
-      function hash2(ix, iy) {
-        let n = (ix * 374761393 + iy * 668265263) ^ 0x5bf03635;
-        n = Math.imul(n ^ (n >>> 13), 1274126177);
-        return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
-      }
-
-      function vnoise(x, y) {
-        const ix = Math.floor(x), iy = Math.floor(y);
-        const fx = x - ix, fy = y - iy;
-        const ux = fx * fx * (3 - 2 * fx);
-        const uy = fy * fy * (3 - 2 * fy);
-        const a = hash2(ix, iy), b = hash2(ix + 1, iy);
-        const c = hash2(ix, iy + 1), d = hash2(ix + 1, iy + 1);
-        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
-      }
-
-      function fbm(x, y, oct = 4) {
-        let v = 0, amp = 0.5, freq = 1;
-        for (let i = 0; i < oct; i++) {
-          v += amp * vnoise(x * freq, y * freq);
-          freq *= 2.03;
-          amp *= 0.5;
-        }
-        return v;
-      }
-
-      // 4x4 Ordered Bayer matrix normalized [0..1)
-      const BAYER4 = [
-        0 / 16,  8 / 16,  2 / 16, 10 / 16,
-       12 / 16,  4 / 16, 14 / 16,  6 / 16,
-        3 / 16, 11 / 16,  1 / 16,  9 / 16,
-       15 / 16,  7 / 16, 13 / 16,  5 / 16
-      ];
-
-      function ditherRamp(lum, x, y, ramp) {
-        const b = BAYER4[(x & 3) + ((y & 3) << 2)] - 0.5;
-        const v = Math.max(0, Math.min(0.999, lum + b * 0.16));
-        return ramp[Math.floor(v * ramp.length)];
-      }
-
-      function lerpHex(c1, c2, t) {
-        const k = Math.max(0, Math.min(1, t));
-        const r1 = (c1 >> 16) & 255, g1 = (c1 >> 8) & 255, b1 = c1 & 255;
-        const r2 = (c2 >> 16) & 255, g2 = (c2 >> 8) & 255, b2 = c2 & 255;
-        const r = Math.round(r1 + (r2 - r1) * k);
-        const g = Math.round(g1 + (g2 - g1) * k);
-        const b = Math.round(b1 + (b2 - b1) * k);
-        return `rgb(${r},${g},${b})`;
-      }
-
-      // Cached static terrain slices per grid size so FBM mountains run at 0 cost per frame
-      const terrainCache = new Map();
+      const tCache = new Map();
       function getTerrain(cols, rows) {
-        const key = `${cols}x${rows}`;
-        if (terrainCache.has(key)) return terrainCache.get(key);
-        const mtnY = new Float32Array(cols);
-        const mtnSlope = new Float32Array(cols);
-        const treeY = new Float32Array(cols);
-        const skyLine = new Float32Array(cols);
-        const shoreRow = Math.floor(rows * 0.67);
-
+        const k = `${cols}x${rows}`; if (tCache.has(k)) return tCache.get(k);
+        const mtnY=new Float32Array(cols), mtnSlope=new Float32Array(cols), treeY=new Float32Array(cols), skyLine=new Float32Array(cols), coastY=new Float32Array(cols), shoreRow=Math.floor(rows*.66);
         for (let x = 0; x < cols; x++) {
-          const nx = x / cols;
-          // Sharp multi-peak alpine profile
-          const ridge1 = fbm(nx * 4.2 + 1.7, 2.3, 4);
-          const ridge2 = Math.abs(fbm(nx * 9.0 + 7.1, 5.1, 3) - 0.5) * 2;
-          const peak = Math.pow(ridge1, 1.35) * 0.34 + (1 - ridge2) * 0.12;
-          // Dip a fjord valley slightly left-of-center
-          const valley = Math.exp(-Math.pow((nx - 0.38) * 5.2, 2)) * 0.11;
-          mtnY[x] = shoreRow - Math.floor((peak - valley) * rows * 1.15) - 2;
-          mtnSlope[x] = x > 0 ? mtnY[x] - mtnY[x - 1] : 0;
-
-          // Jagged pine forest along shoreline
-          const pine = hash2(x, 19) * 2.6 + (x % 3 === 0 ? 1.5 : 0);
-          treeY[x] = shoreRow - Math.floor(pine);
-
-          // Tokyo skyline step heights
-          const block = Math.floor(nx * 22);
-          const hNorm = 0.28 + hash2(block, 42) * 0.38;
-          skyLine[x] = Math.floor(rows * (0.76 - hNorm * 0.52));
+          const nx = x/cols, r1 = fbm(nx*4.2+1.7,2.3,4), r2 = Math.abs(fbm(nx*9+7.1,5.1,3)-.5)*2;
+          mtnY[x] = shoreRow - Math.floor((Math.pow(r1,1.35)*.34 + (1-r2)*.12 - Math.exp(-Math.pow((nx-.38)*5.2,2))*.11)*rows*1.12) - 2;
+          mtnSlope[x] = x ? mtnY[x] - mtnY[x-1] : 0;
+          treeY[x] = shoreRow - Math.floor(hash2(x,19)*2.4 + (x%3===0?1.3:0));
+          skyLine[x] = Math.floor(rows*(.76 - (.26 + hash2(Math.floor(nx*20),42)*.42)*.54));
+          coastY[x] = shoreRow - Math.floor(fbm(nx*2.8+4.2,1.5,3)*rows*.14);
         }
-
-        const data = { mtnY, mtnSlope, treeY, skyLine, shoreRow };
-        terrainCache.set(key, data);
-        return data;
+        const d = { mtnY, mtnSlope, treeY, skyLine, coastY, shoreRow }; tCache.set(k, d); return d;
       }
 
-      function resizeAsciiCanvases() {
-        [miniCanvas, studioCanvas].forEach(c => {
-          const rect = c.parentElement.getBoundingClientRect();
-          if (rect.width < 10 || rect.height < 10) return;
-          c.width = Math.floor(rect.width * devicePixelRatio);
-          c.height = Math.floor(rect.height * devicePixelRatio);
-        });
-      }
-
+      function resizeAsciiCanvases() { [miniC, studC].forEach(c => { const r = c.parentElement.getBoundingClientRect(); if (r.width >= 10) { c.width = Math.floor(r.width*devicePixelRatio); c.height = Math.floor(r.height*devicePixelRatio); } }); }
       function setScene(name) {
-        state.scene = name;
-        localStorage.setItem('rice.scene', name);
-        const labelMap = { aurora: 'aurora fjord', rain: 'tokyo rain', contour: 'topo contour', torus: 'solar torus' };
-        $('#mini-scene-name').textContent = labelMap[name] || name;
+        state.scene = name; localStorage.setItem('suzume.scene', name);
+        const m = { doorway:'suzume doorway', aurora:'aurora fjord', rain:'tokyo rain', contour:'topo contour', torus:'solar torus' };
+        $('#mini-scene-name').textContent = m[name] || name;
         $$('.tree-item[data-action^="scene:"]').forEach(b => b.classList.toggle('active', b.dataset.action === `scene:${name}`));
         $$('[data-scene-pick]').forEach(b => b.classList.toggle('primary', b.dataset.scenePick === name));
       }
-
       $$('[data-scene-pick]').forEach(b => b.addEventListener('click', () => setScene(b.dataset.scenePick)));
       $('#ascii-speed').addEventListener('input', e => state.asciiSpeed = parseFloat(e.target.value));
-      $('#ascii-play-btn').addEventListener('click', () => {
-        state.asciiPlaying = !state.asciiPlaying;
-        $('#ascii-play-btn').textContent = state.asciiPlaying ? '[pause]' : '[play]';
-      });
-      $('#ascii-density-btn').addEventListener('click', () => {
-        state.asciiFine = !state.asciiFine;
-        $('#ascii-density-btn').textContent = `[density: ${state.asciiFine ? 'fine' : 'med'}]`;
-      });
-      $('#ascii-color-btn').addEventListener('click', () => {
-        state.asciiColor = !state.asciiColor;
-        $('#ascii-color-btn').textContent = `[color: ${state.asciiColor ? 'on' : 'off'}]`;
-      });
-      $('#ascii-copy-btn').addEventListener('click', () => copyText(state.lastAsciiFrame, 'ascii frame copied'));
-      $('#ascii-export-btn').addEventListener('click', () => {
-        const blob = new Blob([state.lastAsciiFrame], { type: 'text/plain' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `${state.scene}-ascii.txt`;
-        a.click();
-      });
+      $('#ascii-play-btn').addEventListener('click', () => { state.asciiPlaying = !state.asciiPlaying; $('#ascii-play-btn').textContent = state.asciiPlaying ? '[pause]' : '[play]'; });
+      $('#ascii-density-btn').addEventListener('click', () => { state.asciiFine = !state.asciiFine; $('#ascii-density-btn').textContent = `[density: ${state.asciiFine?'fine':'med'}]`; });
+      $('#ascii-color-btn').addEventListener('click', () => { state.asciiColor = !state.asciiColor; $('#ascii-color-btn').textContent = `[color: ${state.asciiColor?'on':'off'}]`; });
+      $('#ascii-copy-btn').addEventListener('click', () => copyText(state.lastAsciiFrame, 'ascii copied'));
+      $('#ascii-export-btn').addEventListener('click', () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([state.lastAsciiFrame],{type:'text/plain'})); a.download=`${state.scene}-ascii.txt`; a.click(); });
 
-      const RAMP_SOFT = ' .·,:;+*#%@';
-      const RAMP_TORUS = '.,-~:;=!*#$@';
-
-      function sampleAuroraSky(nx, ny, t, x, y) {
-        // Dual sweeping FBM aurora curtains
-        const drift = t * 0.22;
-        const n1 = fbm(nx * 3.4 - drift, ny * 2.2 + drift * 0.3, 3);
-        const curtain1Y = 0.19 + 0.11 * Math.sin(nx * 5.2 + t * 0.45) + (n1 - 0.5) * 0.14;
-        const d1 = Math.abs(ny - curtain1Y);
-        const band1 = Math.exp(-d1 * 18) * (0.55 + 0.75 * vnoise(nx * 14 - t * 0.8, ny * 6));
-
-        const n2 = fbm(nx * 4.1 + drift * 0.7, ny * 2.8 - drift * 0.2, 3);
-        const curtain2Y = 0.30 + 0.08 * Math.cos(nx * 4.1 - t * 0.35) + (n2 - 0.5) * 0.12;
-        const d2 = Math.abs(ny - curtain2Y);
-        const band2 = Math.exp(-d2 * 22) * (0.45 + 0.65 * vnoise(nx * 18 + t * 0.6, ny * 8));
-
-        const aurora = Math.min(1, band1 * 0.95 + band2 * 0.75);
-        if (aurora > 0.12) {
-          const ch = ditherRamp(aurora, x, y, RAMP_SOFT);
-          const hueMix = Math.max(0, Math.min(1, (ny - curtain1Y + 0.08) * 5.5));
-          let col;
-          if (band2 > band1 * 1.15) col = lerpHex(0x34d399, 0xa78bfa, hueMix);
-          else col = lerpHex(0x22d3ee, 0x34d399, hueMix);
-          return { ch, col };
+      // Smooth full-field sky samplers (every pixel has atmospheric depth)
+      function sampleAurora(nx, ny, t, x, y) {
+        const d = t * .22;
+        const c1 = .18 + .10*Math.sin(nx*5.2+t*.45) + (fbm(nx*3.4-d, ny*2.2+d*.3, 3)-.5)*.14;
+        const b1 = Math.exp(-Math.abs(ny-c1)*17) * (.55 + .75*vnoise(nx*14-t*.8, ny*6));
+        const c2 = .29 + .08*Math.cos(nx*4.1-t*.35) + (fbm(nx*4.1+d*.7, ny*2.8-d*.2, 3)-.5)*.12;
+        const b2 = Math.exp(-Math.abs(ny-c2)*21) * (.45 + .65*vnoise(nx*18+t*.6, ny*8));
+        const aur = Math.min(1, b1*.95 + b2*.72);
+        if (aur > .12) {
+          const mix = Math.max(0, Math.min(1, (ny-c1+.08)*5.5));
+          return { ch: dither(.25 + aur*.75, x, y), col: b2 > b1*1.12 ? lerpHex(0x2ee88a, 0x8b5cf6, mix) : lerpHex(0x22d3ee, 0x2ee88a, mix) };
         }
-
-        // Crisp sparse stars in dark sky
-        const star = hash2(x * 3 + 7, y * 5 + 11);
-        if (star > 0.986) {
-          const twinkle = Math.sin(t * 2.5 + x * 0.7 + y) * 0.5 + 0.5;
-          return {
-            ch: twinkle > 0.7 ? '+' : twinkle > 0.3 ? '·' : '.',
-            col: twinkle > 0.7 ? '#cbd5e1' : '#64748b'
-          };
+        if (hash2(x*3+7, y*5+11) > .985) {
+          const tw = Math.sin(t*2.4+x*.7+y)*.5+.5;
+          return { ch: tw > .7 ? '+' : '*', col: tw > .7 ? '#e2e8f0' : '#64748b' };
         }
-        return null;
+        return { ch: dither(.08 + (1-ny)*.09, x, y), col: '#132036' };
       }
 
-      function renderAsciiToCanvas(canvas, t, captureText, showDims) {
-        const ctx = canvas.getContext('2d');
-        const cssW = canvas.width / devicePixelRatio;
-        const cssH = canvas.height / devicePixelRatio;
-        if (cssW < 20 || cssH < 20) return;
+      function sampleSuzumeSky(nx, ny, t, x, y, dusk) {
+        if (dusk) {
+          const n = fbm(nx*3.5 - t*.10, ny*3.8, 4);
+          const hg = Math.pow(Math.max(0, ny/.66), 2.2);
+          const l = n*.45 + hg*.62;
+          if (hash2(x*5+3, y*7+9) > .983 && ny < .42) return { ch: '*', col: '#fef3c7' };
+          return { ch: dither(.10 + l*.78, x, y), col: hg > .58 ? lerpHex(0xd94668, 0xfbbf24, hg) : lerpHex(0x131636, 0x8a2852, l) };
+        }
+        const n = fbm(nx*3.0 - t*.06, ny*3.4, 4);
+        const cloudEnv = n - Math.abs(ny - .38)*.58;
+        if (cloudEnv > .22) {
+          const sun = Math.max(0, Math.min(1, (cloudEnv - .22)*2.7 - ny*.3));
+          return { ch: dither(.30 + sun*.68, x, y), col: sun > .55 ? '#fffdf7' : sun > .24 ? '#bae6fd' : '#60a5fa' };
+        }
+        return { ch: dither(.10 + ny*.16, x, y), col: lerpHex(0x164488, 0x3b82c4, ny/.66) };
+      }
 
-        ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-        ctx.clearRect(0, 0, cssW, cssH);
+      function sampleDoorPx(x, y, t, dCx, dHW, dTop, dBot, nx, ny) {
+        if (y === dTop || Math.abs(x - dCx) >= dHW - 1) return { ch: y === dTop ? '=' : '#', col: '#f8fafc' };
+        if (state.doorLocked) {
+          if (x === dCx + dHW - 2 && y === Math.floor((dTop+dBot)*.54)) return { ch: '@', col: '#f07167' };
+          if (y === Math.floor((dTop+dBot)*.44)) return { ch: '-', col: '#94a3b8' };
+          return { ch: (x + y) % 2 ? ':' : '.', col: '#d6d3cb' };
+        }
+        const le = dCx - dHW + Math.floor(dHW * .72);
+        if (x < le) return { ch: ':', col: '#e7e5df' };
+        if (x === le) return { ch: '|', col: '#94a3b8' };
+        const pn = (y - dTop) / Math.max(1, dBot - dTop);
+        const sw = fbm(nx*14, ny*9 - t*.8, 2);
+        return {
+          ch: dither(.42 + pn*.56, x, y),
+          col: pn > .68 ? '#fef08a' : pn > .38 ? '#fb7185' : sw > .48 ? '#a78bfa' : '#312e81'
+        };
+      }
 
-        const cellW = state.asciiFine ? 6.2 : 8;
-        const cellH = state.asciiFine ? 10 : 13;
-        const fontSize = state.asciiFine ? 9.5 : 12;
-        const cols = Math.floor(cssW / cellW);
-        const rows = Math.floor(cssH / cellH);
-        if (showDims) $('#ascii-dims').textContent = `${cols}×${rows}`;
-
-        ctx.font = `${fontSize}px ${getComputedStyle(document.body).fontFamily}`;
+      function renderAscii(canvas, t, cap, showD) {
+        const ctx = canvas.getContext('2d'), cw = canvas.width/devicePixelRatio, ch = canvas.height/devicePixelRatio;
+        if (cw < 20 || ch < 20) return;
+        ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); ctx.clearRect(0,0,cw,ch);
+        const cellW = state.asciiFine ? 5.8 : 7.6, cellH = state.asciiFine ? 9.6 : 12.5;
+        const cols = Math.floor(cw / cellW), rows = Math.floor(ch / cellH);
+        if (showD) $('#ascii-dims').textContent = `${cols}x${rows}`;
+        ctx.font = `${state.asciiFine ? 9 : 11.5}px ${getComputedStyle(document.body).fontFamily}`;
         ctx.textBaseline = 'top';
 
-        const scene = state.scene;
-        const useColor = state.asciiColor;
-        const terr = getTerrain(cols, rows);
-        let textOut = captureText ? [] : null;
-        let lastCol = '';
+        const scene = state.scene, colOn = state.asciiColor, terr = getTerrain(cols, rows), dusk = state.theme === 'tokoyo';
+        const dCx = Math.floor(cols * .54), dHW = Math.max(5, Math.floor(cols * .065));
+        const dTop = Math.max(3, Math.floor(terr.shoreRow - rows * .44)), dBot = terr.shoreRow;
+        const cabX = Math.floor(cols * .77), cabY = terr.shoreRow - 2;
+        let out = cap ? [] : null, lastC = '', tChars = null, tLum = null;
 
-        // 3D Torus pre-pass with proper aspect-ratio correction
-        let torusChars = null, torusLum = null;
         if (scene === 'torus') {
-          torusChars = new Array(cols * rows).fill(' ');
-          torusLum = new Float32Array(cols * rows);
-          const zBuf = new Float32Array(cols * rows);
-          const A = t * 0.85, B = t * 0.42;
-          const aspect = cellW / cellH;
-          const scaleX = Math.min(cols * aspect, rows) * 0.44 / aspect;
-          const scaleY = Math.min(cols * aspect, rows) * 0.44;
-          for (let j = 0; j < 6.283; j += 0.055) {
-            const ct = Math.cos(j), st = Math.sin(j);
-            for (let i = 0; i < 6.283; i += 0.022) {
-              const sp = Math.sin(i), cp = Math.cos(i);
-              const cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B);
-              const h2 = ct + 2.15;
-              const D = 1 / (sp * h2 * sA + st * cA + 5.2);
-              const t2 = sp * h2 * cA - st * sA;
-              const x = Math.floor(cols / 2 + scaleX * D * (cp * h2 * cB - t2 * sB) * 1.45);
-              const y = Math.floor(rows / 2 + scaleY * D * (cp * h2 * sB + t2 * cB) * 1.45);
-              if (x < 0 || x >= cols || y < 0 || y >= rows) continue;
-              const o = x + cols * y;
-              if (D > zBuf[o]) {
-                zBuf[o] = D;
-                const N = ((st * sA - sp * ct * cA) * cB - sp * ct * sA - st * cA - cp * ct * sB);
-                const lum = Math.max(0.05, Math.min(1, (N + 0.3) * 0.72));
-                torusLum[o] = lum;
-                torusChars[o] = RAMP_TORUS[Math.floor(lum * (RAMP_TORUS.length - 1))];
-              }
+          tChars = new Array(cols*rows).fill(' '); tLum = new Float32Array(cols*rows); const zb = new Float32Array(cols*rows);
+          const A = t*.85, B = t*.42, asp = cellW/cellH, sx = Math.min(cols*asp,rows)*.44/asp, sy = Math.min(cols*asp,rows)*.44;
+          for (let j=0; j<6.283; j+=.05) for (let i=0; i<6.283; i+=.02) {
+            const ct=Math.cos(j),st=Math.sin(j),sp=Math.sin(i),cp=Math.cos(i),cA=Math.cos(A),sA=Math.sin(A),cB=Math.cos(B),sB=Math.sin(B),h2=ct+2.15;
+            const D=1/(sp*h2*sA+st*cA+5.2), t2=sp*h2*cA-st*sA, x=Math.floor(cols/2+sx*D*(cp*h2*cB-t2*sB)*1.45), y=Math.floor(rows/2+sy*D*(cp*h2*sB+t2*cB)*1.45);
+            if (x>=0 && x<cols && y>=0 && y<rows && D>zb[x+cols*y]) {
+              const o=x+cols*y; zb[o]=D; const l=Math.max(.05,Math.min(1,(((st*sA-sp*ct*cA)*cB-sp*ct*sA-st*cA-cp*ct*sB)+.3)*.72));
+              tLum[o]=l; tChars[o]=RTORUS[Math.floor(l*(RTORUS.length-1))];
             }
           }
         }
 
-        const cabinX = Math.floor(cols * 0.77);
-        const cabinY = terr.shoreRow - 2;
-
         for (let y = 0; y < rows; y++) {
-          let rowStr = '';
-          const ny = y / rows;
-
+          let rowS = ''; const ny = y / rows;
           for (let x = 0; x < cols; x++) {
-            const nx = x / cols;
-            let ch = ' ';
-            let col = '#d4d4d8';
+            const nx = x / cols; let glyph = ' ', col = '#d4d4d8';
 
-            if (scene === 'aurora') {
-              const shore = terr.shoreRow;
-              // Cozy cabin on right bank
-              if (Math.abs(x - cabinX) <= 3 && y >= cabinY - 1 && y <= shore) {
-                if (y === cabinY - 1) { ch = Math.abs(x - cabinX) <= 2 ? '^' : ' '; col = '#94a3b8'; }
-                else if (y === cabinY && (x === cabinX - 1 || x === cabinX + 1)) { ch = '■'; col = '#fbbf24'; }
-                else { ch = '#'; col = '#475569'; }
-              } else if (y < terr.mtnY[x]) {
-                const skyPx = sampleAuroraSky(nx, ny, t, x, y);
-                if (skyPx) { ch = skyPx.ch; col = skyPx.col; }
-              } else if (y < terr.treeY[x]) {
-                // Shaded alpine rock face using slope + FBM texture
-                const depth = (y - terr.mtnY[x]) / Math.max(1, shore - terr.mtnY[x]);
-                const litSide = terr.mtnSlope[x] < 0 ? 0.28 : -0.14;
-                const snowCap = depth < 0.22 ? 0.32 : 0;
-                const rockTex = fbm(nx * 18, ny * 18, 2) * 0.35;
-                const lum = Math.max(0.08, Math.min(0.95, 0.22 + litSide + snowCap + rockTex));
-                ch = ditherRamp(lum, x, y, RAMP_SOFT);
-                col = lum > 0.66 ? '#cbd5e1' : lum > 0.38 ? '#64748b' : '#334155';
-              } else if (y <= shore) {
-                // Dark pine silhouette
-                ch = (x + y) % 2 === 0 ? '▲' : '▓';
-                col = '#1e293b';
-              } else {
-                // Fjord water reflection: flip sky/mountain/cabin across shoreline with ripple
-                const dist = y - shore;
-                const ripple = Math.sin(dist * 0.75 - t * 2.6 + nx * 12) * 1.4;
-                const rx = Math.max(0, Math.min(cols - 1, Math.round(x + ripple)));
-                const mirrorY = shore - dist;
-
-                // Cabin window reflection column
-                if (Math.abs(rx - cabinX) <= 2 && dist < rows * 0.24 && (hash2(x, Math.floor(y + t * 5)) > 0.42)) {
-                  ch = dist % 2 === 0 ? '~' : '-';
-                  col = '#f59e0b';
-                } else if (mirrorY >= 0 && mirrorY < terr.mtnY[rx]) {
-                  const refSky = sampleAuroraSky(rx / cols, mirrorY / rows, t, rx, mirrorY);
-                  if (refSky && ((x + y) % 2 === 0 || dist % 3 !== 0)) {
-                    ch = refSky.ch === '@' || refSky.ch === '#' ? '~' : refSky.ch;
-                    col = refSky.col;
-                  } else {
-                    ch = dist % 3 === 0 ? '·' : ' ';
-                    col = '#1e293b';
-                  }
+            if (scene === 'doorway') {
+              const sh = terr.shoreRow;
+              if (y >= dTop && y <= sh && Math.abs(x - dCx) <= dHW) {
+                const dp = sampleDoorPx(x, y, t, dCx, dHW, dTop, dBot, nx, ny);
+                glyph = dp.ch; col = dp.col;
+              } else if (y <= sh) {
+                if (y >= terr.coastY[x]) {
+                  const l = .22 + fbm(nx*14, ny*14, 2)*.28;
+                  glyph = dither(l, x, y); col = dusk ? '#251c3d' : '#24495c';
                 } else {
-                  const wave = Math.sin(nx * 18 + t * 1.8 + dist * 0.5);
-                  ch = wave > 0.45 ? '~' : (dist % 2 === 0 ? '·' : ' ');
-                  col = '#273549';
+                  const p = sampleSuzumeSky(nx, ny, t, x, y, dusk);
+                  glyph = p.ch; col = p.col;
+                }
+              } else {
+                const d = y - sh, rx = Math.max(0, Math.min(cols-1, Math.round(x + Math.sin(d*.8 - t*2.4 + nx*12)*1.5)));
+                const my = sh - d;
+                if (my >= dTop && my <= sh && Math.abs(rx - dCx) <= dHW) {
+                  const dp = sampleDoorPx(rx, my, t, dCx, dHW, dTop, dBot, rx/cols, my/rows);
+                  glyph = d % 2 ? dp.ch : '~';
+                  col = !state.doorLocked && dp.col === '#fef08a' ? '#f59e0b' : dp.col;
+                } else if (my >= 0 && my < terr.coastY[rx]) {
+                  const p = sampleSuzumeSky(rx/cols, my/rows, t, rx, my, dusk);
+                  glyph = (Math.sin(nx*18 + t*1.6 + d*.6) > .55) ? '~' : p.ch;
+                  col = dusk ? '#431a3d' : '#1e4e7a';
+                } else {
+                  glyph = d % 2 ? '.' : '-'; col = dusk ? '#1c1530' : '#173654';
+                }
+              }
+            } else if (scene === 'aurora') {
+              const sh = terr.shoreRow;
+              if (Math.abs(x-cabX)<=3 && y>=cabY-1 && y<=sh) {
+                glyph = y===cabY-1 ? (Math.abs(x-cabX)<=2?'^':' ') : (y===cabY&&(x===cabX-1||x===cabX+1)?'#':'=');
+                col = (y===cabY&&(x===cabX-1||x===cabX+1)) ? '#fbbf24' : '#475569';
+              } else if (y < terr.mtnY[x]) {
+                const p = sampleAurora(nx, ny, t, x, y); glyph = p.ch; col = p.col;
+              } else if (y < terr.treeY[x]) {
+                const depth = (y - terr.mtnY[x]) / Math.max(1, sh - terr.mtnY[x]);
+                const lum = Math.max(.12, Math.min(.95, .24 + (terr.mtnSlope[x]<0?.30:-.14) + (depth<.20?.32:0) + fbm(nx*18,ny*18,2)*.32));
+                glyph = dither(lum, x, y); col = lum>.66 ? '#e2e8f0' : lum>.38 ? '#64748b' : '#283447';
+              } else if (y <= sh) {
+                glyph = (x + y) % 2 ? '^' : '#'; col = '#1b2838';
+              } else {
+                const d = y - sh, rx = Math.max(0, Math.min(cols-1, Math.round(x + Math.sin(d*.75 - t*2.5 + nx*12)*1.4))), my = sh - d;
+                if (Math.abs(rx-cabX)<=2 && d<rows*.25 && hash2(x, Math.floor(y+t*5))>.38) {
+                  glyph = d%2 ? '~' : '-'; col = '#f59e0b';
+                } else if (my >= 0 && my < terr.mtnY[rx]) {
+                  const p = sampleAurora(rx/cols, my/rows, t, rx, my);
+                  glyph = (d%2 && p.ch !== '.') ? '~' : p.ch;
+                  col = p.col === '#132036' ? '#0f1b2d' : p.col;
+                } else {
+                  glyph = Math.sin(nx*16 + t*1.7 + d*.5) > .4 ? '~' : '.'; col = '#172538';
                 }
               }
             } else if (scene === 'rain') {
-              const skyY = terr.skyLine[x];
-              const streetY = Math.floor(rows * 0.79);
-              // Neon sign strip on one tall building
-              const neonCol = Math.floor(cols * 0.24);
-              const isNeonSign = Math.abs(x - neonCol) <= 1 && y > skyY + 3 && y < streetY - 3;
-              // Rain streaks (2 depth layers)
-              const rainFast = ((y * 0.7 - x * 0.35 - t * 14 + hash2(x, 1) * 12) % 9 + 9) % 9;
-              const rainSlow = ((y * 0.9 - x * 0.45 - t * 9 + hash2(x, 7) * 15) % 13 + 13) % 13;
-
-              if (isNeonSign) {
-                ch = (y % 2 === 0) ? '█' : '▓';
-                col = ((y + Math.floor(t * 2)) % 4 === 0) ? '#f472b6' : '#fb7185';
-              } else if (y >= skyY && y < streetY) {
-                // Building silhouette + lit window pixels
-                const winX = x % 4 === 1;
-                const winY = y % 3 === 1;
-                const lit = hash2(Math.floor(x / 4), Math.floor(y / 3)) > 0.62;
-                if (winX && winY && lit) {
-                  ch = '▪';
-                  col = hash2(x, y) > 0.75 ? '#38bdf8' : '#fcd34d';
-                } else if (rainFast < 0.7 && (x % 3 === 0)) {
-                  ch = '/';
-                  col = '#475569';
-                } else {
-                  ch = (x + y) % 5 === 0 ? ':' : ' ';
-                  col = '#1e293b';
-                }
-              } else if (y >= streetY) {
-                // Wet street neon reflection
-                const refNeon = Math.abs(x - neonCol) <= 3 && hash2(x, Math.floor(y + t * 6)) > 0.45;
-                const puddle = vnoise(nx * 16, ny * 12 - t * 1.5);
-                if (refNeon) {
-                  ch = '~'; col = '#f472b6';
-                } else if (puddle > 0.56) {
-                  ch = puddle > 0.72 ? '=' : '-';
-                  col = puddle > 0.7 ? '#38bdf8' : '#334155';
-                } else if (rainFast < 0.6) {
-                  ch = '/'; col = '#64748b';
-                }
+              const sy = terr.skyLine[x], stY = Math.floor(rows*.78), nc = Math.floor(cols*.25);
+              const rf = ((y*.7 - x*.35 - t*14 + hash2(x,1)*12)%9+9)%9;
+              if (Math.abs(x-nc)<=1 && y>sy+3 && y<stY-3) {
+                glyph = (y%2) ? '#' : '@'; col = ((y+Math.floor(t*2))%4===0) ? '#f472b6' : '#fb7185';
+              } else if (y >= sy && y < stY) {
+                if (x%4===1 && y%3===1 && hash2(Math.floor(x/4),Math.floor(y/3))>.6) { glyph = '+'; col = hash2(x,y)>.72 ? '#38bdf8' : '#fcd34d'; }
+                else { glyph = rf < .7 ? '/' : ':'; col = rf < .7 ? '#475569' : '#161e2e'; }
+              } else if (y >= stY) {
+                const pd = vnoise(nx*16, ny*12 - t*1.5);
+                if (Math.abs(x-nc)<=3 && hash2(x, Math.floor(y+t*6))>.45) { glyph='~'; col='#f472b6'; }
+                else { glyph = pd>.56 ? '=' : rf<.6 ? '/' : '.'; col = pd>.68 ? '#38bdf8' : '#273244'; }
               } else {
-                // Rain in dark night sky
-                if (rainFast < 0.9) {
-                  ch = '/';
-                  col = (x % 9 === 0) ? '#f472b6' : '#38bdf8';
-                } else if (rainSlow < 0.75) {
-                  ch = '|';
-                  col = '#475569';
-                }
+                glyph = rf < .85 ? '/' : '.'; col = rf < .85 ? (x%9===0?'#f472b6':'#38bdf8') : '#151c2c';
               }
             } else if (scene === 'contour') {
-              // Real topographic elevation contour isolines
-              const hVal = fbm(nx * 3.8 + t * 0.14, ny * 3.8 - t * 0.10, 4);
-              const levels = 9;
-              const scaled = hVal * levels;
-              const frac = Math.abs((scaled % 1) - 0.5);
-              if (frac < 0.085) {
-                const band = Math.floor(scaled);
-                ch = frac < 0.03 ? '#' : frac < 0.06 ? '=' : '·';
-                col = band >= 6 ? '#f1fa8c' : band >= 4 ? '#50fa7b' : band >= 2 ? '#38bdf8' : '#64748b';
-              } else if (hVal > 0.62 && (x + y) % 4 === 0) {
-                ch = '.';
-                col = '#1e293b';
-              }
+              const hv = fbm(nx*3.8+t*.14, ny*3.8-t*.1, 4), sc = hv*9, fr = Math.abs((sc%1)-.5);
+              if (fr < .085) { const b=Math.floor(sc); glyph=fr<.03?'#':fr<.06?'=':'-'; col=b>=6?'#f1fa8c':b>=4?'#50fa7b':b>=2?'#38bdf8':'#64748b'; }
+              else { glyph = '.'; col = '#111827'; }
             } else if (scene === 'torus') {
-              const o = x + cols * y;
-              ch = torusChars[o];
-              if (ch !== ' ') {
-                const lum = torusLum[o];
-                col = lum > 0.78 ? '#fef08a' : lum > 0.52 ? '#fb923c' : lum > 0.28 ? '#dc2626' : '#7f1d1d';
-              }
+              const o = x + cols*y; glyph = tChars[o];
+              if (glyph !== ' ') { const l=tLum[o]; col=l>.78?'#fef08a':l>.52?'#fb923c':l>.28?'#dc2626':'#7f1d1d'; }
+              else if ((x*7+y*13)%31 === 0) { glyph = '.'; col = '#1a1f2e'; }
             }
 
-            if (captureText) rowStr += ch;
-            if (ch !== ' ') {
-              const finalCol = useColor ? col : '#d4d4d8';
-              if (finalCol !== lastCol) {
-                ctx.fillStyle = finalCol;
-                lastCol = finalCol;
-              }
-              ctx.fillText(ch, x * cellW, y * cellH);
-            }
+            if (cap) rowS += glyph;
+            if (glyph !== ' ') { const fc = colOn ? col : '#d4d4d8'; if (fc !== lastC) { ctx.fillStyle = fc; lastC = fc; } ctx.fillText(glyph, x*cellW, y*cellH); }
           }
-          if (captureText) textOut.push(rowStr);
+          if (cap) out.push(rowS);
         }
-        if (captureText) state.lastAsciiFrame = textOut.join('\n');
+        if (cap) state.lastAsciiFrame = out.join('\n');
       }
 
-      let asciiTime = 0;
-      let lastTs = 0;
-      let lastDraw = 0;
-      function asciiLoop(ts) {
-        if (!lastTs) lastTs = ts;
-        const dt = Math.min(0.05, (ts - lastTs) / 1000);
-        lastTs = ts;
-        if (state.asciiPlaying) asciiTime += dt * state.asciiSpeed;
+      let aT=0, lTs=0, lDr=0;
+      (function loop(ts) {
+        if (!lTs) lTs = ts; const dt = Math.min(.05, (ts-lTs)/1000); lTs = ts;
+        if (state.asciiPlaying) aT += dt * state.asciiSpeed;
+        if (ts - lDr > 34) { lDr = ts; if (state.ws==='shell') renderAscii(miniC,aT,false,false); if (state.ws==='ascii') renderAscii(studC,aT,true,true); }
+        requestAnimationFrame(loop);
+      })(0);
 
-        // Smooth ~28fps terminal cadence
-        if (ts - lastDraw > 34) {
-          lastDraw = ts;
-          if (state.ws === 'shell') renderAsciiToCanvas(miniCanvas, asciiTime, false, false);
-          if (state.ws === 'ascii') renderAsciiToCanvas(studioCanvas, asciiTime, true, true);
-        }
-        requestAnimationFrame(asciiLoop);
-      }
-      requestAnimationFrame(asciiLoop);
-
-      /* =========================================================
-       * 5. NOTES (nvim scratchpad)
-       * ======================================================= */
-      const notesEl = $('#notes-editor');
-      const gutterEl = $('#notes-gutter');
-      const DEFAULT_NOTES = [
-        '# ~/scratchpad.md',
-        '',
-        'Welcome to your browser TUI scratchpad.',
-        '- Press `1-5` (when not typing) to switch workspaces.',
-        '- Press `Ctrl+K` for the command palette.',
-        '- Send any file from the `github` browser directly here.'
-      ].join('\n');
-
-      notesEl.value = localStorage.getItem('rice.notes') ?? DEFAULT_NOTES;
-
+      // Notes
+      const nEl = $('#notes-editor'), nGut = $('#notes-gutter');
+      nEl.value = localStorage.getItem('suzume.notes') ?? '# ~/tojime-log.md\n\n- Press h or [peek] to view the Shinkai sky & standing door.\n- Click door: open/locked (or type lock) to seal the door.\n- Cycle theme: suzume / tokoyo / obsidian / paper.\n\n## Doors sealed:\n- [x] Miyazaki ruined onsen\n- [ ] Ehime abandoned school\n- [ ] Tokyo underground';
       function syncNotesUI() {
-        const val = notesEl.value;
-        const lines = val.split('\n');
-        gutterEl.innerHTML = lines.map((_, i) => i + 1).join('<br>');
-        gutterEl.scrollTop = notesEl.scrollTop;
-        const pos = notesEl.selectionStart || 0;
-        const before = val.slice(0, pos).split('\n');
-        const words = val.trim() ? val.trim().split(/\s+/).length : 0;
-        $('#notes-cursor-info').textContent = `Ln ${before.length}, Col ${before[before.length - 1].length + 1} • ${lines.length} lines • ${words} words`;
+        const v = nEl.value, ls = v.split('\n'); nGut.innerHTML = ls.map((_, i) => i+1).join('<br>'); nGut.scrollTop = nEl.scrollTop;
+        const bf = v.slice(0, nEl.selectionStart||0).split('\n'), w = v.trim()?v.trim().split(/\s+/).length:0;
+        $('#notes-cursor-info').textContent = `Ln ${bf.length}, Col ${bf[bf.length-1].length+1} • ${ls.length} lines • ${w} words`;
       }
-
-      function saveNotes() {
-        localStorage.setItem('rice.notes', notesEl.value);
-        $('#notes-save-state').textContent = 'saved to localStorage';
-      }
-
-      notesEl.addEventListener('input', () => { syncNotesUI(); saveNotes(); });
-      notesEl.addEventListener('scroll', () => { gutterEl.scrollTop = notesEl.scrollTop; });
-      notesEl.addEventListener('click', syncNotesUI);
-      notesEl.addEventListener('keyup', syncNotesUI);
-
-      $('#notes-new-btn').addEventListener('click', () => {
-        if (notesEl.value && !confirm('Clear scratchpad buffer?')) return;
-        notesEl.value = ''; syncNotesUI(); saveNotes(); toast('buffer cleared');
-      });
-      $('#notes-copy-btn').addEventListener('click', () => copyText(notesEl.value, 'notes copied'));
-      $('#notes-export-btn').addEventListener('click', () => {
-        const blob = new Blob([notesEl.value], { type: 'text/markdown' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = 'scratchpad.md'; a.click();
-      });
+      const saveNotes = () => { localStorage.setItem('suzume.notes', nEl.value); $('#notes-save-state').textContent = 'saved to localStorage'; };
+      nEl.addEventListener('input', () => { syncNotesUI(); saveNotes(); });
+      nEl.addEventListener('scroll', () => nGut.scrollTop = nEl.scrollTop);
+      nEl.addEventListener('click', syncNotesUI); nEl.addEventListener('keyup', syncNotesUI);
+      $('#notes-new-btn').addEventListener('click', () => { if (!nEl.value || confirm('Clear scratchpad?')) { nEl.value=''; syncNotesUI(); saveNotes(); toast('cleared'); } });
+      $('#notes-copy-btn').addEventListener('click', () => copyText(nEl.value, 'notes copied'));
+      $('#notes-export-btn').addEventListener('click', () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([nEl.value],{type:'text/markdown'})); a.download='tojime-log.md'; a.click(); });
       syncNotesUI();
 
-      /* =========================================================
-       * COMMAND PALETTE & HOTKEYS
-       * ======================================================= */
-      const paletteBackdrop = $('#palette-backdrop');
-      const paletteInput = $('#palette-input');
-      const paletteList = $('#palette-list');
-      let palIdx = 0;
-
-      const PALETTE_ACTIONS = [
-        { label: 'workspace: shell (terminal & fetch)', tag: '1', run: () => setWorkspace('shell') },
-        { label: 'workspace: github (live repo browser)', tag: '2', run: () => setWorkspace('github') },
-        { label: 'workspace: audio (synth & cava)', tag: '3', run: () => setWorkspace('audio') },
-        { label: 'workspace: ascii (scene studio)', tag: '4', run: () => setWorkspace('ascii') },
-        { label: 'workspace: notes (nvim scratchpad)', tag: '5', run: () => setWorkspace('notes') },
-        { label: 'theme: obsidian (pitch minimal)', tag: 'theme', run: () => setTheme('obsidian') },
-        { label: 'theme: forest glass (tinted blur)', tag: 'theme', run: () => setTheme('forest') },
-        { label: 'theme: archival paper (warm dwm)', tag: 'theme', run: () => setTheme('paper') },
-        { label: 'audio: play / pause', tag: 'media', run: () => audioEngine.toggle() },
-        { label: 'audio: next track', tag: 'media', run: () => audioEngine.next() },
-        { label: 'audio: toggle cava / mirror visualizer', tag: 'viz', run: () => { audioEngine.toggleVizMode(); setWorkspace('audio'); } },
-        { label: 'ascii: aurora fjord', tag: 'scene', run: () => { setScene('aurora'); setWorkspace('ascii'); } },
-        { label: 'ascii: tokyo rain', tag: 'scene', run: () => { setScene('rain'); setWorkspace('ascii'); } },
-        { label: 'ascii: topo contour', tag: 'scene', run: () => { setScene('contour'); setWorkspace('ascii'); } },
-        { label: 'ascii: solar torus', tag: 'scene', run: () => { setScene('torus'); setWorkspace('ascii'); } },
-        { label: 'github: load hyprwm/Hyprland', tag: 'repo', run: () => { setWorkspace('github'); $('#gh-query').value = 'hyprwm/Hyprland'; fetchGithubTarget('hyprwm/Hyprland'); } },
-        { label: 'github: load neovim/neovim', tag: 'repo', run: () => { setWorkspace('github'); $('#gh-query').value = 'neovim/neovim'; fetchGithubTarget('neovim/neovim'); } },
-        { label: 'system: toggle fullscreen', tag: 'fs', run: () => $('#fs-btn').click() }
+      // Command Palette & Shortcuts
+      const pBack = $('#palette-backdrop'), pIn = $('#palette-input'), pList = $('#palette-list'); let pIdx = 0;
+      const ACTIONS = [
+        { l:'door: toggle lock / open (tojime)', t:'key', r:()=>setDoorLocked(!state.doorLocked) },
+        { l:'sky: toggle peek mode', t:'h', r:()=>togglePeek() },
+        { l:'theme: suzume sky', t:'theme', r:()=>setTheme('suzume') },
+        { l:'theme: tokoyo (ever-after)', t:'theme', r:()=>setTheme('tokoyo') },
+        { l:'theme: obsidian', t:'theme', r:()=>setTheme('obsidian') },
+        { l:'theme: archival paper', t:'theme', r:()=>setTheme('paper') },
+        { l:'workspace: shell', t:'1', r:()=>setWorkspace('shell') },
+        { l:'workspace: github', t:'2', r:()=>setWorkspace('github') },
+        { l:'workspace: audio', t:'3', r:()=>setWorkspace('audio') },
+        { l:'workspace: ascii', t:'4', r:()=>setWorkspace('ascii') },
+        { l:'workspace: notes', t:'5', r:()=>setWorkspace('notes') },
+        { l:'ascii: suzume doorway', t:'scene', r:()=>{setScene('doorway');setWorkspace('ascii');} },
+        { l:'ascii: aurora fjord', t:'scene', r:()=>{setScene('aurora');setWorkspace('ascii');} },
+        { l:'ascii: tokyo rain', t:'scene', r:()=>{setScene('rain');setWorkspace('ascii');} },
+        { l:'ascii: topo contour', t:'scene', r:()=>{setScene('contour');setWorkspace('ascii');} },
+        { l:'ascii: solar torus', t:'scene', r:()=>{setScene('torus');setWorkspace('ascii');} },
+        { l:'audio: play / pause', t:'media', r:()=>audioEngine.toggle() },
+        { l:'system: fullscreen', t:'fs', r:()=>$('#fs-btn').click() }
       ];
-
-      let filteredPal = PALETTE_ACTIONS;
-      function renderPalette() {
-        const q = paletteInput.value.trim().toLowerCase();
-        filteredPal = PALETTE_ACTIONS.filter(a => a.label.toLowerCase().includes(q) || a.tag.includes(q));
-        palIdx = Math.max(0, Math.min(palIdx, filteredPal.length - 1));
-        paletteList.innerHTML = '';
-        filteredPal.forEach((item, i) => {
-          const btn = document.createElement('button');
-          btn.className = `palette-item ${i === palIdx ? 'selected' : ''}`;
-          btn.innerHTML = `<span>${item.label}</span><span class="kbd">${item.tag}</span>`;
-          btn.addEventListener('click', () => { closePalette(); item.run(); });
-          paletteList.appendChild(btn);
+      let fPal = ACTIONS;
+      function renderPal() {
+        const q = pIn.value.trim().toLowerCase(); fPal = ACTIONS.filter(a => a.l.includes(q) || a.t.includes(q));
+        pIdx = Math.max(0, Math.min(pIdx, fPal.length-1)); pList.innerHTML = '';
+        fPal.forEach((it, i) => {
+          const b = document.createElement('button'); b.className = `palette-item ${i===pIdx?'selected':''}`;
+          b.innerHTML = `<span>${it.l}</span><span class="kbd">${it.t}</span>`;
+          b.addEventListener('click', () => { pBack.classList.remove('open'); it.r(); });
+          pList.appendChild(b);
         });
       }
-
-      function openPalette() {
-        paletteBackdrop.classList.add('open'); paletteInput.value = ''; palIdx = 0; renderPalette();
-        setTimeout(() => paletteInput.focus(), 10);
-      }
-      function closePalette() { paletteBackdrop.classList.remove('open'); }
-
-      $('#open-palette-btn').addEventListener('click', openPalette);
-      paletteBackdrop.addEventListener('click', e => { if (e.target === paletteBackdrop) closePalette(); });
-      paletteInput.addEventListener('input', () => { palIdx = 0; renderPalette(); });
-      paletteInput.addEventListener('keydown', e => {
-        if (e.key === 'ArrowDown') { e.preventDefault(); palIdx = Math.min(filteredPal.length - 1, palIdx + 1); renderPalette(); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); palIdx = Math.max(0, palIdx - 1); renderPalette(); }
-        else if (e.key === 'Enter' && filteredPal[palIdx]) { e.preventDefault(); const r = filteredPal[palIdx].run; closePalette(); r(); }
-        else if (e.key === 'Escape') closePalette();
+      const openPal = () => { pBack.classList.add('open'); pIn.value=''; pIdx=0; renderPal(); setTimeout(()=>pIn.focus(), 10); };
+      $('#open-palette-btn').addEventListener('click', openPal);
+      pBack.addEventListener('click', e => { if (e.target === pBack) pBack.classList.remove('open'); });
+      pIn.addEventListener('input', () => { pIdx=0; renderPal(); });
+      pIn.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); pIdx=Math.min(fPal.length-1,pIdx+1); renderPal(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); pIdx=Math.max(0,pIdx-1); renderPal(); }
+        else if (e.key === 'Enter' && fPal[pIdx]) { e.preventDefault(); const fn=fPal[pIdx].r; pBack.classList.remove('open'); fn(); }
+        else if (e.key === 'Escape') pBack.classList.remove('open');
       });
-
       document.addEventListener('keydown', e => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          paletteBackdrop.classList.contains('open') ? closePalette() : openPalette();
-          return;
-        }
-        if (e.key === 'Escape' && paletteBackdrop.classList.contains('open')) { closePalette(); return; }
-        const tag = document.activeElement?.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-
-        if (e.key === '/') { e.preventDefault(); $('#sidebar-filter').focus(); }
-        else if (['1', '2', '3', '4', '5'].includes(e.key)) setWorkspace(['shell', 'github', 'audio', 'ascii', 'notes'][Number(e.key) - 1]);
-        else if (e.key === ' ' && state.ws === 'audio') { e.preventDefault(); audioEngine.toggle(); }
+        if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k') { e.preventDefault(); pBack.classList.contains('open') ? pBack.classList.remove('open') : openPal(); return; }
+        if (e.key==='Escape' && pBack.classList.contains('open')) { pBack.classList.remove('open'); return; }
+        const tag = document.activeElement?.tagName; if (tag==='INPUT' || tag==='TEXTAREA') return;
+        if (e.key==='/') { e.preventDefault(); $('#sidebar-filter').focus(); }
+        else if (e.key.toLowerCase()==='h') togglePeek();
+        else if (['1','2','3','4','5'].includes(e.key)) setWorkspace(['shell','github','audio','ascii','notes'][Number(e.key)-1]);
+        else if (e.key===' ' && state.ws==='audio') { e.preventDefault(); audioEngine.toggle(); }
       });
 
-      /* =========================================================
-       * INIT
-       * ======================================================= */
-      setTheme(state.theme);
-      setScene(state.scene);
-      setWorkspace(state.ws);
-      resizeAsciiCanvases();
-      resizeAudioCanvases();
+      setDoorLocked(state.doorLocked, true); setTheme(state.theme); setScene(state.scene); setWorkspace(state.ws);
+      resizeAsciiCanvases(); resizeAudioCanvases();
     })();
   </script>
 </body>
