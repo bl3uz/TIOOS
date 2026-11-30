@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace; --radius: 0px; --radius-pill: 0px; --blur: 10px; }
-    [data-theme="suzume"] { --bg:#164488; --surface:rgba(246,238,218,.88); --surface-2:rgba(235,224,198,.93); --surface-hover:rgba(219,206,176,.9); --border:#3a342c; --border-active:#c23b2b; --text:#1b2229; --text-muted:#585f66; --text-dim:#8a8476; --accent:#c23b2b; --accent-fg:#fbf4e4; --ok:#276e4a; --radius:0px; --radius-pill:0px; --blur:8px; }
-    [data-theme="tokoyo"] { --bg:#090b1e; --surface:rgba(13,14,28,.82); --surface-2:rgba(21,22,42,.88); --surface-hover:rgba(36,35,64,.88); --border:rgba(243,184,125,.22); --border-active:#f07167; --text:#f5ebe0; --text-muted:#a89fb5; --text-dim:#665f75; --accent:#f07167; --accent-fg:#0c0d1f; --ok:#72dec2; --radius:6px; --radius-pill:4px; --blur:12px; }
+    :root { --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace; --radius: 0px; --radius-pill: 0px; --blur: 8px; }
+    [data-theme="suzume"] { --bg:#164488; --surface:rgba(246,238,218,.88); --surface-2:rgba(235,224,198,.94); --surface-hover:rgba(219,206,176,.92); --border:#3a342c; --border-active:#c23b2b; --text:#1b2229; --text-muted:#585f66; --text-dim:#8a8476; --accent:#c23b2b; --accent-fg:#fbf4e4; --ok:#276e4a; --radius:0px; --radius-pill:0px; --blur:8px; }
+    [data-theme="tokoyo"] { --bg:#090b1e; --surface:rgba(13,14,28,.82); --surface-2:rgba(21,22,42,.88); --surface-hover:rgba(36,35,64,.88); --border:rgba(243,184,125,.24); --border-active:#f07167; --text:#f5ebe0; --text-muted:#a89fb5; --text-dim:#665f75; --accent:#f07167; --accent-fg:#0c0d1f; --ok:#72dec2; --radius:6px; --radius-pill:4px; --blur:12px; }
     [data-theme="obsidian"] { --bg:#08080a; --surface:rgba(16,16,19,.94); --surface-2:rgba(22,22,27,.96); --surface-hover:#1d1d24; --border:#25252c; --border-active:#ededf0; --text:#ededf0; --text-muted:#767682; --text-dim:#4c4c56; --accent:#ededf0; --accent-fg:#08080a; --ok:#50fa7b; --radius:4px; --radius-pill:4px; --blur:0px; }
     [data-theme="paper"] { --bg:#d9cfb1; --surface:#efe5c7; --surface-2:#e5dab8; --surface-hover:#dcd0ac; --border:#3a3327; --border-active:#b5332a; --text:#1e1b16; --text-muted:#695f4d; --text-dim:#968a73; --accent:#b5332a; --accent-fg:#efe5c7; --ok:#2e6b46; --radius:0px; --radius-pill:0px; --blur:0px; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,20 +21,20 @@
     button, input, textarea { font-family: inherit; font-size: inherit; color: inherit; background: transparent; border: none; outline: none; }
     button { cursor: pointer; }
     .app-shell { position: relative; z-index: 1; display: grid; grid-template-rows: 38px 1fr 26px; height: 100vh; padding: 8px; gap: 8px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-    .bar-group { display: flex; align-items: center; gap: 4px; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); padding: 3px; height: 34px; }
-    .ws-pill, .bar-btn { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: var(--radius-pill); color: var(--text-muted); font-size: 12px; white-space: nowrap; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+    .bar-group { display: flex; align-items: center; gap: 3px; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); padding: 3px; height: 34px; }
+    .ws-pill, .bar-btn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: var(--radius-pill); color: var(--text-muted); font-size: 11.5px; white-space: nowrap; }
     .ws-pill:hover, .bar-btn:hover { background: var(--surface-hover); color: var(--text); }
     .ws-pill.active { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
-    .ws-num { opacity: .65; font-size: 11px; }
-    .bar-center { flex: 1; max-width: 420px; justify-content: space-between; padding: 3px 8px; overflow: hidden; }
-    .now-playing-mini { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .ws-num { opacity: .65; font-size: 10.5px; }
+    .bar-center { flex: 1; max-width: 440px; justify-content: space-between; padding: 3px 6px; overflow: hidden; }
+    .now-playing-mini { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-dim); flex-shrink: 0; }
     .dot.live { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
-    .mini-track-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: var(--text-muted); }
+    .mini-track-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; color: var(--text-muted); }
     .bar-btn strong { color: var(--text); font-weight: 600; }
-    .bar-btn.sealed { color: var(--accent); font-weight: 600; }
-    .workspace-frame { display: grid; grid-template-columns: 215px 1fr; gap: 8px; min-height: 0; transition: opacity 180ms ease, transform 180ms ease; }
+    .bar-btn.sealed, .bar-btn.on { color: var(--accent); font-weight: 600; }
+    .workspace-frame { display: grid; grid-template-columns: 205px 1fr; gap: 8px; min-height: 0; transition: opacity 180ms ease, transform 180ms ease; }
     .app-shell.peeking .workspace-frame { opacity: 0; pointer-events: none; transform: scale(.985); }
     .sidebar, .panel { background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
     .panel.focused { border-color: var(--border-active); }
@@ -54,48 +54,70 @@
     .main-pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
     .view { display: none; flex: 1; min-height: 0; gap: 8px; }
     .view.active { display: grid; }
-    .panel-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-bottom: 1px solid var(--border); background: var(--surface-2); gap: 8px; flex-shrink: 0; }
+    .panel-header { display: flex; align-items: center; justify-content: space-between; padding: 5px 10px; border-bottom: 1px solid var(--border); background: var(--surface-2); gap: 8px; flex-shrink: 0; }
     .panel-title { font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .panel-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .t-btn { padding: 2px 7px; border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: 11px; color: var(--text-muted); background: var(--surface); white-space: nowrap; }
     .t-btn:hover { border-color: var(--border-active); color: var(--text); }
     .t-btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
 
-    #view-desktop { grid-template-columns: 1.2fr 1fr; grid-template-rows: 1fr 1fr; }
-    .bento-col-left { display: grid; grid-template-rows: 1.15fr .85fr; gap: 8px; grid-row: 1 / -1; min-height: 0; }
-    .bento-col-right { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; grid-row: 1 / -1; min-height: 0; }
+    /* VIEW 1: DESKTOP BENTO + SEARCH LAUNCHER */
+    #view-desktop { grid-template-columns: 1.2fr 1fr; grid-template-rows: auto 1fr; }
+    .search-dock { grid-column: 1 / -1; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .search-row { display: flex; align-items: center; gap: 8px; }
+    .search-row input { flex: 1; font-size: 12.5px; padding: 2px 4px; }
+    .search-row input::placeholder { color: var(--text-dim); }
+    .links-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 5px; }
+    .q-link { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: 11px; color: var(--text-muted); text-decoration: none; background: var(--surface-2); }
+    .q-link:hover { border-color: var(--border-active); color: var(--text); }
+    .q-del { color: var(--accent); font-weight: 700; margin-left: 2px; cursor: pointer; }
+    .add-link-form { display: none; align-items: center; gap: 5px; }
+    .add-link-form.open { display: inline-flex; }
+    .add-link-form input { border: 1px solid var(--border); background: var(--surface-2); padding: 2px 6px; font-size: 11px; width: 110px; }
 
-    .term-output { flex: 1; overflow-y: auto; padding: 10px; font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+    .bento-col-left { display: grid; grid-template-rows: 1.15fr .85fr; gap: 8px; min-height: 0; }
+    .bento-col-right { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; min-height: 0; }
+
+    /* DAIJIN SLEEPING ON THE WINDOW + 3-LEGGED CHAIR */
+    .window-perch-wrap { position: relative; min-height: 0; display: flex; flex-direction: column; }
+    .window-perch-wrap > .panel { flex: 1; }
+    .daijin-perch { position: absolute; top: -21px; right: 10px; z-index: 15; display: flex; align-items: flex-end; gap: 6px; cursor: pointer; user-select: none; }
+    #daijin-canvas { width: 48px; height: 24px; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+    .daijin-quote { position: absolute; right: 54px; bottom: 6px; background: var(--surface); border: 1px solid var(--border-active); padding: 4px 8px; font-size: 11px; color: var(--text); white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.28); opacity: 0; pointer-events: none; transform: translateY(4px); transition: opacity 150ms ease, transform 150ms ease; border-radius: var(--radius-pill); }
+    .daijin-quote.show { opacity: 1; transform: translateY(0); }
+
+    .term-output { flex: 1; overflow-y: auto; padding: 9px; font-size: 12px; line-height: 1.48; white-space: pre-wrap; word-break: break-word; }
     .term-line { margin-bottom: 3px; }
     .term-cmd { font-weight: 600; }
     .term-muted { color: var(--text-muted); }
     .term-ok { color: var(--ok); }
     .term-err { color: var(--accent); font-weight: 600; }
-    .term-input-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-top: 1px solid var(--border); background: var(--surface-2); }
+    .term-input-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--border); background: var(--surface-2); }
     .prompt-prefix { color: var(--accent); font-weight: 700; white-space: nowrap; font-size: 11.5px; }
     .term-input-row input { flex: 1; font-size: 12px; }
 
-    .neofetch-box { padding: 10px; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; font-size: 11.5px; }
-    .ascii-logo { color: var(--accent); line-height: 1.18; font-size: 10.5px; white-space: pre; user-select: none; font-weight: 600; }
+    .neofetch-box { padding: 9px 10px; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; font-size: 11.5px; }
+    .ascii-logo { color: var(--accent); line-height: 1.16; font-size: 10.5px; white-space: pre; user-select: none; font-weight: 600; }
     .sys-kv { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .sys-kv span.k { color: var(--accent); font-weight: 700; }
-    .swatches { display: flex; gap: 3px; margin-top: 6px; }
+    .swatches { display: flex; gap: 3px; margin-top: 5px; }
     .swatch { width: 12px; height: 12px; border: 1px solid var(--border); }
-    .nf-edit-form { padding: 10px; display: none; flex-direction: column; gap: 6px; font-size: 11.5px; }
+    .nf-edit-form { padding: 9px 10px; display: none; flex-direction: column; gap: 5px; font-size: 11.5px; }
     .nf-edit-form.open { display: flex; }
-    .nf-edit-row { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 6px; }
+    .nf-edit-row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 6px; }
     .nf-edit-row input { border: 1px solid var(--border); background: var(--surface-2); padding: 3px 6px; font-size: 11.5px; }
 
     .pixel-host { flex: 1; position: relative; overflow: hidden; background: #070b14; display: flex; align-items: center; justify-content: center; }
     canvas.pixel-canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
-
-    .spotify-mini-box { padding: 6px; background: var(--surface-2); display: flex; flex-direction: column; gap: 6px; }
+    .spotify-mini-box { padding: 5px; background: var(--surface-2); }
     .sp-frame { width: 100%; border: 0; border-radius: var(--radius); display: block; background: #121212; }
 
+    /* VIEW 2: PIXEL STUDIO */
     #view-pixel { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
     .studio-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); flex-wrap: wrap; }
     .studio-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
+    /* VIEW 3: AUDIO */
     #view-audio { grid-template-columns: 360px 1fr; grid-template-rows: 1fr; }
     #view-audio.drop-over .panel { border-color: var(--ok); }
     .media-card { padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
@@ -110,9 +132,17 @@
     .track-list { border-top: 1px solid var(--border); padding-top: 8px; display: flex; flex-direction: column; gap: 3px; }
     canvas#viz-canvas { width: 100%; height: 100%; display: block; }
 
-    #view-notes { grid-template-columns: 1fr; grid-template-rows: 1fr; }
-    .editor-wrap { flex: 1; display: grid; grid-template-columns: 42px 1fr; min-height: 0; overflow: hidden; }
-    .editor-gutter { background: var(--surface-2); border-right: 1px solid var(--border); padding: 10px 7px 10px 0; text-align: right; color: var(--text-dim); font-size: 12px; line-height: 1.55; overflow: hidden; user-select: none; }
+    /* VIEW 4: DAILY DIARY + NVIM */
+    #view-notes { grid-template-columns: 230px 1fr; grid-template-rows: 1fr; }
+    .diary-list { flex: 1; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
+    .diary-entry-btn { width: 100%; text-align: left; padding: 6px 8px; border-radius: var(--radius-pill); color: var(--text-muted); display: flex; flex-direction: column; gap: 2px; border: 1px solid transparent; }
+    .diary-entry-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .diary-entry-btn.active { background: var(--accent); color: var(--accent-fg); }
+    .diary-entry-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; }
+    .diary-entry-prev { font-size: 10.5px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .editor-wrap { flex: 1; display: grid; grid-template-columns: 40px 1fr; min-height: 0; overflow: hidden; }
+    .editor-gutter { background: var(--surface-2); border-right: 1px solid var(--border); padding: 10px 6px 10px 0; text-align: right; color: var(--text-dim); font-size: 12px; line-height: 1.55; overflow: hidden; user-select: none; }
     .editor-textarea { width: 100%; height: 100%; padding: 10px; resize: none; font-size: 12px; line-height: 1.55; overflow-y: auto; }
     .nvim-statusline { display: flex; align-items: center; justify-content: space-between; padding: 3px 10px; background: var(--surface-2); border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); }
     .mode-badge { background: var(--accent); color: var(--accent-fg); padding: 1px 6px; font-weight: 700; margin-right: 8px; }
@@ -132,9 +162,8 @@
 
     @media (max-width: 960px) {
       .workspace-frame { grid-template-columns: 1fr; } .sidebar, .bar-center { display: none; }
-      #view-desktop { grid-template-columns: 1fr; grid-template-rows: auto auto; overflow-y: auto; }
-      .bento-col-left, .bento-col-right { grid-row: auto; }
-      #view-audio { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      #view-desktop { grid-template-columns: 1fr; grid-template-rows: auto auto auto; overflow-y: auto; }
+      #view-audio, #view-notes { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
     }
   </style>
 </head>
@@ -146,16 +175,19 @@
         <button class="ws-pill active" data-ws="desktop"><span class="ws-num">1</span>desktop</button>
         <button class="ws-pill" data-ws="pixel"><span class="ws-num">2</span>pixel</button>
         <button class="ws-pill" data-ws="audio"><span class="ws-num">3</span>audio</button>
-        <button class="ws-pill" data-ws="notes"><span class="ws-num">4</span>notes</button>
+        <button class="ws-pill" data-ws="notes"><span class="ws-num">4</span>diary</button>
       </div>
       <div class="bar-group bar-center">
         <button class="now-playing-mini" id="bar-audio-toggle" title="Play/Pause synth">
           <span class="dot" id="bar-audio-dot"></span>
           <span class="mini-track-text" id="bar-audio-label">synth: SUZUME (idle)</span>
         </button>
+        <button class="bar-btn" id="rain-toggle-btn" title="Toggle Web Audio rain ambience">[rain: off]</button>
         <button class="bar-btn" id="open-palette-btn"><span>cmd</span><span class="kbd">^K</span></button>
       </div>
       <div class="bar-group">
+        <button class="bar-btn" id="pomo-toggle-btn" title="Click to Start/Pause Pomodoro"><span id="pomo-mode-lbl">focus</span> <strong id="pomo-time">25:00</strong></button>
+        <button class="bar-btn" id="pomo-reset-btn" title="Reset / Switch Focus-Break">[↺]</button>
         <button class="bar-btn" id="door-lock-btn"><span>door:</span><strong id="door-state-label">open</strong></button>
         <button class="bar-btn" id="peek-btn">[peek]</button>
         <button class="bar-btn" id="theme-cycle-btn"><span>theme:</span><strong id="theme-name-label">suzume</strong></button>
@@ -173,7 +205,7 @@
             <button class="tree-item active" data-action="ws:desktop"><span>~ desktop</span><span class="tree-tag">tiled</span></button>
             <button class="tree-item" data-action="ws:pixel"><span>~ pixel</span><span class="tree-tag">200x125</span></button>
             <button class="tree-item" data-action="ws:audio"><span>~ audio</span><span class="tree-tag">spotify</span></button>
-            <button class="tree-item" data-action="ws:notes"><span>~ notes</span><span class="tree-tag">nvim</span></button>
+            <button class="tree-item" data-action="ws:notes"><span>~ diary</span><span class="tree-tag">nvim</span></button>
           </div>
           <div class="tree-section">
             <div class="tree-heading"><span>pixel scenes</span><span>5</span></div>
@@ -199,7 +231,18 @@
       </aside>
 
       <main class="main-pane">
+        <!-- 1. DESKTOP BENTO -->
         <section class="view active" id="view-desktop">
+          <div class="search-dock">
+            <form class="search-row" id="web-search-form">
+              <span style="color:var(--accent);font-weight:700;">search://</span>
+              <input id="web-search-input" type="text" placeholder="search web or !yt !gh !sp !r !arch !mal (or paste url)..." autocomplete="off" />
+              <button type="button" class="t-btn" id="engine-toggle-btn">[ddg]</button>
+              <button type="submit" class="t-btn primary">[go ↗]</button>
+            </form>
+            <div class="links-row" id="quick-links-bar"></div>
+          </div>
+
           <div class="bento-col-left">
             <div class="panel focused">
               <div class="panel-header">
@@ -209,14 +252,14 @@
               <div class="term-output" id="term-output"></div>
               <form class="term-input-row" id="term-form">
                 <span class="prompt-prefix" id="term-prompt-prefix">suzume@tojime:~$</span>
-                <input id="term-input" type="text" placeholder="try 'help', 'play', 'lock', 'scene train', 'theme tokoyo'..." autocomplete="off" spellcheck="false" />
+                <input id="term-input" type="text" placeholder="try 'help', 'rain', 'pomo', 'lock', 'scene train'..." autocomplete="off" spellcheck="false" />
               </form>
             </div>
 
             <div class="panel">
               <div class="panel-header">
-                <div class="panel-title">nvim — ~/tojime-log.md</div>
-                <div class="panel-actions"><button class="t-btn" id="mini-notes-copy">[copy]</button><button class="t-btn" id="goto-notes-btn">[expand ↗]</button></div>
+                <div class="panel-title">diary — <span id="mini-diary-date">today</span></div>
+                <div class="panel-actions"><button class="t-btn" id="mini-notes-copy">[copy]</button><button class="t-btn" id="goto-notes-btn">[all entries ↗]</button></div>
               </div>
               <div class="editor-wrap">
                 <div class="editor-gutter" id="mini-notes-gutter">1</div>
@@ -243,15 +286,22 @@
               </form>
             </div>
 
-            <div class="panel">
-              <div class="panel-header">
-                <div class="panel-title">pixel — <span id="mini-scene-name">suzume doorway</span></div>
-                <div class="panel-actions">
-                  <button class="t-btn" id="mini-png-btn">[png]</button>
-                  <button class="t-btn" id="goto-pixel-btn">[expand ↗]</button>
-                </div>
+            <!-- PIXEL WINDOW WITH DAIJIN SLEEPING ON TOP + 3-LEGGED CHAIR -->
+            <div class="window-perch-wrap">
+              <div class="daijin-perch" id="daijin-perch" title="Click Daijin or the 3-legged chair">
+                <div class="daijin-quote" id="daijin-quote">three legs are enough to stand on.</div>
+                <canvas id="daijin-canvas" width="48" height="24"></canvas>
               </div>
-              <div class="pixel-host"><canvas class="pixel-canvas" id="mini-pixel-canvas"></canvas></div>
+              <div class="panel">
+                <div class="panel-header">
+                  <div class="panel-title">pixel — <span id="mini-scene-name">suzume doorway</span></div>
+                  <div class="panel-actions">
+                    <button class="t-btn" id="mini-png-btn">[png]</button>
+                    <button class="t-btn" id="goto-pixel-btn">[expand ↗]</button>
+                  </div>
+                </div>
+                <div class="pixel-host"><canvas class="pixel-canvas" id="mini-pixel-canvas"></canvas></div>
+              </div>
             </div>
 
             <div class="panel">
@@ -269,6 +319,7 @@
           </div>
         </section>
 
+        <!-- 2. PIXEL ART STUDIO -->
         <section class="view" id="view-pixel">
           <div class="studio-bar">
             <div class="studio-controls">
@@ -289,6 +340,7 @@
           <div class="panel focused"><div class="pixel-host"><canvas class="pixel-canvas" id="studio-pixel-canvas"></canvas></div></div>
         </section>
 
+        <!-- 3. AUDIO -->
         <section class="view" id="view-audio">
           <div class="panel">
             <div class="panel-header">
@@ -322,9 +374,27 @@
           </div>
         </section>
 
+        <!-- 4. DAILY DIARY (nvim) -->
         <section class="view" id="view-notes">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">diary index</div>
+              <div class="panel-actions"><button class="t-btn primary" id="diary-today-btn">[+ today]</button></div>
+            </div>
+            <div class="sidebar-search"><input id="diary-search" type="text" placeholder="search entries..." autocomplete="off" /></div>
+            <div class="diary-list" id="diary-list"></div>
+          </div>
+
           <div class="panel focused">
-            <div class="panel-header"><div class="panel-title">nvim — ~/tojime-log.md</div><div class="panel-actions"><button class="t-btn" id="notes-new-btn">[new]</button><button class="t-btn" id="notes-copy-btn">[copy]</button><button class="t-btn" id="notes-export-btn">[export .md]</button></div></div>
+            <div class="panel-header">
+              <div class="panel-title">nvim — ~/diary/<span id="diary-active-title">today</span>.md</div>
+              <div class="panel-actions">
+                <button class="t-btn" id="diary-tag-btn">[sky: clear]</button>
+                <button class="t-btn" id="notes-copy-btn">[copy]</button>
+                <button class="t-btn" id="notes-export-btn">[export .md]</button>
+                <button class="t-btn" id="diary-del-btn">[del]</button>
+              </div>
+            </div>
             <div class="editor-wrap"><div class="editor-gutter" id="notes-gutter">1</div><textarea class="editor-textarea" id="notes-editor" spellcheck="false"></textarea></div>
             <div class="nvim-statusline"><div><span class="mode-badge">INSERT</span><span id="notes-save-state">saved</span></div><div id="notes-cursor-info">Ln 1, Col 1</div></div>
           </div>
@@ -357,14 +427,16 @@
       const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
       const THEMES = ['suzume', 'tokoyo', 'obsidian', 'paper'];
       const SCENES = ['doorway', 'aurora', 'rain', 'train', 'torus'];
+      const TODAY = new Date().toISOString().slice(0, 10);
 
       const state = {
         ws: localStorage.getItem('suzume.ws') || 'desktop',
         theme: localStorage.getItem('suzume.theme') || 'suzume',
         scene: localStorage.getItem('suzume.scene') || 'doorway',
         doorLocked: localStorage.getItem('suzume.locked') === 'true',
+        engine: localStorage.getItem('suzume.engine') || 'ddg',
         peeking: false, pixPlaying: true, pixSpeed: 1, pixSkyMode: 'auto', clock24h: true,
-        startTime: Date.now(),
+        startTime: Date.now(), daijinAwakeUntil: 0,
         spUrl: localStorage.getItem('suzume.spotify') || 'https://open.spotify.com/embed/track/7LHAKF7pBqHch8o6Yo0ad5?utm_source=generator&theme=0',
         profile: JSON.parse(localStorage.getItem('suzume.profile') || '{"host":"suzume@tojime","region":"Kyushu -> Tokyo","comp":"3-leg chair, Daijin"}')
       };
@@ -420,6 +492,92 @@
       $('#goto-audio-btn').addEventListener('click', () => setWorkspace('audio'));
       $('#goto-notes-btn').addEventListener('click', () => setWorkspace('notes'));
 
+      /* =====================================================================
+       * 1. SEARCH BAR (!bangs) + EDITABLE QUICK LINKS DOCK
+       * =================================================================== */
+      const BANGS = {
+        '!yt': q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`,
+        '!gh': q => `https://github.com/search?q=${encodeURIComponent(q)}`,
+        '!sp': q => `https://open.spotify.com/search/${encodeURIComponent(q)}`,
+        '!r': q => `https://www.reddit.com/search/?q=${encodeURIComponent(q)}`,
+        '!arch': q => `https://wiki.archlinux.org/index.php?search=${encodeURIComponent(q)}`,
+        '!mal': q => `https://myanimelist.net/search/all?q=${encodeURIComponent(q)}`,
+        '!g': q => `https://www.google.com/search?q=${encodeURIComponent(q)}`,
+        '!d': q => `https://duckduckgo.com/?q=${encodeURIComponent(q)}`
+      };
+
+      $('#engine-toggle-btn').textContent = `[${state.engine}]`;
+      $('#engine-toggle-btn').addEventListener('click', () => {
+        state.engine = state.engine === 'ddg' ? 'google' : 'ddg';
+        localStorage.setItem('suzume.engine', state.engine);
+        $('#engine-toggle-btn').textContent = `[${state.engine}]`;
+      });
+
+      $('#web-search-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const raw = $('#web-search-input').value.trim();
+        if (!raw) return;
+        const first = raw.split(/\s+/)[0].toLowerCase();
+        let url;
+        if (BANGS[first]) {
+          url = BANGS[first](raw.slice(first.length).trim());
+        } else if (/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(raw) && !raw.includes(' ')) {
+          url = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+        } else {
+          url = state.engine === 'google'
+            ? `https://www.google.com/search?q=${encodeURIComponent(raw)}`
+            : `https://duckduckgo.com/?q=${encodeURIComponent(raw)}`;
+        }
+        window.open(url, '_blank', 'noopener');
+        $('#web-search-input').value = '';
+      });
+
+      let links = JSON.parse(localStorage.getItem('suzume.links') || '[{"name":"youtube","url":"https://youtube.com"},{"name":"spotify","url":"https://open.spotify.com"},{"name":"reddit","url":"https://reddit.com/r/unixporn"},{"name":"anilist","url":"https://anilist.co"},{"name":"archwiki","url":"https://wiki.archlinux.org"}]');
+      let editingLinks = false;
+      function renderLinks() {
+        const bar = $('#quick-links-bar');
+        bar.innerHTML = '';
+        links.forEach((lk, i) => {
+          const a = document.createElement('a');
+          a.className = 'q-link'; a.href = lk.url; a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = lk.name;
+          if (editingLinks) {
+            const x = document.createElement('span'); x.className = 'q-del'; x.textContent = '×';
+            x.addEventListener('click', ev => {
+              ev.preventDefault();
+              links.splice(i, 1);
+              localStorage.setItem('suzume.links', JSON.stringify(links));
+              renderLinks();
+            });
+            a.appendChild(x);
+          }
+          bar.appendChild(a);
+        });
+
+        const addForm = document.createElement('form');
+        addForm.className = `add-link-form ${editingLinks ? 'open' : ''}`;
+        addForm.innerHTML = `<input id="lk-n" placeholder="label" /><input id="lk-u" placeholder="https://..." /><button type="submit" class="t-btn primary">[add]</button>`;
+        addForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const n = $('#lk-n', addForm).value.trim(), u = $('#lk-u', addForm).value.trim();
+          if (!n || !u) return;
+          links.push({ name: n, url: /^https?:\/\//i.test(u) ? u : `https://${u}` });
+          localStorage.setItem('suzume.links', JSON.stringify(links));
+          renderLinks();
+        });
+        bar.appendChild(addForm);
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button'; editBtn.className = 't-btn';
+        editBtn.textContent = editingLinks ? '[done]' : '[+ links]';
+        editBtn.addEventListener('click', () => { editingLinks = !editingLinks; renderLinks(); });
+        bar.appendChild(editBtn);
+      }
+      renderLinks();
+
+      /* =====================================================================
+       * SPOTIFY EMBED
+       * =================================================================== */
       function toSpotifyEmbed(raw) {
         const m = raw.trim().match(/(track|album|playlist|episode)\/([a-zA-Z0-9]+)/);
         return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0` : null;
@@ -442,189 +600,225 @@
       });
 
       /* =====================================================================
-       * SHARED PIXEL-ART PRIMITIVES & SCULPTED SHINKAI CUMULUS ENGINE
+       * SHARED PIXEL-ART ENGINE + 320x180 SHINKAI WALLPAPER
        * =================================================================== */
       const hash2 = (x, y) => { let n = (x*374761393 + y*668265263)^0x5bf03635; n = Math.imul(n^(n>>>13), 1274126177); return ((n^(n>>>16))>>>0)/4294967295; };
       const vnoise = (x, y) => { const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,ux=fx*fx*(3-2*fx),uy=fy*fy*(3-2*fy),a=hash2(ix,iy),b=hash2(ix+1,iy),c=hash2(ix,iy+1),d=hash2(ix+1,iy+1); return a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy; };
       const fbm = (x, y, oct=4) => { let v=0,a=.5,f=1; for(let i=0;i<oct;i++){v+=a*vnoise(x*f,y*f);f*=2.03;a*=.5;} return v; };
       const B4 = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => v/16 - .5);
 
-      // Clean banded sky with narrow Bayer dithering only along band edges
       function skyBandColor(ny, x, y, bands) {
         const scaled = Math.max(0, Math.min(bands.length - 1.001, ny * (bands.length - 1)));
-        const idx = Math.floor(scaled), frac = scaled - idx;
-        const b = B4[(x & 3) + ((y & 3) << 2)];
+        const idx = Math.floor(scaled), frac = scaled - idx, b = B4[(x & 3) + ((y & 3) << 2)];
         const pick = (frac > .34 && frac < .66 && frac + b * .45 > .5) || frac >= .66 ? idx + 1 : idx;
         return bands[Math.min(bands.length - 1, pick)];
       }
 
-      // Sculpted multi-puff cumulus cloud bank (flat anvil bottom + sunlit rounded tops)
       const CLOUD_PUFFS = [
-        // Cluster A (tall Shinkai tower on left-center)
         { cx:.18, cy:.54, rx:.13, ry:.16 }, { cx:.26, cy:.40, rx:.11, ry:.17 }, { cx:.33, cy:.52, rx:.12, ry:.15 },
         { cx:.23, cy:.60, rx:.18, ry:.09 }, { cx:.11, cy:.61, rx:.09, ry:.08 },
-        // Cluster B (sweeping mid cloud)
         { cx:.58, cy:.47, rx:.10, ry:.13 }, { cx:.66, cy:.35, rx:.12, ry:.18 }, { cx:.74, cy:.49, rx:.11, ry:.13 },
-        { cx:.66, cy:.56, rx:.17, ry:.08 },
-        // Cluster C (horizon wisp)
-        { cx:.92, cy:.55, rx:.13, ry:.11 }, { cx:.86, cy:.59, rx:.09, ry:.07 }
+        { cx:.66, cy:.56, rx:.17, ry:.08 }, { cx:.92, cy:.55, rx:.13, ry:.11 }, { cx:.86, cy:.59, rx:.09, ry:.07 }
       ];
 
       function sampleSculptedCloud(nx, ny, x, y, t, speed, dusk) {
-        // Wrap horizontal coordinate smoothly across [0..1]
         const sx = ((nx + t * speed) % 1 + 1) % 1;
         let maxD = -9, topLight = 0;
-        const edgeJitter = (vnoise(sx * 24, ny * 24) - .5) * .12;
-
+        const jitter = (vnoise(sx * 24, ny * 24) - .5) * .12;
         for (let i = 0; i < CLOUD_PUFFS.length; i++) {
           const p = CLOUD_PUFFS[i];
-          let dx = Math.abs(sx - p.cx);
-          if (dx > .5) dx = 1 - dx;
-          const dy = ny - p.cy;
-          // Flatten bottom of cloud puffs for crisp anime horizon anvil
-          const ryEff = dy > 0 ? p.ry * .52 : p.ry;
-          const dist = Math.hypot(dx / p.rx, dy / ryEff);
-          const inside = 1 - dist + edgeJitter;
+          let dx = Math.abs(sx - p.cx); if (dx > .5) dx = 1 - dx;
+          const dy = ny - p.cy, ryEff = dy > 0 ? p.ry * .52 : p.ry;
+          const inside = 1 - Math.hypot(dx / p.rx, dy / ryEff) + jitter;
           if (inside > maxD) {
             maxD = inside;
-            // Top-left sunlit vector for day, bottom-lit sunset glow for Tokoyo
             topLight = dusk ? (dy / ryEff) * .65 + .35 : (-dy / ryEff) * .72 - ((sx - p.cx) / p.rx) * .22 + .35;
           }
         }
-
         if (maxD <= 0) return null;
-        const b = B4[(x & 3) + ((y & 3) << 2)] * .16;
-        const shade = Math.max(0, Math.min(1, topLight + maxD * .28 + b));
-
-        if (dusk) {
-          if (shade > .76) return [254, 212, 134];
-          if (shade > .54) return [236, 128, 124];
-          if (shade > .32) return [158, 66, 98];
-          return [68, 36, 82];
-        }
-        if (shade > .74) return [255, 252, 244];
-        if (shade > .50) return [234, 243, 252];
-        if (shade > .28) return [178, 210, 238];
-        return [120, 162, 206];
+        const shade = Math.max(0, Math.min(1, topLight + maxD * .28 + B4[(x & 3) + ((y & 3) << 2)] * .16));
+        if (dusk) return shade>.76?[254,212,134]:shade>.54?[236,128,124]:shade>.32?[158,66,98]:[68,36,82];
+        return shade>.74?[255,252,244]:shade>.50?[234,243,252]:shade>.28?[178,210,238]:[120,162,206];
       }
 
       const DAY_BANDS = [[20,66,144],[34,98,180],[58,138,214],[102,178,234],[158,214,244],[218,240,248]];
       const DUSK_BANDS = [[9,11,30],[22,19,58],[62,25,74],[136,44,82],[214,96,68],[250,186,102]];
 
-      /* =====================================================================
-       * FULL-BLEED 320x180 PIXEL SKY WALLPAPER (#bg-scene-canvas)
-       * =================================================================== */
-      const BW = 320, BH = 180;
+      const BW = 320, BH = 180, BG_HORIZON = 128;
       const bgCanvas = $('#bg-scene-canvas'), bgCtx = bgCanvas.getContext('2d');
       bgCanvas.width = BW; bgCanvas.height = BH;
       const bgImg = bgCtx.createImageData(BW, BH), bpx = bgImg.data;
       const bgHillFar = new Int16Array(BW), bgHillNear = new Int16Array(BW);
-      const BG_HORIZON = 128;
       for (let x = 0; x < BW; x++) {
-        const nx = x / BW;
-        bgHillFar[x] = BG_HORIZON - 7 - Math.floor(fbm(nx * 3.2 + 2.1, 1.4, 3) * 18);
-        bgHillNear[x] = BG_HORIZON - 2 - Math.floor(fbm(nx * 5.8 + 8.3, 4.1, 3) * 10);
+        bgHillFar[x] = BG_HORIZON - 7 - Math.floor(fbm((x/BW) * 3.2 + 2.1, 1.4, 3) * 18);
+        bgHillNear[x] = BG_HORIZON - 2 - Math.floor(fbm((x/BW) * 5.8 + 8.3, 4.1, 3) * 10);
       }
-
-      function setBgPx(x, y, r, g, b) { const i=(y*BW+x)*4; bpx[i]=r; bpx[i+1]=g; bpx[i+2]=b; bpx[i+3]=255; }
+      const setBgPx = (x, y, r, g, b) => { const i=(y*BW+x)*4; bpx[i]=r; bpx[i+1]=g; bpx[i+2]=b; bpx[i+3]=255; };
 
       function renderPixelWallpaper(t) {
         const theme = state.theme;
         if (theme === 'obsidian' || theme === 'paper') {
           const c = theme === 'paper' ? [217, 207, 177] : [8, 8, 10];
           for (let i = 0; i < BW * BH * 4; i += 4) { bpx[i]=c[0]; bpx[i+1]=c[1]; bpx[i+2]=c[2]; bpx[i+3]=255; }
-          if (theme === 'obsidian') {
-            for (let s = 0; s < 32; s++) setBgPx((s*73+19)%BW, (s*41+7)%BH, 48, 50, 62);
-          }
-          bgCtx.putImageData(bgImg, 0, 0);
-          return;
+          if (theme === 'obsidian') for (let s = 0; s < 32; s++) setBgPx((s*73+19)%BW, (s*41+7)%BH, 48, 50, 62);
+          bgCtx.putImageData(bgImg, 0, 0); return;
         }
-
-        const dusk = theme === 'tokoyo';
-        const dCx = 228, dHW = 16, dTop = 74, dBot = BG_HORIZON;
-        const meteorProg = (t * 0.22) % 3.5;
-
-        const getWallpaperSky = (x, y) => {
-          const nx = x / BW, ny = y / BG_HORIZON;
-          // Sculpted drifting pixel clouds
-          const cld = sampleSculptedCloud(nx, ny, x, y, t, .012, dusk);
+        const dusk = theme === 'tokoyo', dCx = 228, dHW = 16, dTop = 74, dBot = BG_HORIZON, met = (t * .22) % 3.5;
+        const getSky = (x, y) => {
+          const nx = x/BW, ny = y/BG_HORIZON, cld = sampleSculptedCloud(nx, ny, x, y, t, .012, dusk);
           if (cld) return cld;
-
           if (dusk) {
-            // Crisp pixel stars in upper zenith
-            if (ny < .58) {
-              const h = hash2(x * 7 + 3, y * 11 + 5);
-              if (h > .9965) {
-                const tw = Math.sin(t * 2.5 + x) > .3;
-                return tw ? [255, 250, 224] : [188, 198, 228];
-              }
-            }
-            // Shooting star streak across Tokoyo sky
-            if (meteorProg < 1) {
-              const mx = Math.floor(40 + meteorProg * 140), my = Math.floor(16 + meteorProg * 44);
-              const dx = mx - x, dy = my - y;
-              if (dx >= 0 && dx < 14 && Math.abs(dy * 3 - dx) <= 1) {
-                return dx < 2 ? [255, 252, 220] : [248, 180, 148];
-              }
-            }
+            if (ny < .58 && hash2(x*7+3, y*11+5) > .9965) return Math.sin(t*2.5+x)>.3 ? [255,250,224] : [188,198,228];
+            if (met < 1) { const mx=Math.floor(40+met*140), my=Math.floor(16+met*44), dx=mx-x, dy=my-y; if (dx>=0&&dx<14&&Math.abs(dy*3-dx)<=1) return dx<2?[255,252,220]:[248,180,148]; }
             return skyBandColor(ny, x, y, DUSK_BANDS);
           }
           return skyBandColor(ny, x, y, DAY_BANDS);
         };
-
-        for (let y = 0; y < BH; y++) {
-          for (let x = 0; x < BW; x++) {
-            let rgb;
-            // Standing Pixel White Door
-            if (y >= dTop && y <= dBot && Math.abs(x - dCx) <= dHW) {
-              if (y <= dTop + 1 || Math.abs(x - dCx) >= dHW - 1) rgb = [250, 246, 236];
-              else if (state.doorLocked) {
-                const kx = dCx + dHW - 4, ky = 102;
-                if (Math.hypot(x - kx, y - ky) <= 1.7) rgb = (Math.sin(t * 4) > 0) ? [232, 66, 54] : [175, 42, 36];
-                else if (x === dCx || y === 98) rgb = [188, 182, 174];
-                else rgb = [234, 228, 214];
-              } else {
-                const leafX = dCx - dHW + 11;
-                if (x < leafX) rgb = (y === 82 || y === 104) ? [204, 198, 186] : [244, 238, 226];
-                else if (x === leafX) rgb = [138, 134, 130];
-                else {
-                  const pn = (y - dTop) / (dBot - dTop);
-                  const ember = hash2(x, y + Math.floor(t * 7)) > .94 && pn > .3;
-                  if (ember || pn > .78) rgb = [255, 244, 178];
-                  else if (pn > .45) rgb = skyBandColor((pn - .45) * 2.8, x, y, [[180,62,92],[238,136,92],[255,226,138]]);
-                  else rgb = [38, 28, 82];
-                }
-              }
-            } else if (y <= dBot) {
-              if (y >= bgHillNear[x]) rgb = dusk ? [22, 16, 44] : [32, 68, 84];
-              else if (y >= bgHillFar[x]) rgb = dusk ? [40, 25, 66] : [64, 114, 152];
-              else rgb = getWallpaperSky(x, y);
+        for (let y = 0; y < BH; y++) for (let x = 0; x < BW; x++) {
+          let rgb;
+          if (y >= dTop && y <= dBot && Math.abs(x - dCx) <= dHW) {
+            if (y <= dTop+1 || Math.abs(x - dCx) >= dHW-1) rgb = [250,246,236];
+            else if (state.doorLocked) {
+              if (Math.hypot(x-(dCx+dHW-4), y-102) <= 1.7) rgb = Math.sin(t*4)>0?[232,66,54]:[175,42,36];
+              else rgb = (x===dCx || y===98) ? [188,182,174] : [234,228,214];
             } else {
-              // Rippled mirror water reflection
-              const dist = y - dBot;
-              const rx = Math.max(0, Math.min(BW - 1, Math.round(x + Math.sin(dist * .42 - t * 2.6 + x * .05) * 2.2)));
-              const my = dBot - dist;
-              if (my >= dTop && my <= dBot && Math.abs(rx - dCx) <= dHW) {
-                if (!state.doorLocked && Math.abs(rx - dCx) < dHW - 2 && dist < 44) {
-                  const fade = 1 - dist / 44;
-                  rgb = hash2(x, y + Math.floor(t * 7)) > .3 ? [Math.round(135 + 120 * fade), Math.round(105 + 125 * fade), Math.round(80 + 70 * fade)] : [54, 92, 140];
-                } else rgb = [174, 188, 206];
-              } else if (my >= 0 && my < bgHillFar[rx]) {
-                const s = getWallpaperSky(rx, my);
-                rgb = [Math.round(s[0] * (dusk ? .68 : .76)), Math.round(s[1] * (dusk ? .58 : .84)), Math.round(s[2] * (dusk ? .78 : .94))];
-              } else {
-                rgb = dusk ? [24, 18, 44] : [26, 66, 110];
-              }
-              // Crisp 1px/2px sunlit water glints
-              if (dist % 3 === 0 && Math.sin(x * .18 + t * 2.1 + dist) > .88) rgb = dusk ? [255, 224, 166] : [255, 252, 240];
+              const lx = dCx - dHW + 11;
+              if (x < lx) rgb = (y===82||y===104)?[204,198,186]:[244,238,226];
+              else if (x === lx) rgb = [138,134,130];
+              else { const pn=(y-dTop)/(dBot-dTop); rgb = (hash2(x,y+Math.floor(t*7))>.94&&pn>.3)||pn>.78 ? [255,244,178] : pn>.45 ? skyBandColor((pn-.45)*2.8,x,y,[[180,62,92],[238,136,92],[255,226,138]]) : [38,28,82]; }
             }
-            setBgPx(x, y, rgb[0], rgb[1], rgb[2]);
+          } else if (y <= dBot) rgb = y>=bgHillNear[x] ? (dusk?[22,16,44]:[32,68,84]) : y>=bgHillFar[x] ? (dusk?[40,25,66]:[64,114,152]) : getSky(x,y);
+          else {
+            const dist = y - dBot, rx = Math.max(0,Math.min(BW-1,Math.round(x+Math.sin(dist*.42-t*2.6+x*.05)*2.2))), my = dBot - dist;
+            if (my >= dTop && my <= dBot && Math.abs(rx - dCx) <= dHW) {
+              if (!state.doorLocked && Math.abs(rx-dCx)<dHW-2 && dist<44) { const f=1-dist/44; rgb=hash2(x,y+Math.floor(t*7))>.3?[Math.round(135+120*f),Math.round(105+125*f),Math.round(80+70*f)]:[54,92,140]; }
+              else rgb = [174,188,206];
+            } else if (my >= 0 && my < bgHillFar[rx]) { const s=getSky(rx,my); rgb=[Math.round(s[0]*(dusk?.68:.76)),Math.round(s[1]*(dusk?.58:.84)),Math.round(s[2]*(dusk?.78:.94))]; }
+            else rgb = dusk ? [24,18,44] : [26,66,110];
+            if (dist % 3 === 0 && Math.sin(x*.18 + t*2.1 + dist) > .88) rgb = dusk ? [255,224,166] : [255,252,240];
           }
+          setBgPx(x, y, rgb[0], rgb[1], rgb[2]);
         }
         bgCtx.putImageData(bgImg, 0, 0);
       }
 
-      // Clock, Fullscreen, Sidebar
+      /* =====================================================================
+       * 4. DAIJIN SLEEPING ON WINDOW + 3-LEGGED CHAIR + COOL QUOTES
+       * =================================================================== */
+      const daijinC = $('#daijin-canvas'), djX = daijinC.getContext('2d');
+      const QUOTES = [
+        'three legs are enough to stand on.',
+        'the doors don\'t close themselves.',
+        'clouds move slower when you stop watching the clock.',
+        'some doors stay shut for a reason.',
+        'sit down. the train isn\'t here yet.',
+        'rain sounds better from the inside.',
+        'keep the keystone warm.',
+        'still awake? the sky doesn\'t care.',
+        'one leg missing, still running.',
+        'you\'re not supposed to be here, kid.'
+      ];
+      let qIdx = 0, qTimer = null;
+
+      function drawDaijinAndChair(t) {
+        djX.clearRect(0, 0, 48, 24);
+        const awake = Date.now() < state.daijinAwakeUntil;
+        // 3-Legged Yellow Wooden Chair (x=4..14, y=8..23 — missing front-left leg!)
+        const wood = '#e2a33e', woodDk = '#9e681f', woodLt = '#f5cc6e';
+        djX.fillStyle = woodDk;
+        djX.fillRect(5, 8, 2, 7);   // back-left post
+        djX.fillRect(11, 8, 2, 16); // back-right post + leg
+        djX.fillRect(5, 8, 8, 2);   // top backrest
+        djX.fillRect(5, 11, 8, 2);  // mid slat
+        djX.fillStyle = wood;
+        djX.fillRect(4, 15, 10, 2); // seat
+        djX.fillStyle = woodLt;
+        djX.fillRect(5, 15, 8, 1);  // seat highlight
+        djX.fillStyle = wood;
+        djX.fillRect(12, 17, 2, 7); // front-right leg (front-left leg missing!)
+        djX.fillRect(6, 17, 2, 7);  // rear-left leg
+
+        // Daijin curled up sleeping on the window sill (x=21..44, y=12..23)
+        const breathe = Math.sin(t * 2.2) > .35 ? 1 : 0;
+        const bodyY = 16 + breathe;
+        // Tail curled in front
+        djX.fillStyle = '#dce2ea';
+        djX.fillRect(21, 21, 5, 3); djX.fillRect(20, 19, 2, 3);
+        // White furry curled body
+        djX.fillStyle = '#fbf9f5';
+        djX.fillRect(24, bodyY, 13, 24 - bodyY);
+        djX.fillRect(26, bodyY - 1, 9, 2);
+        // Red collar
+        djX.fillStyle = '#d13b2e';
+        djX.fillRect(35, 19, 2, 4);
+        // Cat head resting on paws
+        djX.fillStyle = '#fbf9f5';
+        djX.fillRect(36, 15, 9, 8);
+        djX.fillRect(37, 13, 2, 2); // left ear
+        djX.fillRect(42, 13, 2, 2); // right ear
+        djX.fillStyle = '#f2a2a8';
+        djX.fillRect(38, 14, 1, 1); // inner ear
+        djX.fillRect(42, 14, 1, 1);
+        // Eyes (closed sleeping slits vs glowing cyan eyes when woken!)
+        if (awake) {
+          djX.fillStyle = '#22d3ee';
+          djX.fillRect(37, 18, 2, 2);
+          djX.fillRect(42, 18, 2, 2);
+        } else {
+          djX.fillStyle = '#475569';
+          djX.fillRect(37, 19, 2, 1);
+          djX.fillRect(42, 19, 2, 1);
+          // Subtle floating pixel 'z'
+          const zy = 10 - Math.floor((t * 2) % 4);
+          djX.fillStyle = state.theme === 'suzume' ? '#fbf4e4' : '#94a3b8';
+          djX.fillRect(39, zy, 2, 1); djX.fillRect(40, zy + 1, 1, 1); djX.fillRect(39, zy + 2, 2, 1);
+        }
+      }
+
+      $('#daijin-perch').addEventListener('click', () => {
+        state.daijinAwakeUntil = Date.now() + 3400;
+        const q = $('#daijin-quote');
+        q.textContent = QUOTES[qIdx++ % QUOTES.length];
+        q.classList.add('show');
+        audioEngine.playCatChime();
+        clearTimeout(qTimer);
+        qTimer = setTimeout(() => q.classList.remove('show'), 3400);
+      });
+
+      /* =====================================================================
+       * 3. POMODORO FOCUS TIMER + CLOCK + SIDEBAR
+       * =================================================================== */
+      let pomoSec = 25 * 60, pomoRunning = false, pomoBreak = false, pomoTimer = null;
+      function renderPomo() {
+        const m = String(Math.floor(pomoSec / 60)).padStart(2, '0'), s = String(pomoSec % 60).padStart(2, '0');
+        $('#pomo-time').textContent = `${m}:${s}`;
+        $('#pomo-mode-lbl').textContent = pomoBreak ? 'break' : 'focus';
+        $('#pomo-toggle-btn').classList.toggle('on', pomoRunning);
+      }
+      function togglePomo() {
+        pomoRunning = !pomoRunning;
+        if (pomoRunning) {
+          pomoTimer = setInterval(() => {
+            if (pomoSec > 0) { pomoSec--; renderPomo(); }
+            else {
+              audioEngine.playDoorChime(false);
+              pomoBreak = !pomoBreak;
+              pomoSec = (pomoBreak ? 5 : 25) * 60;
+              toast(pomoBreak ? 'focus done — 5m break' : 'break done — back to focus');
+              renderPomo();
+            }
+          }, 1000);
+        } else clearInterval(pomoTimer);
+        renderPomo();
+      }
+      $('#pomo-toggle-btn').addEventListener('click', togglePomo);
+      $('#pomo-reset-btn').addEventListener('click', () => {
+        clearInterval(pomoTimer); pomoRunning = false; pomoBreak = !pomoBreak;
+        pomoSec = (pomoBreak ? 5 : 25) * 60; renderPomo();
+        toast(pomoBreak ? '5m break ready' : '25m focus ready');
+      });
+      renderPomo();
+
       const updateClock = () => $('#clock-btn').textContent = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:!state.clock24h });
       setInterval(updateClock, 1000); updateClock();
       $('#clock-btn').addEventListener('click', () => { state.clock24h=!state.clock24h; updateClock(); toast(state.clock24h?'24h':'12h'); });
@@ -634,12 +828,12 @@
       $('#sidebar-filter').addEventListener('input', e => { const q=e.target.value.trim().toLowerCase(); $$('.tree-item',$('#sidebar-tree')).forEach(i=>i.classList.toggle('hidden-by-filter',!i.textContent.toLowerCase().includes(q))); });
       $$('.tree-item', $('#sidebar-tree')).forEach(i => i.addEventListener('click', () => {
         const [k, v] = i.dataset.action.split(':');
-        if (k === 'ws') setWorkspace(v);
-        if (k === 'theme') setTheme(v);
-        if (k === 'scene') setScene(v);
+        if (k === 'ws') setWorkspace(v); if (k === 'theme') setTheme(v); if (k === 'scene') setScene(v);
       }));
 
-      // Editable Neofetch
+      /* =====================================================================
+       * NEOFETCH & TERMINAL
+       * =================================================================== */
       function renderNeofetch() {
         const s = Math.floor((Date.now()-state.startTime)/1000), p = state.profile;
         $('#term-title-host').textContent = p.host;
@@ -650,8 +844,7 @@
       }
       const nfForm = $('#nf-edit-form'), nfBox = $('#neofetch-box');
       $('#edit-fetch-btn').addEventListener('click', () => {
-        const open = nfForm.classList.toggle('open');
-        nfBox.style.display = open ? 'none' : 'grid';
+        const open = nfForm.classList.toggle('open'); nfBox.style.display = open ? 'none' : 'grid';
         if (open) { $('#nf-in-host').value=state.profile.host; $('#nf-in-region').value=state.profile.region; $('#nf-in-comp').value=state.profile.comp; }
       });
       $('#nf-cancel-btn').addEventListener('click', () => { nfForm.classList.remove('open'); nfBox.style.display='grid'; });
@@ -662,7 +855,6 @@
         nfForm.classList.remove('open'); nfBox.style.display='grid'; renderNeofetch(); toast('profile saved');
       });
 
-      // Terminal
       const termOut = $('#term-output'), termIn = $('#term-input'), hist = []; let hIdx = -1;
       const pTerm = (t, c='') => { const d=document.createElement('div'); d.className=`term-line ${c}`; d.textContent=t; termOut.appendChild(d); termOut.scrollTop=termOut.scrollHeight; };
       function runCmd(raw) {
@@ -670,11 +862,13 @@
         hist.unshift(line); hIdx = -1; pTerm(`${state.profile.host}:~$ ${line}`, 'term-cmd');
         const [cmd, ...args] = line.split(/\s+/), rest = args.join(' ');
         switch (cmd.toLowerCase()) {
-          case 'help': pTerm('help | lock | unlock | peek | theme <suzume|tokoyo|obsidian|paper> | scene <doorway|aurora|rain|train|torus> | go <desktop|pixel|audio|notes> | play | pause | calc <expr> | clear', 'term-muted'); break;
+          case 'help': pTerm('help | lock | unlock | peek | rain | pomo | theme <name> | scene <name> | go <ws> | play | pause | calc <expr> | clear', 'term-muted'); break;
           case 'clear': termOut.innerHTML = ''; break;
           case 'lock': setDoorLocked(true); pTerm('door sealed (戸締まり).', 'term-ok'); break;
           case 'unlock': case 'open': setDoorLocked(false); pTerm('door opened.', 'term-ok'); break;
           case 'peek': togglePeek(); break;
+          case 'rain': audioEngine.toggleRain(); pTerm(`rain ambience: ${audioEngine.isRaining()?'on':'off'}`, 'term-ok'); break;
+          case 'pomo': togglePomo(); pTerm(`pomodoro: ${pomoRunning?'running':'paused'}`, 'term-ok'); break;
           case 'theme': THEMES.includes(rest) ? (setTheme(rest), pTerm(`theme -> ${rest}`,'term-ok')) : pTerm('themes: suzume | tokoyo | obsidian | paper','term-err'); break;
           case 'scene': SCENES.includes(rest) ? (setScene(rest), pTerm(`pixel scene -> ${rest}`,'term-ok')) : pTerm('scenes: doorway | aurora | rain | train | torus','term-err'); break;
           case 'go': ['desktop','pixel','audio','notes'].includes(rest) ? (setWorkspace(rest), pTerm(`-> ${rest}`,'term-ok')) : pTerm('workspaces: desktop | pixel | audio | notes','term-err'); break;
@@ -688,37 +882,82 @@
       termIn.addEventListener('keydown', e => {
         if (e.key==='ArrowUp' && hIdx<hist.length-1) { e.preventDefault(); termIn.value=hist[++hIdx]; }
         else if (e.key==='ArrowDown') { e.preventDefault(); termIn.value = hIdx>0 ? hist[--hIdx] : (hIdx=-1,''); }
-        else if (e.key==='Tab') { e.preventDefault(); const h=['help','lock','unlock','peek','theme ','scene ','go ','play','pause','calc ','clear'].find(c=>c.startsWith(termIn.value.trim())); if (h) termIn.value=h; }
+        else if (e.key==='Tab') { e.preventDefault(); const h=['help','lock','unlock','peek','rain','pomo','theme ','scene ','go ','play','pause','calc ','clear'].find(c=>c.startsWith(termIn.value.trim())); if (h) termIn.value=h; }
       });
       $('#term-help-btn').addEventListener('click', () => runCmd('help'));
       $('#term-clear-btn').addEventListener('click', () => runCmd('clear'));
-      pTerm('suzume.sh — 320x180 pixel sky + 200x125 pixel studio.', 'term-ok');
-      pTerm("press 'h' or [peek] to see the full pixel Shinkai sky.", 'term-muted');
+      pTerm('suzume.sh — ready. search, diary, rain, pomo, and daijin active.', 'term-ok');
 
-      // Synced Notes
+      /* =====================================================================
+       * 2. DAILY DIARY (Date-indexed entries + Desktop Sync)
+       * =================================================================== */
+      const DIARY_TAGS = ['clear', 'rain', 'dusk', 'locked'];
+      const defaultDiary = {};
+      defaultDiary[TODAY] = {
+        tag: 'clear',
+        body: `# ${TODAY} — tojime log\n\n- Click Daijin sleeping on the window frame.\n- Search bar supports !yt, !gh, !sp, !r, !arch, !mal.\n- Toggle [rain: off] or Pomodoro [25:00] in the top bar.`
+      };
+      let diary = JSON.parse(localStorage.getItem('suzume.diary') || 'null') || defaultDiary;
+      let activeDate = Object.keys(diary).sort().reverse()[0] || TODAY;
+
       const nEl = $('#notes-editor'), nGut = $('#notes-gutter'), mnEl = $('#mini-notes-editor'), mnGut = $('#mini-notes-gutter');
-      const defNotes = '# ~/tojime-log.md\n\n- 320x180 sculpted pixel sky wallpaper + 200x125 pixel studio.\n- Official Suzume Spotify embed + SUZUME Dm 78bpm synth.\n- Press h or [peek] to admire the pixel sky.\n\n## Doors sealed:\n- [x] Miyazaki ruined onsen\n- [ ] Ehime abandoned school\n- [ ] Tokyo underground';
-      const initNotes = localStorage.getItem('suzume.notes') ?? defNotes;
-      nEl.value = initNotes; mnEl.value = initNotes;
-      function syncNotes(src) {
+      function saveDiary() { localStorage.setItem('suzume.diary', JSON.stringify(diary)); }
+      function renderDiaryList() {
+        const q = $('#diary-search').value.trim().toLowerCase(), list = $('#diary-list');
+        list.innerHTML = '';
+        Object.keys(diary).sort().reverse().forEach(dt => {
+          const item = diary[dt];
+          if (q && !dt.includes(q) && !item.body.toLowerCase().includes(q) && !item.tag.includes(q)) return;
+          const b = document.createElement('button');
+          b.className = `diary-entry-btn ${dt === activeDate ? 'active' : ''}`;
+          const prev = (item.body.split('\n').find(l => l.trim() && !l.startsWith('#')) || '(empty)').trim();
+          b.innerHTML = `<div class="diary-entry-top"><span>${dt}</span><span>[${item.tag}]</span></div><div class="diary-entry-prev">${prev}</div>`;
+          b.addEventListener('click', () => openDiaryDate(dt));
+          list.appendChild(b);
+        });
+      }
+      function openDiaryDate(dt) {
+        if (!diary[dt]) diary[dt] = { tag: 'clear', body: `# ${dt}\n\n` };
+        activeDate = dt;
+        $('#diary-active-title').textContent = dt;
+        $('#mini-diary-date').textContent = dt === TODAY ? 'today' : dt;
+        $('#diary-tag-btn').textContent = `[sky: ${diary[dt].tag}]`;
+        nEl.value = diary[dt].body; mnEl.value = diary[dt].body;
+        syncEditorUI(nEl); renderDiaryList();
+      }
+      function syncEditorUI(src) {
         const val = src.value; nEl.value = val; mnEl.value = val;
-        localStorage.setItem('suzume.notes', val);
+        diary[activeDate].body = val; saveDiary();
         const gut = val.split('\n').map((_, i) => i+1).join('<br>');
         nGut.innerHTML = gut; mnGut.innerHTML = gut;
         nGut.scrollTop = nEl.scrollTop; mnGut.scrollTop = mnEl.scrollTop;
         const bf = val.slice(0, src.selectionStart||0).split('\n'), w = val.trim()?val.trim().split(/\s+/).length:0;
         $('#notes-cursor-info').textContent = `Ln ${bf.length}, Col ${bf[bf.length-1].length+1} • ${val.split('\n').length} lines • ${w} words`;
+        renderDiaryList();
       }
-      nEl.addEventListener('input', () => syncNotes(nEl)); mnEl.addEventListener('input', () => syncNotes(mnEl));
+      nEl.addEventListener('input', () => syncEditorUI(nEl)); mnEl.addEventListener('input', () => syncEditorUI(mnEl));
       nEl.addEventListener('scroll', () => nGut.scrollTop = nEl.scrollTop); mnEl.addEventListener('scroll', () => mnGut.scrollTop = mnEl.scrollTop);
-      nEl.addEventListener('click', () => syncNotes(nEl)); nEl.addEventListener('keyup', () => syncNotes(nEl));
-      $('#mini-notes-copy').addEventListener('click', () => copyText(nEl.value, 'notes copied'));
-      $('#notes-copy-btn').addEventListener('click', () => copyText(nEl.value, 'notes copied'));
-      $('#notes-new-btn').addEventListener('click', () => { if (!nEl.value || confirm('Clear notes?')) { nEl.value=''; syncNotes(nEl); toast('cleared'); } });
-      $('#notes-export-btn').addEventListener('click', () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([nEl.value],{type:'text/markdown'})); a.download='tojime-log.md'; a.click(); });
-      syncNotes(nEl);
+      nEl.addEventListener('click', () => syncEditorUI(nEl)); nEl.addEventListener('keyup', () => syncEditorUI(nEl));
+      $('#diary-search').addEventListener('input', renderDiaryList);
+      $('#diary-today-btn').addEventListener('click', () => { openDiaryDate(TODAY); saveDiary(); toast(`opened ${TODAY}`); });
+      $('#diary-tag-btn').addEventListener('click', () => {
+        const cur = diary[activeDate].tag;
+        diary[activeDate].tag = DIARY_TAGS[(DIARY_TAGS.indexOf(cur)+1)%DIARY_TAGS.length];
+        saveDiary(); openDiaryDate(activeDate);
+      });
+      $('#diary-del-btn').addEventListener('click', () => {
+        if (Object.keys(diary).length <= 1) { diary[activeDate].body = ''; syncEditorUI(nEl); return; }
+        if (!confirm(`Delete ${activeDate}?`)) return;
+        delete diary[activeDate]; saveDiary(); openDiaryDate(Object.keys(diary).sort().reverse()[0]); toast('entry deleted');
+      });
+      $('#mini-notes-copy').addEventListener('click', () => copyText(nEl.value, 'entry copied'));
+      $('#notes-copy-btn').addEventListener('click', () => copyText(nEl.value, 'entry copied'));
+      $('#notes-export-btn').addEventListener('click', () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([nEl.value],{type:'text/markdown'})); a.download=`${activeDate}.md`; a.click(); });
+      openDiaryDate(activeDate);
 
-      // Audio Synth (SUZUME Dm 78 BPM) + Cava Visualizer
+      /* =====================================================================
+       * AUDIO SYNTH + RAIN AMBIENCE + CAVA
+       * =================================================================== */
       const TRACKS = [
         { title:'SUZUME', artist:'Dm • 78 bpm • OST synth arrangement', tempo:78, suzumeSeq:true,
           lead:[440,349.23,392,440,587.33,440,392,349.23,349.23,293.66,349.23,392,440,392,349.23,329.63,440,523.25,587.33,523.25,440,392,349.23,392,329.63,392,440,392,329.63,293.66,277.18,329.63],
@@ -728,6 +967,7 @@
       ];
       const audioEngine = (() => {
         let ctx=null, gain=null, echo=null, analyser=null, timer=null, step=0, playing=false, muted=false, vol=.65, idx=0, viz='bars', url=null, name='', el=null, src=null;
+        let rainOn=false, rainGain=null, rainSrc=null;
         const ensure = () => {
           if (!ctx) {
             ctx = new (window.AudioContext||window.webkitAudioContext)(); gain = ctx.createGain(); gain.gain.value = muted?0:vol;
@@ -777,6 +1017,28 @@
               l.appendChild(b);
             }); ui();
           },
+          toggleRain() {
+            ensure(); rainOn = !rainOn;
+            if (rainOn) {
+              if (!rainSrc) {
+                const len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), ch = buf.getChannelData(0);
+                let b0=0, b1=0, b2=0;
+                for (let i=0; i<len; i++) { const w=Math.random()*2-1; b0=.997*b0+w*.029; b1=.985*b1+w*.032; b2=.950*b2+w*.048; ch[i]=(b0+b1+b2+w*.018)*1.8; }
+                rainSrc = ctx.createBufferSource(); rainSrc.buffer = buf; rainSrc.loop = true;
+                const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 1100;
+                const hp = ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value = 220;
+                rainGain = ctx.createGain(); rainGain.gain.value = 0;
+                rainSrc.connect(hp); hp.connect(lp); lp.connect(rainGain); rainGain.connect(gain); rainSrc.start();
+              }
+              rainGain.gain.setTargetAtTime(.18, ctx.currentTime, .35);
+            } else if (rainGain) {
+              rainGain.gain.setTargetAtTime(0, ctx.currentTime, .25);
+            }
+            $('#rain-toggle-btn').textContent = `[rain: ${rainOn?'on':'off'}]`;
+            $('#rain-toggle-btn').classList.toggle('on', rainOn);
+          },
+          isRaining: () => rainOn,
+          playCatChime() { ensure(); const n=ctx.currentTime; [659.25, 880].forEach((f,i)=>tone(f,'sine',.22,.09,2800,true,n+i*.08)); },
           playDoorChime(locked) { ensure(); const n=ctx.currentTime; (locked?[587.33,440]:[440,587.33,880]).forEach((f,i)=>tone(f,'sine',.35,.11,2400,true,n+i*.06)); },
           play() { ensure(); playing=true; url&&el?el.play():loop(); ui(); },
           pause() { playing=false; clearInterval(timer); if(el)el.pause(); ui(); },
@@ -792,12 +1054,13 @@
           },
           seek(p) { if(el&&el.duration)el.currentTime=(p/100)*el.duration; },
           toggleVizMode() { viz=viz==='bars'?'mirror':'bars'; $('#viz-mode-label').textContent=viz==='bars'?'cava bars':'symmetric wave'; },
-          getVizData(a) { if(!analyser||!playing)return false; analyser.getByteFrequencyData(a); return true; },
+          getVizData(a) { if(!analyser||(!playing&&!rainOn))return false; analyser.getByteFrequencyData(a); return true; },
           getVizMode: () => viz
         };
       })();
       const fmtT = s => `${Math.floor(s/60)}:${Math.floor(s%60).toString().padStart(2,'0')}`;
       audioEngine.initList();
+      $('#rain-toggle-btn').addEventListener('click', () => audioEngine.toggleRain());
       $('#play-pause-btn').addEventListener('click', () => audioEngine.toggle());
       $('#bar-audio-toggle').addEventListener('click', () => audioEngine.toggle());
       $('#next-track-btn').addEventListener('click', () => audioEngine.next());
@@ -836,169 +1099,90 @@
        * =================================================================== */
       const PW = 200, PH = 125;
       const offC = document.createElement('canvas'); offC.width = PW; offC.height = PH;
-      const offX = offC.getContext('2d');
-      const imgData = offX.createImageData(PW, PH), px = imgData.data;
+      const offX = offC.getContext('2d'), imgData = offX.createImageData(PW, PH), px = imgData.data;
       const miniPC = $('#mini-pixel-canvas'), studPC = $('#studio-pixel-canvas');
       [miniPC, studPC].forEach(c => { c.width = PW; c.height = PH; });
-
       const setPx = (x, y, r, g, b) => { const i=(y*PW+x)*4; px[i]=r; px[i+1]=g; px[i+2]=b; px[i+3]=255; };
       const pickRamp = (val, x, y, pal) => pal[Math.floor(Math.max(0, Math.min(.999, val + B4[(x&3)+((y&3)<<2)]*.18)) * pal.length)];
-
       const mtnH = new Int16Array(PW), treeH = new Int16Array(PW), hillH = new Int16Array(PW), cityH = new Int16Array(PW);
       for (let x = 0; x < PW; x++) {
-        const nx = x / PW;
-        const r1 = fbm(nx*4.2+1.7, 2.3, 4), r2 = Math.abs(fbm(nx*9+7.1, 5.1, 3)-.5)*2;
+        const nx = x / PW, r1 = fbm(nx*4.2+1.7, 2.3, 4), r2 = Math.abs(fbm(nx*9+7.1, 5.1, 3)-.5)*2;
         mtnH[x] = 84 - Math.floor((Math.pow(r1,1.35)*.38 + (1-r2)*.14 - Math.exp(-Math.pow((nx-.38)*5.2,2))*.12)*PH*1.05);
         treeH[x] = 84 - Math.floor(hash2(x,19)*4 + (x%4===0?2:0));
         hillH[x] = 84 - Math.floor(fbm(nx*2.6+4.2, 1.5, 3)*14);
         cityH[x] = 95 - Math.floor((.24 + hash2(Math.floor(nx*18), 42)*.48)*PH*.65);
       }
-
       const PAL_AUR = [[14,34,62],[24,132,126],[52,218,154],[130,248,214],[170,138,248]];
 
       function renderPixelScene(t) {
-        const sc = state.scene;
-        const dusk = state.pixSkyMode === 'dusk' || (state.pixSkyMode === 'auto' && state.theme === 'tokoyo');
-
+        const sc = state.scene, dusk = state.pixSkyMode==='dusk' || (state.pixSkyMode==='auto' && state.theme==='tokoyo');
         if (sc === 'doorway') {
           const dCx = 112, dHW = 14, dTop = 36, dBot = 84;
-          const getSky = (x, y) => {
-            const nx = x/PW, ny = y/dBot;
-            const cld = sampleSculptedCloud(nx, ny, x, y, t, .012, dusk);
-            if (cld) return cld;
-            if (dusk && ny < .55 && hash2(x*5+3, y*7+9) > .994) return [255,244,214];
-            return skyBandColor(ny, x, y, dusk ? DUSK_BANDS : DAY_BANDS);
-          };
-
-          for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) {
+          const getSky = (x, y) => sampleSculptedCloud(x/PW, y/dBot, x, y, t, .012, dusk) || (dusk&&y/dBot<.55&&hash2(x*5+3,y*7+9)>.994 ? [255,244,214] : skyBandColor(y/dBot, x, y, dusk?DUSK_BANDS:DAY_BANDS));
+          for (let y=0;y<PH;y++) for (let x=0;x<PW;x++) {
             let rgb;
-            if (y >= dTop && y <= dBot && Math.abs(x - dCx) <= dHW) {
-              if (y <= dTop+1 || Math.abs(x - dCx) >= dHW-1) rgb = [250,246,236];
-              else if (state.doorLocked) {
-                const kx = dCx + dHW - 4, ky = 62;
-                if (Math.hypot(x-kx, y-ky) <= 1.6) rgb = [220,58,48];
-                else if (x===dCx || y===58) rgb = [190,185,176];
-                else rgb = [234,228,214];
-              } else {
-                const leafX = dCx - dHW + 10;
-                if (x < leafX) rgb = (y===42||y===62) ? [208,202,190] : [242,236,224];
-                else if (x === leafX) rgb = [148,144,138];
-                else {
-                  const pn = (y - dTop) / (dBot - dTop);
-                  if (pn > .76 || (hash2(x, y+Math.floor(t*7)) > .94 && pn > .3)) rgb = [255,244,176];
-                  else if (pn > .45) rgb = skyBandColor((pn-.45)*3, x, y, [[200,66,94],[244,148,98],[255,232,148]]);
-                  else rgb = [36,30,86];
-                }
-              }
-            } else if (y <= dBot) {
-              rgb = y >= hillH[x] ? (dusk ? [34,26,56] : [38,78,94]) : getSky(x, y);
-            } else {
-              const dist = y - dBot, rx = Math.max(0, Math.min(PW-1, Math.round(x + Math.sin(dist*.45 - t*2.8 + x*.06)*2.1))), my = dBot - dist;
-              if (my >= dTop && my <= dBot && Math.abs(rx - dCx) <= dHW) {
-                if (!state.doorLocked && Math.abs(rx-dCx) < dHW-2 && dist < 34) {
-                  const fade = 1 - dist/34;
-                  rgb = hash2(x, y + Math.floor(t*8)) > .3 ? [Math.round(140+115*fade), Math.round(110+125*fade), Math.round(90+70*fade)] : [60,98,148];
-                } else rgb = [180,192,208];
-              } else if (my >= 0 && my < hillH[rx]) {
-                const s = getSky(rx, my);
-                rgb = [Math.round(s[0]*(dusk?.65:.74)), Math.round(s[1]*(dusk?.55:.82)), Math.round(s[2]*(dusk?.75:.92))];
-              } else rgb = dusk ? [28,22,48] : [26,68,110];
-              if (dist % 4 === 0 && Math.sin(x*.2 + t*2 + dist) > .87) rgb = [255,250,230];
+            if (y>=dTop&&y<=dBot&&Math.abs(x-dCx)<=dHW) {
+              if (y<=dTop+1||Math.abs(x-dCx)>=dHW-1) rgb=[250,246,236];
+              else if (state.doorLocked) rgb = Math.hypot(x-(dCx+dHW-4),y-62)<=1.6 ? [220,58,48] : (x===dCx||y===58)?[190,185,176]:[234,228,214];
+              else { const lx=dCx-dHW+10; if(x<lx) rgb=(y===42||y===62)?[208,202,190]:[242,236,224]; else if(x===lx) rgb=[148,144,138]; else { const pn=(y-dTop)/(dBot-dTop); rgb=(pn>.76||(hash2(x,y+Math.floor(t*7))>.94&&pn>.3))?[255,244,176]:pn>.45?skyBandColor((pn-.45)*3,x,y,[[200,66,94],[244,148,98],[255,232,148]]):[36,30,86]; } }
+            } else if (y<=dBot) rgb = y>=hillH[x] ? (dusk?[34,26,56]:[38,78,94]) : getSky(x,y);
+            else {
+              const dist=y-dBot, rx=Math.max(0,Math.min(PW-1,Math.round(x+Math.sin(dist*.45-t*2.8+x*.06)*2.1))), my=dBot-dist;
+              if (my>=dTop&&my<=dBot&&Math.abs(rx-dCx)<=dHW) { if(!state.doorLocked&&Math.abs(rx-dCx)<dHW-2&&dist<34){const f=1-dist/34;rgb=hash2(x,y+Math.floor(t*8))>.3?[Math.round(140+115*f),Math.round(110+125*f),Math.round(90+70*f)]:[60,98,148];}else rgb=[180,192,208]; }
+              else if (my>=0&&my<hillH[rx]) { const s=getSky(rx,my); rgb=[Math.round(s[0]*(dusk?.65:.74)),Math.round(s[1]*(dusk?.55:.82)),Math.round(s[2]*(dusk?.75:.92))]; }
+              else rgb = dusk?[28,22,48]:[26,68,110];
+              if (dist%4===0 && Math.sin(x*.2+t*2+dist)>.87) rgb=[255,250,230];
             }
             setPx(x, y, rgb[0], rgb[1], rgb[2]);
           }
         } else if (sc === 'aurora') {
-          const cabX = 152, cabY = 81;
-          const getAurSky = (x, y) => {
-            const nx = x/PW, ny = y/84;
-            const c1 = .24 + .12*Math.sin(nx*5.4+t*.45) + (fbm(nx*3.4-t*.18, ny*2.2, 3)-.5)*.16;
-            const b1 = Math.exp(-Math.abs(ny-c1)*13) * (.55 + .65*vnoise(nx*12-t*.6, ny*6));
-            const c2 = .38 + .09*Math.cos(nx*4.1-t*.3) + (fbm(nx*4.1+t*.14, ny*2.8, 3)-.5)*.14;
-            const b2 = Math.exp(-Math.abs(ny-c2)*16) * (.45 + .55*vnoise(nx*15+t*.5, ny*8));
-            const a = Math.min(1, b1*.95 + b2*.75);
-            if (a > .16) return pickRamp(a, x, y, PAL_AUR);
-            if (hash2(x*3+7, y*5+11) > .991) return [226,232,240];
-            return skyBandColor(ny, x, y, [[8,14,32],[12,24,48],[18,36,68]]);
+          const cabX=152, cabY=81;
+          const getA = (x,y) => {
+            const nx=x/PW, ny=y/84, b1=Math.exp(-Math.abs(ny-(.24+.12*Math.sin(nx*5.4+t*.45)+(fbm(nx*3.4-t*.18,ny*2.2,3)-.5)*.16))*13)*(.55+.65*vnoise(nx*12-t*.6,ny*6)), b2=Math.exp(-Math.abs(ny-(.38+.09*Math.cos(nx*4.1-t*.3)+(fbm(nx*4.1+t*.14,ny*2.8,3)-.5)*.14))*16)*(.45+.55*vnoise(nx*15+t*.5,ny*8)), a=Math.min(1,b1*.95+b2*.75);
+            return a>.16 ? pickRamp(a,x,y,PAL_AUR) : hash2(x*3+7,y*5+11)>.991 ? [226,232,240] : skyBandColor(ny,x,y,[[8,14,32],[12,24,48],[18,36,68]]);
           };
-          for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) {
+          for (let y=0;y<PH;y++) for (let x=0;x<PW;x++) {
             let rgb;
-            if (Math.abs(x-cabX)<=5 && y>=cabY-2 && y<=84) {
-              if (y<cabY && Math.abs(x-cabX)<=84-y+3) rgb = [88,96,112];
-              else if (y===cabY+1 && (x===cabX-2||x===cabX+2)) rgb = [252,196,64];
-              else rgb = [54,48,46];
-            } else if (y < mtnH[x]) rgb = getAurSky(x, y);
-            else if (y < treeH[x]) {
-              const slope = x>0 ? mtnH[x]-mtnH[x-1] : 0, snow = (y - mtnH[x]) < 4 ? .35 : 0;
-              rgb = pickRamp(Math.max(.1, Math.min(.95, .28 + (slope<0?.3:-.16) + snow + fbm(x*.12,y*.12,2)*.25)), x, y, [[20,30,48],[44,58,82],[96,116,142],[216,226,238]]);
-            } else if (y <= 84) rgb = [16,28,36];
-            else {
-              const d = y-84, rx = Math.max(0,Math.min(PW-1,Math.round(x+Math.sin(d*.45-t*2.4+x*.08)*1.8))), my = 84-d;
-              if (Math.abs(rx-cabX)<=3 && d<26 && hash2(x,y+Math.floor(t*6))>.35) rgb = [245,168,48];
-              else if (my>=0 && my<mtnH[rx]) { const s=getAurSky(rx,my); rgb=[Math.round(s[0]*.72),Math.round(s[1]*.78),Math.round(s[2]*.84)]; }
-              else rgb = [12,22,40];
-            }
+            if (Math.abs(x-cabX)<=5&&y>=cabY-2&&y<=84) rgb = (y<cabY&&Math.abs(x-cabX)<=84-y+3)?[88,96,112]:(y===cabY+1&&(x===cabX-2||x===cabX+2))?[252,196,64]:[54,48,46];
+            else if (y<mtnH[x]) rgb=getA(x,y);
+            else if (y<treeH[x]) { const sl=x>0?mtnH[x]-mtnH[x-1]:0; rgb=pickRamp(Math.max(.1,Math.min(.95,.28+(sl<0?.3:-.16)+((y-mtnH[x])<4?.35:0)+fbm(x*.12,y*.12,2)*.25)),x,y,[[20,30,48],[44,58,82],[96,116,142],[216,226,238]]); }
+            else if (y<=84) rgb=[16,28,36];
+            else { const d=y-84,rx=Math.max(0,Math.min(PW-1,Math.round(x+Math.sin(d*.45-t*2.4+x*.08)*1.8))),my=84-d; rgb=(Math.abs(rx-cabX)<=3&&d<26&&hash2(x,y+Math.floor(t*6))>.35)?[245,168,48]:(my>=0&&my<mtnH[rx])?(()=>{const s=getA(rx,my);return[Math.round(s[0]*.72),Math.round(s[1]*.78),Math.round(s[2]*.84)];})():[12,22,40]; }
             setPx(x, y, rgb[0], rgb[1], rgb[2]);
           }
         } else if (sc === 'rain') {
-          const stY = 96, neonX = 48;
-          for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) {
-            const sy = cityH[x], rf = ((y*.8 - x*.4 - t*22 + hash2(x,1)*16)%12+12)%12;
-            let rgb = skyBandColor(y/stY, x, y, [[10,12,26],[18,22,44],[30,28,58]]);
-            if (Math.abs(x-neonX)<=2 && y>sy+5 && y<stY-5) rgb = ((y+Math.floor(t*4))%5===0) ? [255,150,210] : [236,72,153];
-            else if (y >= sy && y < stY) {
-              if (x%6>=2 && x%6<=3 && y%5>=2 && y%5<=3 && hash2(Math.floor(x/6),Math.floor(y/5))>.58) rgb = hash2(x,y)>.72 ? [56,189,248] : [252,211,77];
-              else rgb = [22,26,42];
-            } else if (y >= stY) {
-              const pd = vnoise(x*.08, y*.14 - t*1.5);
-              if (Math.abs(x-neonX)<=4 && hash2(x,y+Math.floor(t*8))>.4) rgb = [236,72,153];
-              else rgb = pd > .58 ? [48,118,168] : [18,22,36];
-            }
-            if (rf < 1.1 && (x%3===0)) rgb = (x%9===0) ? [244,114,182] : [96,185,248];
+          const stY=96, nX=48;
+          for (let y=0;y<PH;y++) for (let x=0;x<PW;x++) {
+            const sy=cityH[x], rf=((y*.8-x*.4-t*22+hash2(x,1)*16)%12+12)%12;
+            let rgb = skyBandColor(y/stY,x,y,[[10,12,26],[18,22,44],[30,28,58]]);
+            if (Math.abs(x-nX)<=2&&y>sy+5&&y<stY-5) rgb=((y+Math.floor(t*4))%5===0)?[255,150,210]:[236,72,153];
+            else if (y>=sy&&y<stY) rgb=(x%6>=2&&x%6<=3&&y%5>=2&&y%5<=3&&hash2(Math.floor(x/6),Math.floor(y/5))>.58)?(hash2(x,y)>.72?[56,189,248]:[252,211,77]):[22,26,42];
+            else if (y>=stY) rgb=(Math.abs(x-nX)<=4&&hash2(x,y+Math.floor(t*8))>.4)?[236,72,153]:(vnoise(x*.08,y*.14-t*1.5)>.58?[48,118,168]:[18,22,36]);
+            if (rf<1.1&&(x%3===0)) rgb=(x%9===0)?[244,114,182]:[96,185,248];
             setPx(x, y, rgb[0], rgb[1], rgb[2]);
           }
         } else if (sc === 'train') {
-          const seaY = 66, trackY = 90, trainX = Math.floor(((t * 36) % (PW + 140)) - 120);
-          for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) {
-            let rgb;
-            if (y < seaY) {
-              rgb = sampleSculptedCloud(x/PW, y/seaY, x, y, t, .008, false) || skyBandColor(y/seaY, x, y, DAY_BANDS);
-            } else if (y < trackY) {
-              const glint = Math.abs(x - 140) < 28 && hash2(x, y+Math.floor(t*5)) > .72;
-              rgb = glint ? [255,248,210] : skyBandColor((y-seaY)/(trackY-seaY), x, y, [[32,110,178],[46,138,202],[92,174,218]]);
-            } else rgb = y < trackY+4 ? [76,72,68] : skyBandColor((y-trackY)/35, x, y, [[48,92,62],[34,68,48]]);
-
-            if (y >= trackY-13 && y < trackY && x >= trainX && x < trainX+108) {
-              const rx = (x - trainX) % 36;
-              if (rx >= 33) rgb = [30,32,36];
-              else if (y === trackY-13 || y === trackY-1) rgb = [54,58,64];
-              else if (y >= trackY-10 && y <= trackY-7 && rx >= 4 && rx <= 29 && rx % 6 >= 1 && rx % 6 <= 4) rgb = [56,128,184];
-              else if (y === trackY-5) rgb = [194,59,43];
-              else rgb = [244,236,214];
-            }
-            const poleX = Math.floor((x + t*48) % 80);
-            if (poleX < 2 && y > 18 && y < trackY+18) rgb = [38,34,32];
-            if (y === 24 + Math.round(Math.sin((poleX/80)*Math.PI)*7)) rgb = [46,44,48];
+          const seaY=66, trY=90, trX=Math.floor(((t*36)%(PW+140))-120);
+          for (let y=0;y<PH;y++) for (let x=0;x<PW;x++) {
+            let rgb = y<seaY ? (sampleSculptedCloud(x/PW,y/seaY,x,y,t,.008,false)||skyBandColor(y/seaY,x,y,DAY_BANDS))
+              : y<trY ? ((Math.abs(x-140)<28&&hash2(x,y+Math.floor(t*5))>.72)?[255,248,210]:skyBandColor((y-seaY)/(trY-seaY),x,y,[[32,110,178],[46,138,202],[92,174,218]]))
+              : y<trY+4?[76,72,68]:skyBandColor((y-trY)/35,x,y,[[48,92,62],[34,68,48]]);
+            if (y>=trY-13&&y<trY&&x>=trX&&x<trX+108) { const rx=(x-trX)%36; rgb=rx>=33?[30,32,36]:(y===trY-13||y===trY-1)?[54,58,64]:(y>=trY-10&&y<=trY-7&&rx>=4&&rx<=29&&rx%6>=1&&rx%6<=4)?[56,128,184]:y===trY-5?[194,59,43]:[244,236,214]; }
+            const pX=Math.floor((x+t*48)%80); if(pX<2&&y>18&&y<trY+18)rgb=[38,34,32]; if(y===24+Math.round(Math.sin((pX/80)*Math.PI)*7))rgb=[46,44,48];
             setPx(x, y, rgb[0], rgb[1], rgb[2]);
           }
         } else if (sc === 'torus') {
-          for (let y=0;y<PH;y++) for (let x=0;x<PW;x++) setPx(x, y, 10, 12, 22);
-          const zb = new Float32Array(PW*PH), A = t*.9, B = t*.45;
-          for (let j=0; j<6.283; j+=.035) for (let i=0; i<6.283; i+=.016) {
+          for (let y=0;y<PH;y++) for (let x=0;x<PW;x++) setPx(x,y,10,12,22);
+          const zb=new Float32Array(PW*PH), A=t*.9, B=t*.45;
+          for (let j=0;j<6.283;j+=.035) for (let i=0;i<6.283;i+=.016) {
             const ct=Math.cos(j),st=Math.sin(j),sp=Math.sin(i),cp=Math.cos(i),cA=Math.cos(A),sA=Math.sin(A),cB=Math.cos(B),sB=Math.sin(B),h2=ct+2.1;
-            const D=1/(sp*h2*sA+st*cA+4.8), t2=sp*h2*cA-st*sA, x=Math.floor(PW/2+68*D*(cp*h2*cB-t2*sB)), y=Math.floor(PH/2+68*D*(cp*h2*sB+t2*cB));
-            if (x>=0 && x<PW && y>=0 && y<PH && D>zb[x+PW*y]) {
-              zb[x+PW*y]=D;
-              const l=Math.max(.05,Math.min(1,(((st*sA-sp*ct*cA)*cB-sp*ct*sA-st*cA-cp*ct*sB)+.35)*.74));
-              const c = pickRamp(l, x, y, [[92,24,32],[194,59,43],[244,148,76],[255,238,162]]);
-              setPx(x, y, c[0], c[1], c[2]);
-            }
+            const D=1/(sp*h2*sA+st*cA+4.8),t2=sp*h2*cA-st*sA,x=Math.floor(PW/2+68*D*(cp*h2*cB-t2*sB)),y=Math.floor(PH/2+68*D*(cp*h2*sB+t2*cB));
+            if (x>=0&&x<PW&&y>=0&&y<PH&&D>zb[x+PW*y]) { zb[x+PW*y]=D; const c=pickRamp(Math.max(.05,Math.min(1,(((st*sA-sp*ct*cA)*cB-sp*ct*sA-st*cA-cp*ct*sB)+.35)*.74)),x,y,[[92,24,32],[194,59,43],[244,148,76],[255,238,162]]); setPx(x,y,c[0],c[1],c[2]); }
           }
         }
         offX.putImageData(imgData, 0, 0);
-        const target = state.ws === 'pixel' ? studPC : miniPC;
-        const tx = target.getContext('2d');
-        tx.imageSmoothingEnabled = false;
-        tx.drawImage(offC, 0, 0);
+        const target = state.ws === 'pixel' ? studPC : miniPC, tx = target.getContext('2d');
+        tx.imageSmoothingEnabled = false; tx.drawImage(offC, 0, 0);
       }
 
       function setScene(name) {
@@ -1012,41 +1196,40 @@
       $$('[data-scene-pick]').forEach(b => b.addEventListener('click', () => setScene(b.dataset.scenePick)));
       $('#pix-speed').addEventListener('input', e => state.pixSpeed = parseFloat(e.target.value));
       $('#pix-play-btn').addEventListener('click', () => { state.pixPlaying=!state.pixPlaying; $('#pix-play-btn').textContent=state.pixPlaying?'[pause]':'[play]'; });
-      $('#pix-dusk-btn').addEventListener('click', () => {
-        const order = ['auto','day','dusk'];
-        state.pixSkyMode = order[(order.indexOf(state.pixSkyMode)+1)%3];
-        $('#pix-dusk-btn').textContent = `[sky: ${state.pixSkyMode}]`;
-      });
+      $('#pix-dusk-btn').addEventListener('click', () => { const o=['auto','day','dusk']; state.pixSkyMode=o[(o.indexOf(state.pixSkyMode)+1)%3]; $('#pix-dusk-btn').textContent=`[sky: ${state.pixSkyMode}]`; });
       function exportPng() {
-        const exp = document.createElement('canvas'); exp.width = 800; exp.height = 500;
-        const ex = exp.getContext('2d'); ex.imageSmoothingEnabled = false; ex.drawImage(offC, 0, 0, 800, 500);
-        const a = document.createElement('a'); a.href = exp.toDataURL('image/png'); a.download = `${state.scene}-200x125.png`; a.click();
+        const exp=document.createElement('canvas'); exp.width=800; exp.height=500;
+        const ex=exp.getContext('2d'); ex.imageSmoothingEnabled=false; ex.drawImage(offC,0,0,800,500);
+        const a=document.createElement('a'); a.href=exp.toDataURL('image/png'); a.download=`${state.scene}-200x125.png`; a.click();
         toast('exported 800x500 png');
       }
       $('#mini-png-btn').addEventListener('click', exportPng);
       $('#pix-export-btn').addEventListener('click', exportPng);
 
-      // Single synchronized animation loop for both 320x180 pixel sky & 200x125 studio
-      let pT = 0, bgT = 0, lTs = 0, lDr = 0;
+      let pT=0, bgT=0, lTs=0, lDr=0;
       (function masterLoop(ts) {
         if (!lTs) lTs = ts;
-        const dt = Math.min(.05, (ts - lTs) / 1000);
-        lTs = ts;
-        bgT += dt;
+        const dt = Math.min(.05, (ts - lTs) / 1000); lTs = ts; bgT += dt;
         if (state.pixPlaying) pT += dt * state.pixSpeed;
         if (ts - lDr > 75) {
           lDr = ts;
           renderPixelWallpaper(bgT);
+          drawDaijinAndChair(bgT);
           if (state.ws === 'desktop' || state.ws === 'pixel') renderPixelScene(pT);
         }
         requestAnimationFrame(masterLoop);
       })(0);
 
-      // Command Palette & Shortcuts
+      /* =====================================================================
+       * COMMAND PALETTE & HOTKEYS
+       * =================================================================== */
       const pBack = $('#palette-backdrop'), pIn = $('#palette-input'), pList = $('#palette-list'); let pIdx = 0;
       const ACTIONS = [
         { l:'door: toggle lock / open (戸締まり)', t:'key', r:()=>setDoorLocked(!state.doorLocked) },
         { l:'sky: toggle peek mode', t:'h', r:()=>togglePeek() },
+        { l:'audio: toggle rain ambience', t:'rain', r:()=>audioEngine.toggleRain() },
+        { l:'focus: start / pause pomodoro', t:'pomo', r:()=>togglePomo() },
+        { l:'companion: poke daijin', t:'cat', r:()=>$('#daijin-perch').click() },
         { l:'theme: suzume sky', t:'theme', r:()=>setTheme('suzume') },
         { l:'theme: tokoyo (ever-after)', t:'theme', r:()=>setTheme('tokoyo') },
         { l:'theme: obsidian', t:'theme', r:()=>setTheme('obsidian') },
@@ -1054,7 +1237,7 @@
         { l:'workspace: desktop (tiled)', t:'1', r:()=>setWorkspace('desktop') },
         { l:'workspace: pixel (200x125 studio)', t:'2', r:()=>setWorkspace('pixel') },
         { l:'workspace: audio (spotify & cava)', t:'3', r:()=>setWorkspace('audio') },
-        { l:'workspace: notes (nvim)', t:'4', r:()=>setWorkspace('notes') },
+        { l:'workspace: diary (daily log)', t:'4', r:()=>setWorkspace('notes') },
         { l:'pixel: suzume doorway', t:'scene', r:()=>setScene('doorway') },
         { l:'pixel: aurora fjord', t:'scene', r:()=>setScene('aurora') },
         { l:'pixel: tokyo rain', t:'scene', r:()=>setScene('rain') },
@@ -1096,6 +1279,7 @@
       setScene(state.scene);
       setWorkspace(state.ws);
       renderPixelWallpaper(0);
+      drawDaijinAndChair(0);
     })();
   </script>
 </body>
