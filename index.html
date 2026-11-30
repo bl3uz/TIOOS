@@ -61,7 +61,6 @@
     .t-btn:hover { border-color: var(--border-active); color: var(--text); }
     .t-btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
 
-    /* VIEW 1: DESKTOP BENTO + SEARCH LAUNCHER */
     #view-desktop { grid-template-columns: 1.2fr 1fr; grid-template-rows: auto 1fr; }
     .search-dock { grid-column: 1 / -1; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 10px; display: flex; flex-direction: column; gap: 6px; }
     .search-row { display: flex; align-items: center; gap: 8px; }
@@ -78,12 +77,12 @@
     .bento-col-left { display: grid; grid-template-rows: 1.15fr .85fr; gap: 8px; min-height: 0; }
     .bento-col-right { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; min-height: 0; }
 
-    /* DAIJIN SLEEPING ON THE WINDOW + 3-LEGGED CHAIR */
-    .window-perch-wrap { position: relative; min-height: 0; display: flex; flex-direction: column; }
+    /* DAIJIN + 3-LEGGED CHAIR PERCHED ON PIXEL WINDOW */
+    .window-perch-wrap { position: relative; min-height: 0; display: flex; flex-direction: column; margin-top: 28px; }
     .window-perch-wrap > .panel { flex: 1; }
-    .daijin-perch { position: absolute; top: -21px; right: 10px; z-index: 15; display: flex; align-items: flex-end; gap: 6px; cursor: pointer; user-select: none; }
-    #daijin-canvas { width: 48px; height: 24px; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
-    .daijin-quote { position: absolute; right: 54px; bottom: 6px; background: var(--surface); border: 1px solid var(--border-active); padding: 4px 8px; font-size: 11px; color: var(--text); white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.28); opacity: 0; pointer-events: none; transform: translateY(4px); transition: opacity 150ms ease, transform 150ms ease; border-radius: var(--radius-pill); }
+    .daijin-perch { position: absolute; top: -43px; right: 12px; z-index: 15; display: flex; align-items: flex-end; cursor: pointer; user-select: none; }
+    #daijin-canvas { width: 96px; height: 48px; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+    .daijin-quote { position: absolute; right: 104px; bottom: 8px; background: var(--surface); border: 1px solid var(--border-active); padding: 4px 9px; font-size: 11.5px; color: var(--text); white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.32); opacity: 0; pointer-events: none; transform: translateY(4px); transition: opacity 150ms ease, transform 150ms ease; border-radius: var(--radius-pill); }
     .daijin-quote.show { opacity: 1; transform: translateY(0); }
 
     .term-output { flex: 1; overflow-y: auto; padding: 9px; font-size: 12px; line-height: 1.48; white-space: pre-wrap; word-break: break-word; }
@@ -96,11 +95,11 @@
     .prompt-prefix { color: var(--accent); font-weight: 700; white-space: nowrap; font-size: 11.5px; }
     .term-input-row input { flex: 1; font-size: 12px; }
 
-    .neofetch-box { padding: 9px 10px; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; font-size: 11.5px; }
-    .ascii-logo { color: var(--accent); line-height: 1.16; font-size: 10.5px; white-space: pre; user-select: none; font-weight: 600; }
-    .sys-kv { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .neofetch-box { padding: 8px 10px; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; font-size: 11.5px; }
+    .ascii-logo { color: var(--accent); line-height: 1.15; font-size: 10.5px; white-space: pre; user-select: none; font-weight: 600; }
+    .sys-kv { display: flex; flex-direction: column; gap: 1.5px; min-width: 0; }
     .sys-kv span.k { color: var(--accent); font-weight: 700; }
-    .swatches { display: flex; gap: 3px; margin-top: 5px; }
+    .swatches { display: flex; gap: 3px; margin-top: 4px; }
     .swatch { width: 12px; height: 12px; border: 1px solid var(--border); }
     .nf-edit-form { padding: 9px 10px; display: none; flex-direction: column; gap: 5px; font-size: 11.5px; }
     .nf-edit-form.open { display: flex; }
@@ -112,12 +111,10 @@
     .spotify-mini-box { padding: 5px; background: var(--surface-2); }
     .sp-frame { width: 100%; border: 0; border-radius: var(--radius); display: block; background: #121212; }
 
-    /* VIEW 2: PIXEL STUDIO */
     #view-pixel { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
     .studio-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); flex-wrap: wrap; }
     .studio-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    /* VIEW 3: AUDIO */
     #view-audio { grid-template-columns: 360px 1fr; grid-template-rows: 1fr; }
     #view-audio.drop-over .panel { border-color: var(--ok); }
     .media-card { padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
@@ -132,7 +129,6 @@
     .track-list { border-top: 1px solid var(--border); padding-top: 8px; display: flex; flex-direction: column; gap: 3px; }
     canvas#viz-canvas { width: 100%; height: 100%; display: block; }
 
-    /* VIEW 4: DAILY DIARY + NVIM */
     #view-notes { grid-template-columns: 230px 1fr; grid-template-rows: 1fr; }
     .diary-list { flex: 1; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
     .diary-entry-btn { width: 100%; text-align: left; padding: 6px 8px; border-radius: var(--radius-pill); color: var(--text-muted); display: flex; flex-direction: column; gap: 2px; border: 1px solid transparent; }
@@ -286,11 +282,11 @@
               </form>
             </div>
 
-            <!-- PIXEL WINDOW WITH DAIJIN SLEEPING ON TOP + 3-LEGGED CHAIR -->
+            <!-- PIXEL WINDOW WITH BIGGER 96x48 DAIJIN & 3-LEGGED CHAIR -->
             <div class="window-perch-wrap">
               <div class="daijin-perch" id="daijin-perch" title="Click Daijin or the 3-legged chair">
                 <div class="daijin-quote" id="daijin-quote">three legs are enough to stand on.</div>
-                <canvas id="daijin-canvas" width="48" height="24"></canvas>
+                <canvas id="daijin-canvas" width="64" height="32"></canvas>
               </div>
               <div class="panel">
                 <div class="panel-header">
@@ -493,7 +489,7 @@
       $('#goto-notes-btn').addEventListener('click', () => setWorkspace('notes'));
 
       /* =====================================================================
-       * 1. SEARCH BAR (!bangs) + EDITABLE QUICK LINKS DOCK
+       * SEARCH BAR (!bangs) + QUICK LINKS
        * =================================================================== */
       const BANGS = {
         '!yt': q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`,
@@ -519,15 +515,9 @@
         if (!raw) return;
         const first = raw.split(/\s+/)[0].toLowerCase();
         let url;
-        if (BANGS[first]) {
-          url = BANGS[first](raw.slice(first.length).trim());
-        } else if (/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(raw) && !raw.includes(' ')) {
-          url = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
-        } else {
-          url = state.engine === 'google'
-            ? `https://www.google.com/search?q=${encodeURIComponent(raw)}`
-            : `https://duckduckgo.com/?q=${encodeURIComponent(raw)}`;
-        }
+        if (BANGS[first]) url = BANGS[first](raw.slice(first.length).trim());
+        else if (/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(raw) && !raw.includes(' ')) url = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+        else url = state.engine === 'google' ? `https://www.google.com/search?q=${encodeURIComponent(raw)}` : `https://duckduckgo.com/?q=${encodeURIComponent(raw)}`;
         window.open(url, '_blank', 'noopener');
         $('#web-search-input').value = '';
       });
@@ -543,17 +533,11 @@
           a.textContent = lk.name;
           if (editingLinks) {
             const x = document.createElement('span'); x.className = 'q-del'; x.textContent = '×';
-            x.addEventListener('click', ev => {
-              ev.preventDefault();
-              links.splice(i, 1);
-              localStorage.setItem('suzume.links', JSON.stringify(links));
-              renderLinks();
-            });
+            x.addEventListener('click', ev => { ev.preventDefault(); links.splice(i, 1); localStorage.setItem('suzume.links', JSON.stringify(links)); renderLinks(); });
             a.appendChild(x);
           }
           bar.appendChild(a);
         });
-
         const addForm = document.createElement('form');
         addForm.className = `add-link-form ${editingLinks ? 'open' : ''}`;
         addForm.innerHTML = `<input id="lk-n" placeholder="label" /><input id="lk-u" placeholder="https://..." /><button type="submit" class="t-btn primary">[add]</button>`;
@@ -562,11 +546,9 @@
           const n = $('#lk-n', addForm).value.trim(), u = $('#lk-u', addForm).value.trim();
           if (!n || !u) return;
           links.push({ name: n, url: /^https?:\/\//i.test(u) ? u : `https://${u}` });
-          localStorage.setItem('suzume.links', JSON.stringify(links));
-          renderLinks();
+          localStorage.setItem('suzume.links', JSON.stringify(links)); renderLinks();
         });
         bar.appendChild(addForm);
-
         const editBtn = document.createElement('button');
         editBtn.type = 'button'; editBtn.className = 't-btn';
         editBtn.textContent = editingLinks ? '[done]' : '[+ links]';
@@ -575,17 +557,13 @@
       }
       renderLinks();
 
-      /* =====================================================================
-       * SPOTIFY EMBED
-       * =================================================================== */
       function toSpotifyEmbed(raw) {
         const m = raw.trim().match(/(track|album|playlist|episode)\/([a-zA-Z0-9]+)/);
         return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0` : null;
       }
       function applySpotify(embedUrl) {
         state.spUrl = embedUrl; localStorage.setItem('suzume.spotify', embedUrl);
-        $('#desktop-spotify-frame').src = embedUrl;
-        $('#audio-spotify-frame').src = embedUrl;
+        $('#desktop-spotify-frame').src = embedUrl; $('#audio-spotify-frame').src = embedUrl;
       }
       const SP_TRACK = 'https://open.spotify.com/embed/track/7LHAKF7pBqHch8o6Yo0ad5?utm_source=generator&theme=0';
       const SP_ALBUM = 'https://open.spotify.com/embed/album/7HT4WPE6gHPxrRmgzhhTMr?utm_source=generator&theme=0';
@@ -600,7 +578,7 @@
       });
 
       /* =====================================================================
-       * SHARED PIXEL-ART ENGINE + 320x180 SHINKAI WALLPAPER
+       * PIXEL-ART ENGINE + 320x180 SHINKAI WALLPAPER
        * =================================================================== */
       const hash2 = (x, y) => { let n = (x*374761393 + y*668265263)^0x5bf03635; n = Math.imul(n^(n>>>13), 1274126177); return ((n^(n>>>16))>>>0)/4294967295; };
       const vnoise = (x, y) => { const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,ux=fx*fx*(3-2*fx),uy=fy*fy*(3-2*fy),a=hash2(ix,iy),b=hash2(ix+1,iy),c=hash2(ix,iy+1),d=hash2(ix+1,iy+1); return a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy; };
@@ -703,7 +681,7 @@
       }
 
       /* =====================================================================
-       * 4. DAIJIN SLEEPING ON WINDOW + 3-LEGGED CHAIR + COOL QUOTES
+       * BIGGER 64x32 (96x48 DISPLAY) DAIJIN + 3-LEGGED CHAIR + COOL QUOTES
        * =================================================================== */
       const daijinC = $('#daijin-canvas'), djX = daijinC.getContext('2d');
       const QUOTES = [
@@ -721,57 +699,64 @@
       let qIdx = 0, qTimer = null;
 
       function drawDaijinAndChair(t) {
-        djX.clearRect(0, 0, 48, 24);
+        djX.clearRect(0, 0, 64, 32);
         const awake = Date.now() < state.daijinAwakeUntil;
-        // 3-Legged Yellow Wooden Chair (x=4..14, y=8..23 — missing front-left leg!)
-        const wood = '#e2a33e', woodDk = '#9e681f', woodLt = '#f5cc6e';
-        djX.fillStyle = woodDk;
-        djX.fillRect(5, 8, 2, 7);   // back-left post
-        djX.fillRect(11, 8, 2, 16); // back-right post + leg
-        djX.fillRect(5, 8, 8, 2);   // top backrest
-        djX.fillRect(5, 11, 8, 2);  // mid slat
-        djX.fillStyle = wood;
-        djX.fillRect(4, 15, 10, 2); // seat
-        djX.fillStyle = woodLt;
-        djX.fillRect(5, 15, 8, 1);  // seat highlight
-        djX.fillStyle = wood;
-        djX.fillRect(12, 17, 2, 7); // front-right leg (front-left leg missing!)
-        djX.fillRect(6, 17, 2, 7);  // rear-left leg
+        const r = (x, y, w, h, c) => { djX.fillStyle = c; djX.fillRect(x, y, w, h); };
 
-        // Daijin curled up sleeping on the window sill (x=21..44, y=12..23)
-        const breathe = Math.sin(t * 2.2) > .35 ? 1 : 0;
-        const bodyY = 16 + breathe;
-        // Tail curled in front
-        djX.fillStyle = '#dce2ea';
-        djX.fillRect(21, 21, 5, 3); djX.fillRect(20, 19, 2, 3);
-        // White furry curled body
-        djX.fillStyle = '#fbf9f5';
-        djX.fillRect(24, bodyY, 13, 24 - bodyY);
-        djX.fillRect(26, bodyY - 1, 9, 2);
-        // Red collar
-        djX.fillStyle = '#d13b2e';
-        djX.fillRect(35, 19, 2, 4);
-        // Cat head resting on paws
-        djX.fillStyle = '#fbf9f5';
-        djX.fillRect(36, 15, 9, 8);
-        djX.fillRect(37, 13, 2, 2); // left ear
-        djX.fillRect(42, 13, 2, 2); // right ear
-        djX.fillStyle = '#f2a2a8';
-        djX.fillRect(38, 14, 1, 1); // inner ear
-        djX.fillRect(42, 14, 1, 1);
-        // Eyes (closed sleeping slits vs glowing cyan eyes when woken!)
+        // 3-Legged Yellow Wooden Chair (x=3..19, y=6..31) with crisp dark outline
+        const ink = '#241e19', wood = '#e6a83e', wd = '#9c641c', wl = '#fad472';
+        // Backrest + posts
+        r(4, 6, 13, 14, ink);
+        r(5, 7, 2, 12, wd); r(14, 7, 2, 24, wd);
+        r(5, 7, 11, 3, wood); r(6, 7, 9, 1, wl); // top rail
+        r(5, 12, 11, 3, wood); r(6, 12, 9, 1, wl); // mid rail
+        r(7, 10, 7, 2, 'rgba(0,0,0,0)'); djX.clearRect(7, 10, 7, 2); // cutout
+        djX.clearRect(7, 15, 7, 4); // cutout
+        // Seat
+        r(3, 19, 15, 4, ink);
+        r(4, 20, 13, 2, wood); r(4, 20, 11, 1, wl);
+        // 3 legs (rear-left, rear-right, front-right; front-left missing!)
+        r(5, 23, 3, 9, ink); r(6, 23, 1, 9, wd);     // rear-left leg
+        r(13, 23, 4, 9, ink); r(14, 23, 2, 9, wd);   // rear-right leg
+        r(15, 23, 3, 9, ink); r(16, 23, 1, 9, wood); // front-right leg
+
+        // Daijin curled up sleeping on the window edge (x=24..61, y=12..31)
+        const br = Math.sin(t * 2.2) > .35 ? 1 : 0;
+        const fur = '#fcfaf4', sh = '#d7dfe9';
+        // Curled tail left side
+        r(24, 24, 7, 7, ink); r(25, 25, 5, 5, sh);
+        r(23, 21, 4, 5, ink); r(24, 22, 2, 3, fur);
+        // Body loaf
+        r(29, 18 + br, 20, 14 - br, ink);
+        r(32, 17 + br, 14, 2, ink);
+        r(30, 19 + br, 18, 12 - br, fur);
+        r(33, 18 + br, 12, 2, fur);
+        r(30, 28, 17, 3, sh); // belly shadow
+        // Red collar + gold bell
+        r(47, 23 + br, 3, 8 - br, '#cf362b');
+        r(48, 28, 2, 2, '#fde047');
+        // Head resting on front paws
+        r(48, 15, 13, 15, ink);
+        r(49, 12, 4, 4, ink); r(57, 12, 4, 4, ink); // ears outline
+        r(49, 16, 11, 13, fur);
+        r(50, 13, 2, 3, fur); r(58, 13, 2, 3, fur); // ears
+        r(51, 14, 1, 2, '#f29ea6'); r(58, 14, 1, 2, '#f29ea6'); // inner ears
+        // Nose & paws
+        r(54, 24, 2, 1, '#f29ea6');
+        r(48, 29, 12, 2, sh);
+
         if (awake) {
-          djX.fillStyle = '#22d3ee';
-          djX.fillRect(37, 18, 2, 2);
-          djX.fillRect(42, 18, 2, 2);
+          // Bright cyan Daijin eyes
+          r(51, 20, 3, 3, '#0e7490'); r(51, 20, 2, 2, '#22d3ee');
+          r(57, 20, 3, 3, '#0e7490'); r(57, 20, 2, 2, '#22d3ee');
         } else {
-          djX.fillStyle = '#475569';
-          djX.fillRect(37, 19, 2, 1);
-          djX.fillRect(42, 19, 2, 1);
-          // Subtle floating pixel 'z'
-          const zy = 10 - Math.floor((t * 2) % 4);
-          djX.fillStyle = state.theme === 'suzume' ? '#fbf4e4' : '#94a3b8';
-          djX.fillRect(39, zy, 2, 1); djX.fillRect(40, zy + 1, 1, 1); djX.fillRect(39, zy + 2, 2, 1);
+          // Peaceful sleeping slits
+          r(51, 21, 3, 1, '#475569');
+          r(57, 21, 3, 1, '#475569');
+          // Floating pixel Zzz
+          const zy = 8 - Math.floor((t * 2.2) % 5);
+          const zc = state.theme === 'suzume' ? '#fbf4e4' : '#94a3b8';
+          r(53, zy, 4, 1, zc); r(55, zy + 1, 1, 1, zc); r(54, zy + 2, 1, 1, zc); r(53, zy + 3, 4, 1, zc);
         }
       }
 
@@ -786,7 +771,7 @@
       });
 
       /* =====================================================================
-       * 3. POMODORO FOCUS TIMER + CLOCK + SIDEBAR
+       * POMODORO + CLOCK + SIDEBAR
        * =================================================================== */
       let pomoSec = 25 * 60, pomoRunning = false, pomoBreak = false, pomoTimer = null;
       function renderPomo() {
@@ -802,8 +787,7 @@
             if (pomoSec > 0) { pomoSec--; renderPomo(); }
             else {
               audioEngine.playDoorChime(false);
-              pomoBreak = !pomoBreak;
-              pomoSec = (pomoBreak ? 5 : 25) * 60;
+              pomoBreak = !pomoBreak; pomoSec = (pomoBreak ? 5 : 25) * 60;
               toast(pomoBreak ? 'focus done — 5m break' : 'break done — back to focus');
               renderPomo();
             }
@@ -889,7 +873,7 @@
       pTerm('suzume.sh — ready. search, diary, rain, pomo, and daijin active.', 'term-ok');
 
       /* =====================================================================
-       * 2. DAILY DIARY (Date-indexed entries + Desktop Sync)
+       * DAILY DIARY
        * =================================================================== */
       const DIARY_TAGS = ['clear', 'rain', 'dusk', 'locked'];
       const defaultDiary = {};
@@ -1031,9 +1015,7 @@
                 rainSrc.connect(hp); hp.connect(lp); lp.connect(rainGain); rainGain.connect(gain); rainSrc.start();
               }
               rainGain.gain.setTargetAtTime(.18, ctx.currentTime, .35);
-            } else if (rainGain) {
-              rainGain.gain.setTargetAtTime(0, ctx.currentTime, .25);
-            }
+            } else if (rainGain) rainGain.gain.setTargetAtTime(0, ctx.currentTime, .25);
             $('#rain-toggle-btn').textContent = `[rain: ${rainOn?'on':'off'}]`;
             $('#rain-toggle-btn').classList.toggle('on', rainOn);
           },
