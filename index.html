@@ -3,130 +3,138 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>suzume.sh — tojime browser workspace</title>
+  <title>suzume.sh — pixel tojime workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root { --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace; --radius: 0px; --radius-pill: 0px; --blur: 10px; }
-    [data-theme="suzume"] { --bg:#2a74be; --surface:rgba(246,238,218,.88); --surface-2:rgba(235,224,198,.92); --surface-hover:rgba(219,206,176,.9); --border:#3a342c; --border-active:#c23b2b; --text:#1b2229; --text-muted:#585f66; --text-dim:#8a8476; --accent:#c23b2b; --accent-fg:#fbf4e4; --ok:#276e4a; --warn:#b36215; --radius:0px; --radius-pill:0px; --blur:10px; }
-    [data-theme="tokoyo"] { --bg:#0c0d1f; --surface:rgba(13,14,28,.80); --surface-2:rgba(21,22,42,.86); --surface-hover:rgba(36,35,64,.88); --border:rgba(243,184,125,.22); --border-active:#f07167; --text:#f5ebe0; --text-muted:#a89fb5; --text-dim:#665f75; --accent:#f07167; --accent-fg:#0c0d1f; --ok:#72dec2; --warn:#f4b476; --radius:6px; --radius-pill:4px; --blur:14px; }
-    [data-theme="obsidian"] { --bg:#08080a; --surface:rgba(16,16,19,.92); --surface-2:rgba(22,22,27,.95); --surface-hover:#1d1d24; --border:#25252c; --border-active:#ededf0; --text:#ededf0; --text-muted:#767682; --text-dim:#4c4c56; --accent:#ededf0; --accent-fg:#08080a; --ok:#50fa7b; --warn:#f1fa8c; --radius:4px; --radius-pill:4px; --blur:0px; }
-    [data-theme="paper"] { --bg:#d9cfb1; --surface:#efe5c7; --surface-2:#e5dab8; --surface-hover:#dcd0ac; --border:#3a3327; --border-active:#b5332a; --text:#1e1b16; --text-muted:#695f4d; --text-dim:#968a73; --accent:#b5332a; --accent-fg:#efe5c7; --ok:#2e6b46; --warn:#9c5a14; --radius:0px; --radius-pill:0px; --blur:0px; }
+    [data-theme="suzume"] { --bg:#164488; --surface:rgba(246,238,218,.88); --surface-2:rgba(235,224,198,.93); --surface-hover:rgba(219,206,176,.9); --border:#3a342c; --border-active:#c23b2b; --text:#1b2229; --text-muted:#585f66; --text-dim:#8a8476; --accent:#c23b2b; --accent-fg:#fbf4e4; --ok:#276e4a; --radius:0px; --radius-pill:0px; --blur:8px; }
+    [data-theme="tokoyo"] { --bg:#090b1e; --surface:rgba(13,14,28,.82); --surface-2:rgba(21,22,42,.88); --surface-hover:rgba(36,35,64,.88); --border:rgba(243,184,125,.22); --border-active:#f07167; --text:#f5ebe0; --text-muted:#a89fb5; --text-dim:#665f75; --accent:#f07167; --accent-fg:#0c0d1f; --ok:#72dec2; --radius:6px; --radius-pill:4px; --blur:12px; }
+    [data-theme="obsidian"] { --bg:#08080a; --surface:rgba(16,16,19,.94); --surface-2:rgba(22,22,27,.96); --surface-hover:#1d1d24; --border:#25252c; --border-active:#ededf0; --text:#ededf0; --text-muted:#767682; --text-dim:#4c4c56; --accent:#ededf0; --accent-fg:#08080a; --ok:#50fa7b; --radius:4px; --radius-pill:4px; --blur:0px; }
+    [data-theme="paper"] { --bg:#d9cfb1; --surface:#efe5c7; --surface-2:#e5dab8; --surface-hover:#dcd0ac; --border:#3a3327; --border-active:#b5332a; --text:#1e1b16; --text-muted:#695f4d; --text-dim:#968a73; --accent:#b5332a; --accent-fg:#efe5c7; --ok:#2e6b46; --radius:0px; --radius-pill:0px; --blur:0px; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; width: 100%; background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: 13px; line-height: 1.5; overflow: hidden; -webkit-font-smoothing: antialiased; }
-    #bg-scene-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    html, body { height: 100%; width: 100%; background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.45; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    #bg-scene-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; image-rendering: pixelated; image-rendering: crisp-edges; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-thumb { background: var(--border); }
     button, input, textarea { font-family: inherit; font-size: inherit; color: inherit; background: transparent; border: none; outline: none; }
     button { cursor: pointer; }
-    .app-shell { position: relative; z-index: 1; display: grid; grid-template-rows: 40px 1fr 28px; height: 100vh; padding: 10px; gap: 10px; }
+    .app-shell { position: relative; z-index: 1; display: grid; grid-template-rows: 38px 1fr 26px; height: 100vh; padding: 8px; gap: 8px; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-    .bar-group { display: flex; align-items: center; gap: 4px; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); padding: 3px; height: 36px; }
+    .bar-group { display: flex; align-items: center; gap: 4px; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); padding: 3px; height: 34px; }
     .ws-pill, .bar-btn { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: var(--radius-pill); color: var(--text-muted); font-size: 12px; white-space: nowrap; }
     .ws-pill:hover, .bar-btn:hover { background: var(--surface-hover); color: var(--text); }
     .ws-pill.active { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
     .ws-num { opacity: .65; font-size: 11px; }
-    .bar-center { flex: 1; max-width: 440px; justify-content: space-between; padding: 3px 8px; overflow: hidden; }
+    .bar-center { flex: 1; max-width: 420px; justify-content: space-between; padding: 3px 8px; overflow: hidden; }
     .now-playing-mini { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-dim); flex-shrink: 0; }
     .dot.live { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
     .mini-track-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: var(--text-muted); }
     .bar-btn strong { color: var(--text); font-weight: 600; }
     .bar-btn.sealed { color: var(--accent); font-weight: 600; }
-    .workspace-frame { display: grid; grid-template-columns: 230px 1fr; gap: 10px; min-height: 0; transition: opacity 180ms ease, transform 180ms ease; }
+    .workspace-frame { display: grid; grid-template-columns: 215px 1fr; gap: 8px; min-height: 0; transition: opacity 180ms ease, transform 180ms ease; }
     .app-shell.peeking .workspace-frame { opacity: 0; pointer-events: none; transform: scale(.985); }
     .sidebar, .panel { background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
     .panel.focused { border-color: var(--border-active); }
-    .sidebar-search { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    .sidebar-search { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-bottom: 1px solid var(--border); }
     .sidebar-search input { width: 100%; font-size: 12px; }
     .sidebar-search input::placeholder { color: var(--text-dim); }
     .kbd { font-size: 10px; padding: 1px 5px; border: 1px solid var(--border); border-radius: var(--radius-pill); color: var(--text-muted); flex-shrink: 0; }
     .sidebar-scroll { flex: 1; overflow-y: auto; padding: 8px; }
-    .tree-section { margin-bottom: 14px; }
+    .tree-section { margin-bottom: 12px; }
     .tree-heading { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); padding: 2px 6px 4px; }
-    .tree-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 5px 8px; border-radius: var(--radius-pill); color: var(--text-muted); font-size: 12px; text-align: left; gap: 6px; }
+    .tree-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; border-radius: var(--radius-pill); color: var(--text-muted); font-size: 12px; text-align: left; gap: 6px; }
     .tree-item:hover { background: var(--surface-hover); color: var(--text); }
     .tree-item.active { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
     .tree-item.hidden-by-filter { display: none; }
     .tree-tag { font-size: 10px; opacity: .72; }
-    .sidebar-footer { border-top: 1px solid var(--border); padding: 8px 10px; font-size: 11px; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px; }
+    .sidebar-footer { border-top: 1px solid var(--border); padding: 7px 10px; font-size: 11px; color: var(--text-muted); display: flex; flex-direction: column; gap: 3px; }
     .main-pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
-    .view { display: none; flex: 1; min-height: 0; gap: 10px; }
+    .view { display: none; flex: 1; min-height: 0; gap: 8px; }
     .view.active { display: grid; }
-    .panel-header { display: flex; align-items: center; justify-content: space-between; padding: 7px 12px; border-bottom: 1px solid var(--border); background: var(--surface-2); gap: 8px; flex-shrink: 0; }
-    .panel-title { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .panel-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .t-btn { padding: 2px 8px; border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: 11px; color: var(--text-muted); background: var(--surface); white-space: nowrap; }
+    .panel-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-bottom: 1px solid var(--border); background: var(--surface-2); gap: 8px; flex-shrink: 0; }
+    .panel-title { font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .panel-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .t-btn { padding: 2px 7px; border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: 11px; color: var(--text-muted); background: var(--surface); white-space: nowrap; }
     .t-btn:hover { border-color: var(--border-active); color: var(--text); }
     .t-btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
-    #view-shell { grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 230px; }
-    .term-output { flex: 1; overflow-y: auto; padding: 12px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
-    .term-line { margin-bottom: 4px; }
+
+    #view-desktop { grid-template-columns: 1.2fr 1fr; grid-template-rows: 1fr 1fr; }
+    .bento-col-left { display: grid; grid-template-rows: 1.15fr .85fr; gap: 8px; grid-row: 1 / -1; min-height: 0; }
+    .bento-col-right { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; grid-row: 1 / -1; min-height: 0; }
+
+    .term-output { flex: 1; overflow-y: auto; padding: 10px; font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+    .term-line { margin-bottom: 3px; }
     .term-cmd { font-weight: 600; }
     .term-muted { color: var(--text-muted); }
     .term-ok { color: var(--ok); }
     .term-err { color: var(--accent); font-weight: 600; }
-    .term-input-row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--border); background: var(--surface-2); }
-    .prompt-prefix { color: var(--accent); font-weight: 700; white-space: nowrap; font-size: 12px; }
-    .term-input-row input { flex: 1; font-size: 12.5px; }
-    .neofetch-box { padding: 12px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; overflow-y: auto; font-size: 12px; }
-    .ascii-logo { color: var(--accent); line-height: 1.22; font-size: 11px; white-space: pre; user-select: none; font-weight: 600; }
-    .sys-kv { display: flex; flex-direction: column; gap: 3px; }
+    .term-input-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-top: 1px solid var(--border); background: var(--surface-2); }
+    .prompt-prefix { color: var(--accent); font-weight: 700; white-space: nowrap; font-size: 11.5px; }
+    .term-input-row input { flex: 1; font-size: 12px; }
+
+    .neofetch-box { padding: 10px; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; font-size: 11.5px; }
+    .ascii-logo { color: var(--accent); line-height: 1.18; font-size: 10.5px; white-space: pre; user-select: none; font-weight: 600; }
+    .sys-kv { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .sys-kv span.k { color: var(--accent); font-weight: 700; }
-    .swatches { display: flex; gap: 4px; margin-top: 8px; }
-    .swatch { width: 14px; height: 14px; border: 1px solid var(--border); }
-    .canvas-host { flex: 1; position: relative; overflow: hidden; background: #070b14; display: flex; }
-    canvas.ascii-canvas, canvas#viz-canvas, canvas#cover-canvas { display: block; width: 100%; height: 100%; }
-    #view-github { grid-template-columns: 320px 1fr; grid-template-rows: auto 1fr; }
-    .gh-toolbar, .studio-bar { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); flex-wrap: wrap; }
-    .gh-input { flex: 1; min-width: 200px; padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--surface-2); font-size: 12px; }
-    .gh-input:focus { border-color: var(--border-active); }
-    .gh-list { flex: 1; overflow-y: auto; padding: 6px; }
-    .gh-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: var(--radius-pill); text-align: left; font-size: 12px; color: var(--text-muted); }
-    .gh-row:hover { background: var(--surface-hover); color: var(--text); }
-    .gh-row.active { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
-    .gh-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .gh-meta { font-size: 11px; opacity: .75; white-space: nowrap; }
-    .code-viewer { flex: 1; overflow: auto; padding: 10px 0; font-size: 12px; line-height: 1.55; }
-    .code-line { display: grid; grid-template-columns: 48px 1fr; padding: 0 12px 0 0; }
-    .code-line:hover { background: var(--surface-hover); }
-    .ln { text-align: right; padding-right: 12px; color: var(--text-dim); user-select: none; }
-    .lc { white-space: pre-wrap; word-break: break-word; }
-    #view-audio { grid-template-columns: 320px 1fr; grid-template-rows: 1fr; }
-    .media-card { padding: 14px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
-    .cover-art { width: 100%; aspect-ratio: 16/10; border: 1px solid var(--border); border-radius: var(--radius); background: #070b14; overflow: hidden; }
+    .swatches { display: flex; gap: 3px; margin-top: 6px; }
+    .swatch { width: 12px; height: 12px; border: 1px solid var(--border); }
+    .nf-edit-form { padding: 10px; display: none; flex-direction: column; gap: 6px; font-size: 11.5px; }
+    .nf-edit-form.open { display: flex; }
+    .nf-edit-row { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 6px; }
+    .nf-edit-row input { border: 1px solid var(--border); background: var(--surface-2); padding: 3px 6px; font-size: 11.5px; }
+
+    .pixel-host { flex: 1; position: relative; overflow: hidden; background: #070b14; display: flex; align-items: center; justify-content: center; }
+    canvas.pixel-canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+    .spotify-mini-box { padding: 6px; background: var(--surface-2); display: flex; flex-direction: column; gap: 6px; }
+    .sp-frame { width: 100%; border: 0; border-radius: var(--radius); display: block; background: #121212; }
+
+    #view-pixel { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .studio-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); flex-wrap: wrap; }
+    .studio-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    #view-audio { grid-template-columns: 360px 1fr; grid-template-rows: 1fr; }
+    #view-audio.drop-over .panel { border-color: var(--ok); }
+    .media-card { padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+    .sp-bar { display: flex; gap: 5px; align-items: center; }
+    .sp-input { flex: 1; padding: 4px 8px; border: 1px solid var(--border); background: var(--surface-2); font-size: 11px; border-radius: var(--radius-pill); }
     .media-controls { display: flex; align-items: center; justify-content: center; gap: 10px; }
-    .ctrl-btn { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--radius-pill); }
+    .ctrl-btn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--radius-pill); }
     .ctrl-btn:hover { border-color: var(--border-active); background: var(--surface-hover); }
-    .ctrl-btn.play { width: 42px; height: 42px; background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 700; }
+    .ctrl-btn.play { width: 38px; height: 38px; background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 700; }
     .range-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-muted); }
     input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
-    .track-list { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
-    #view-ascii { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-    .studio-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .track-list { border-top: 1px solid var(--border); padding-top: 8px; display: flex; flex-direction: column; gap: 3px; }
+    canvas#viz-canvas { width: 100%; height: 100%; display: block; }
+
     #view-notes { grid-template-columns: 1fr; grid-template-rows: 1fr; }
-    .editor-wrap { flex: 1; display: grid; grid-template-columns: 48px 1fr; min-height: 0; overflow: hidden; }
-    .editor-gutter { background: var(--surface-2); border-right: 1px solid var(--border); padding: 12px 8px 12px 0; text-align: right; color: var(--text-dim); font-size: 12.5px; line-height: 1.6; overflow: hidden; user-select: none; }
-    .editor-textarea { width: 100%; height: 100%; padding: 12px; resize: none; font-size: 12.5px; line-height: 1.6; overflow-y: auto; }
-    .nvim-statusline { display: flex; align-items: center; justify-content: space-between; padding: 4px 12px; background: var(--surface-2); border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); }
+    .editor-wrap { flex: 1; display: grid; grid-template-columns: 42px 1fr; min-height: 0; overflow: hidden; }
+    .editor-gutter { background: var(--surface-2); border-right: 1px solid var(--border); padding: 10px 7px 10px 0; text-align: right; color: var(--text-dim); font-size: 12px; line-height: 1.55; overflow: hidden; user-select: none; }
+    .editor-textarea { width: 100%; height: 100%; padding: 10px; resize: none; font-size: 12px; line-height: 1.55; overflow-y: auto; }
+    .nvim-statusline { display: flex; align-items: center; justify-content: space-between; padding: 3px 10px; background: var(--surface-2); border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); }
     .mode-badge { background: var(--accent); color: var(--accent-fg); padding: 1px 6px; font-weight: 700; margin-right: 8px; }
+
     .footer-bar { display: flex; align-items: center; justify-content: space-between; padding: 0 10px; background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: var(--radius); font-size: 11px; color: var(--text-muted); gap: 12px; }
     .footer-hints { display: flex; align-items: center; gap: 12px; overflow: hidden; white-space: nowrap; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.55); backdrop-filter: blur(4px); display: none; align-items: flex-start; justify-content: center; padding-top: 12vh; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .palette { width: min(560px, 92vw); background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border-active); border-radius: var(--radius); overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+    .palette { width: min(540px, 92vw); background: var(--surface); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border-active); border-radius: var(--radius); overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
     .palette-input-wrap { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
     .palette-input-wrap input { flex: 1; font-size: 13px; }
     .palette-list { max-height: 300px; overflow-y: auto; padding: 6px; }
     .palette-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: var(--radius-pill); font-size: 12px; color: var(--text-muted); text-align: left; }
     .palette-item.selected, .palette-item:hover { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
-    .toast { position: fixed; bottom: 44px; right: 16px; padding: 6px 12px; background: var(--accent); color: var(--accent-fg); border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 160ms ease, transform 160ms ease; z-index: 200; }
+    .toast { position: fixed; bottom: 40px; right: 16px; padding: 5px 12px; background: var(--accent); color: var(--accent-fg); border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 150ms ease, transform 150ms ease; z-index: 200; }
     .toast.show { opacity: 1; transform: translateY(0); }
-    @media (max-width: 900px) {
+
+    @media (max-width: 960px) {
       .workspace-frame { grid-template-columns: 1fr; } .sidebar, .bar-center { display: none; }
-      #view-shell { grid-template-columns: 1fr; grid-template-rows: 1fr 200px 180px; }
-      #view-github, #view-audio { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      #view-desktop { grid-template-columns: 1fr; grid-template-rows: auto auto; overflow-y: auto; }
+      .bento-col-left, .bento-col-right { grid-row: auto; }
+      #view-audio { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
     }
   </style>
 </head>
@@ -135,16 +143,15 @@
   <div class="app-shell" id="app-shell">
     <header class="topbar">
       <div class="bar-group">
-        <button class="ws-pill active" data-ws="shell"><span class="ws-num">1</span>shell</button>
-        <button class="ws-pill" data-ws="github"><span class="ws-num">2</span>github</button>
+        <button class="ws-pill active" data-ws="desktop"><span class="ws-num">1</span>desktop</button>
+        <button class="ws-pill" data-ws="pixel"><span class="ws-num">2</span>pixel</button>
         <button class="ws-pill" data-ws="audio"><span class="ws-num">3</span>audio</button>
-        <button class="ws-pill" data-ws="ascii"><span class="ws-num">4</span>ascii</button>
-        <button class="ws-pill" data-ws="notes"><span class="ws-num">5</span>notes</button>
+        <button class="ws-pill" data-ws="notes"><span class="ws-num">4</span>notes</button>
       </div>
       <div class="bar-group bar-center">
-        <button class="now-playing-mini" id="bar-audio-toggle" title="Play/Pause audio">
+        <button class="now-playing-mini" id="bar-audio-toggle" title="Play/Pause synth">
           <span class="dot" id="bar-audio-dot"></span>
-          <span class="mini-track-text" id="bar-audio-label">audio: suzume — sky doorway (idle)</span>
+          <span class="mini-track-text" id="bar-audio-label">synth: SUZUME (idle)</span>
         </button>
         <button class="bar-btn" id="open-palette-btn"><span>cmd</span><span class="kbd">^K</span></button>
       </div>
@@ -159,95 +166,150 @@
 
     <div class="workspace-frame">
       <aside class="sidebar">
-        <div class="sidebar-search"><input id="sidebar-filter" type="text" placeholder="filter modules..." autocomplete="off" /><span class="kbd">/</span></div>
+        <div class="sidebar-search"><input id="sidebar-filter" type="text" placeholder="filter..." autocomplete="off" /><span class="kbd">/</span></div>
         <div class="sidebar-scroll" id="sidebar-tree">
           <div class="tree-section">
-            <div class="tree-heading"><span>workspaces</span><span>5</span></div>
-            <button class="tree-item active" data-action="ws:shell"><span>~ shell</span><span class="tree-tag">tojime</span></button>
-            <button class="tree-item" data-action="ws:github"><span>~ github</span><span class="tree-tag">api</span></button>
-            <button class="tree-item" data-action="ws:audio"><span>~ audio</span><span class="tree-tag">cava</span></button>
-            <button class="tree-item" data-action="ws:ascii"><span>~ ascii</span><span class="tree-tag">canvas</span></button>
-            <button class="tree-item" data-action="ws:notes"><span>~ notes</span><span class="tree-tag">log</span></button>
+            <div class="tree-heading"><span>workspaces</span><span>4</span></div>
+            <button class="tree-item active" data-action="ws:desktop"><span>~ desktop</span><span class="tree-tag">tiled</span></button>
+            <button class="tree-item" data-action="ws:pixel"><span>~ pixel</span><span class="tree-tag">200x125</span></button>
+            <button class="tree-item" data-action="ws:audio"><span>~ audio</span><span class="tree-tag">spotify</span></button>
+            <button class="tree-item" data-action="ws:notes"><span>~ notes</span><span class="tree-tag">nvim</span></button>
           </div>
           <div class="tree-section">
-            <div class="tree-heading"><span>ascii scenes</span><span>5</span></div>
-            <button class="tree-item active" data-action="scene:doorway"><span>suzume doorway</span><span class="tree-tag">main</span></button>
-            <button class="tree-item" data-action="scene:aurora"><span>aurora fjord</span><span class="tree-tag">fbm</span></button>
+            <div class="tree-heading"><span>pixel scenes</span><span>5</span></div>
+            <button class="tree-item active" data-action="scene:doorway"><span>suzume doorway</span><span class="tree-tag">ost</span></button>
+            <button class="tree-item" data-action="scene:aurora"><span>aurora fjord</span><span class="tree-tag">night</span></button>
             <button class="tree-item" data-action="scene:rain"><span>tokyo rain</span><span class="tree-tag">neon</span></button>
-            <button class="tree-item" data-action="scene:contour"><span>topo contour</span><span class="tree-tag">iso</span></button>
+            <button class="tree-item" data-action="scene:train"><span>kyushu train</span><span class="tree-tag">coast</span></button>
             <button class="tree-item" data-action="scene:torus"><span>solar torus</span><span class="tree-tag">3d</span></button>
           </div>
           <div class="tree-section">
             <div class="tree-heading"><span>themes</span><span>4</span></div>
-            <button class="tree-item" data-action="theme:suzume"><span>suzume sky</span><span class="tree-tag">day</span></button>
+            <button class="tree-item active" data-action="theme:suzume"><span>suzume sky</span><span class="tree-tag">day</span></button>
             <button class="tree-item" data-action="theme:tokoyo"><span>ever-after</span><span class="tree-tag">dusk</span></button>
             <button class="tree-item" data-action="theme:obsidian"><span>obsidian</span><span class="tree-tag">dark</span></button>
             <button class="tree-item" data-action="theme:paper"><span>archival paper</span><span class="tree-tag">dwm</span></button>
           </div>
-          <div class="tree-section">
-            <div class="tree-heading"><span>repos</span><span>quick</span></div>
-            <button class="tree-item" data-action="repo:hyprwm/Hyprland"><span>hyprwm/Hyprland</span><span class="tree-tag">c++</span></button>
-            <button class="tree-item" data-action="repo:neovim/neovim"><span>neovim/neovim</span><span class="tree-tag">lua</span></button>
-            <button class="tree-item" data-action="repo:elkowar/eww"><span>elkowar/eww</span><span class="tree-tag">rust</span></button>
-          </div>
         </div>
         <div class="sidebar-footer">
           <div style="display:flex;justify-content:space-between;"><span>keystone</span><span id="keystone-status">open</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>sky</span><span>320x180 px</span></div>
           <div style="display:flex;justify-content:space-between;"><span>viewport</span><span id="vp-size">0x0</span></div>
         </div>
       </aside>
 
       <main class="main-pane">
-        <section class="view active" id="view-shell">
-          <div class="panel focused" style="grid-row:1/-1;">
-            <div class="panel-header">
-              <div class="panel-title">urxvt — suzume@tojime</div>
-              <div class="panel-actions"><button class="t-btn" id="term-help-btn">[help]</button><button class="t-btn" id="term-clear-btn">[clear]</button></div>
+        <section class="view active" id="view-desktop">
+          <div class="bento-col-left">
+            <div class="panel focused">
+              <div class="panel-header">
+                <div class="panel-title">urxvt — <span id="term-title-host">suzume@tojime</span></div>
+                <div class="panel-actions"><button class="t-btn" id="term-help-btn">[help]</button><button class="t-btn" id="term-clear-btn">[clear]</button></div>
+              </div>
+              <div class="term-output" id="term-output"></div>
+              <form class="term-input-row" id="term-form">
+                <span class="prompt-prefix" id="term-prompt-prefix">suzume@tojime:~$</span>
+                <input id="term-input" type="text" placeholder="try 'help', 'play', 'lock', 'scene train', 'theme tokoyo'..." autocomplete="off" spellcheck="false" />
+              </form>
             </div>
-            <div class="term-output" id="term-output"></div>
-            <form class="term-input-row" id="term-form">
-              <span class="prompt-prefix">suzume@tojime:~$</span>
-              <input id="term-input" type="text" placeholder="try 'help', 'lock', 'theme tokoyo', 'gh neovim/neovim'..." autocomplete="off" spellcheck="false" />
-            </form>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title">nvim — ~/tojime-log.md</div>
+                <div class="panel-actions"><button class="t-btn" id="mini-notes-copy">[copy]</button><button class="t-btn" id="goto-notes-btn">[expand ↗]</button></div>
+              </div>
+              <div class="editor-wrap">
+                <div class="editor-gutter" id="mini-notes-gutter">1</div>
+                <textarea class="editor-textarea" id="mini-notes-editor" spellcheck="false"></textarea>
+              </div>
+            </div>
           </div>
-          <div class="panel">
-            <div class="panel-header"><div class="panel-title">neofetch — tojime</div><div class="panel-actions"><button class="t-btn" id="refresh-fetch-btn">[refresh]</button></div></div>
-            <div class="neofetch-box" id="neofetch-box"></div>
-          </div>
-          <div class="panel" style="grid-column:2;">
-            <div class="panel-header"><div class="panel-title">scene — <span id="mini-scene-name">suzume doorway</span></div><div class="panel-actions"><button class="t-btn" id="goto-ascii-btn">[expand ↗]</button></div></div>
-            <div class="canvas-host"><canvas class="ascii-canvas" id="mini-ascii-canvas"></canvas></div>
+
+          <div class="bento-col-right">
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title">neofetch — 戸締まり</div>
+                <div class="panel-actions"><button class="t-btn" id="edit-fetch-btn">[edit]</button></div>
+              </div>
+              <div class="neofetch-box" id="neofetch-box"></div>
+              <form class="nf-edit-form" id="nf-edit-form">
+                <div class="nf-edit-row"><span>user@host</span><input id="nf-in-host" type="text" /></div>
+                <div class="nf-edit-row"><span>region</span><input id="nf-in-region" type="text" /></div>
+                <div class="nf-edit-row"><span>companion</span><input id="nf-in-comp" type="text" /></div>
+                <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:2px;">
+                  <button type="button" class="t-btn" id="nf-cancel-btn">[cancel]</button>
+                  <button type="submit" class="t-btn primary">[save]</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title">pixel — <span id="mini-scene-name">suzume doorway</span></div>
+                <div class="panel-actions">
+                  <button class="t-btn" id="mini-png-btn">[png]</button>
+                  <button class="t-btn" id="goto-pixel-btn">[expand ↗]</button>
+                </div>
+              </div>
+              <div class="pixel-host"><canvas class="pixel-canvas" id="mini-pixel-canvas"></canvas></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title">spotify — suzume ost</div>
+                <div class="panel-actions">
+                  <button class="t-btn" id="mini-sp-mode-btn">[track | album]</button>
+                  <button class="t-btn" id="goto-audio-btn">[cava ↗]</button>
+                </div>
+              </div>
+              <div class="spotify-mini-box">
+                <iframe id="desktop-spotify-frame" class="sp-frame" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" src="https://open.spotify.com/embed/track/7LHAKF7pBqHch8o6Yo0ad5?utm_source=generator&theme=0"></iframe>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section class="view" id="view-github">
-          <form class="gh-toolbar" id="gh-form">
-            <span style="color:var(--text-muted);font-size:12px;">github://</span>
-            <input class="gh-input" id="gh-query" type="text" value="hyprwm/Hyprland" placeholder="enter 'username' or 'owner/repo'..." />
-            <button type="submit" class="t-btn primary">[fetch]</button>
-            <button type="button" class="t-btn" id="gh-up-btn">[.. up]</button>
-            <button type="button" class="t-btn" id="gh-clone-btn">[copy clone]</button>
-            <button type="button" class="t-btn" id="gh-open-btn">[open ↗]</button>
-          </form>
-          <div class="panel">
-            <div class="panel-header"><div class="panel-title" id="gh-tree-title">tree</div><div class="panel-actions"><span class="gh-meta" id="gh-repo-stats">—</span></div></div>
-            <div class="gh-list" id="gh-list"><div style="padding:12px;color:var(--text-muted);font-size:12px;">Press [fetch] or pick a repo in the sidebar.</div></div>
+        <section class="view" id="view-pixel">
+          <div class="studio-bar">
+            <div class="studio-controls">
+              <button class="t-btn primary" id="pix-play-btn">[pause]</button>
+              <button class="t-btn primary" data-scene-pick="doorway">suzume doorway</button>
+              <button class="t-btn" data-scene-pick="aurora">aurora fjord</button>
+              <button class="t-btn" data-scene-pick="rain">tokyo rain</button>
+              <button class="t-btn" data-scene-pick="train">kyushu train</button>
+              <button class="t-btn" data-scene-pick="torus">solar torus</button>
+            </div>
+            <div class="studio-controls">
+              <span style="font-size:11px;color:var(--text-dim);">200×125 px</span>
+              <label style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:6px;">speed<input type="range" id="pix-speed" min="0.2" max="2.5" step="0.1" value="1" style="width:76px;" /></label>
+              <button class="t-btn" id="pix-dusk-btn">[sky: auto]</button>
+              <button class="t-btn primary" id="pix-export-btn">[export .png]</button>
+            </div>
           </div>
-          <div class="panel focused">
-            <div class="panel-header"><div class="panel-title" id="gh-file-title">viewer</div><div class="panel-actions"><button class="t-btn" id="gh-copy-file-btn">[copy file]</button><button class="t-btn" id="gh-to-notes-btn">[send to notes]</button></div></div>
-            <div class="code-viewer" id="gh-viewer"><div style="padding:16px;color:var(--text-muted);font-size:12px;">Select any file from the repo tree to inspect its source.</div></div>
-          </div>
+          <div class="panel focused"><div class="pixel-host"><canvas class="pixel-canvas" id="studio-pixel-canvas"></canvas></div></div>
         </section>
 
         <section class="view" id="view-audio">
           <div class="panel">
             <div class="panel-header">
-              <div class="panel-title">media</div>
-              <div class="panel-actions"><label class="t-btn" style="cursor:pointer;">[+ load file]<input type="file" id="audio-file-input" accept="audio/*" style="display:none;" /></label></div>
+              <div class="panel-title">spotify &amp; synth</div>
+              <div class="panel-actions"><label class="t-btn" style="cursor:pointer;">[+ mp3]<input type="file" id="audio-file-input" accept="audio/*" style="display:none;" /></label></div>
             </div>
             <div class="media-card">
-              <div class="cover-art"><canvas id="cover-canvas"></canvas></div>
-              <div><div id="track-title" style="font-weight:700;font-size:14px;">01. suzume — sky doorway</div><div id="track-artist" style="color:var(--text-muted);font-size:12px;">web synth • pentatonic chime • 84 bpm</div></div>
+              <form class="sp-bar" id="sp-form">
+                <input class="sp-input" id="sp-url-input" type="text" placeholder="paste spotify track/album/playlist url..." />
+                <button type="submit" class="t-btn primary">[load]</button>
+              </form>
+              <div style="display:flex;gap:5px;">
+                <button class="t-btn primary" id="sp-track-btn">[suzume track]</button>
+                <button class="t-btn" id="sp-album-btn">[suzume single/ep]</button>
+              </div>
+              <iframe id="audio-spotify-frame" class="sp-frame" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" src="https://open.spotify.com/embed/track/7LHAKF7pBqHch8o6Yo0ad5?utm_source=generator&theme=0"></iframe>
+
+              <div style="border-top:1px solid var(--border);padding-top:10px;">
+                <div id="track-title" style="font-weight:700;font-size:13px;">SUZUME (web synth)</div>
+                <div id="track-artist" style="color:var(--text-muted);font-size:11.5px;">Dm • 78 bpm • drives cava below</div>
+              </div>
               <div class="media-controls"><button class="ctrl-btn" id="prev-track-btn">|&lt;</button><button class="ctrl-btn play" id="play-pause-btn">▶</button><button class="ctrl-btn" id="next-track-btn">&gt;|</button></div>
               <div class="range-row"><span id="audio-time-cur">0:00</span><input type="range" id="audio-seek" min="0" max="100" value="0" /><span id="audio-time-dur">∞</span></div>
               <div class="range-row"><button class="t-btn" id="mute-btn">[vol]</button><input type="range" id="audio-vol" min="0" max="1" step="0.01" value="0.65" /><span id="vol-pct">65%</span></div>
@@ -255,31 +317,9 @@
             </div>
           </div>
           <div class="panel focused">
-            <div class="panel-header"><div class="panel-title">visualizer — <span id="viz-mode-label">cava bars</span></div><div class="panel-actions"><button class="t-btn" id="viz-toggle-btn">[mode: bars | mirror]</button></div></div>
-            <div class="canvas-host"><canvas id="viz-canvas"></canvas></div>
+            <div class="panel-header"><div class="panel-title">cava — <span id="viz-mode-label">cava bars</span></div><div class="panel-actions"><button class="t-btn" id="viz-toggle-btn">[mode: bars | mirror]</button></div></div>
+            <div class="pixel-host"><canvas id="viz-canvas"></canvas></div>
           </div>
-        </section>
-
-        <section class="view" id="view-ascii">
-          <div class="studio-bar">
-            <div class="studio-controls">
-              <button class="t-btn primary" id="ascii-play-btn">[pause]</button>
-              <button class="t-btn primary" data-scene-pick="doorway">suzume doorway</button>
-              <button class="t-btn" data-scene-pick="aurora">aurora fjord</button>
-              <button class="t-btn" data-scene-pick="rain">tokyo rain</button>
-              <button class="t-btn" data-scene-pick="contour">topo contour</button>
-              <button class="t-btn" data-scene-pick="torus">solar torus</button>
-            </div>
-            <div class="studio-controls">
-              <span id="ascii-dims" style="font-size:11px;color:var(--text-dim);">0×0</span>
-              <label style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:6px;">speed<input type="range" id="ascii-speed" min="0.2" max="2.5" step="0.1" value="1" style="width:76px;" /></label>
-              <button class="t-btn" id="ascii-density-btn">[density: fine]</button>
-              <button class="t-btn" id="ascii-color-btn">[color: on]</button>
-              <button class="t-btn" id="ascii-copy-btn">[copy frame]</button>
-              <button class="t-btn" id="ascii-export-btn">[export .txt]</button>
-            </div>
-          </div>
-          <div class="panel focused"><div class="canvas-host"><canvas class="ascii-canvas" id="studio-ascii-canvas"></canvas></div></div>
         </section>
 
         <section class="view" id="view-notes">
@@ -294,18 +334,18 @@
 
     <footer class="footer-bar">
       <div class="footer-hints">
-        <span><span class="kbd">1-5</span> workspace</span>
+        <span><span class="kbd">1-4</span> workspace</span>
         <span><span class="kbd">^K</span> palette</span>
-        <span><span class="kbd">h</span> peek sky</span>
+        <span><span class="kbd">h</span> peek pixel sky</span>
         <span><span class="kbd">/</span> filter</span>
       </div>
-      <div id="footer-status">suzume.sh • door ajar</div>
+      <div id="footer-status">suzume.sh • 320x180 pixel sky • door ajar</div>
     </footer>
   </div>
 
   <div class="modal-backdrop" id="palette-backdrop">
     <div class="palette" role="dialog">
-      <div class="palette-input-wrap"><span style="color:var(--accent);font-weight:700;">&gt;</span><input id="palette-input" type="text" placeholder="type command, theme, door action, or scene..." autocomplete="off" /><span class="kbd">esc</span></div>
+      <div class="palette-input-wrap"><span style="color:var(--accent);font-weight:700;">&gt;</span><input id="palette-input" type="text" placeholder="type command, theme, pixel scene, or door action..." autocomplete="off" /><span class="kbd">esc</span></div>
       <div class="palette-list" id="palette-list"></div>
     </div>
   </div>
@@ -315,34 +355,36 @@
     (() => {
       const $ = (s, r = document) => r.querySelector(s);
       const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const THEMES = ['suzume', 'tokoyo', 'obsidian', 'paper'];
+      const SCENES = ['doorway', 'aurora', 'rain', 'train', 'torus'];
+
       const state = {
-        ws: localStorage.getItem('suzume.ws') || 'shell',
+        ws: localStorage.getItem('suzume.ws') || 'desktop',
         theme: localStorage.getItem('suzume.theme') || 'suzume',
         scene: localStorage.getItem('suzume.scene') || 'doorway',
         doorLocked: localStorage.getItem('suzume.locked') === 'true',
-        peeking: false, asciiPlaying: true, asciiColor: true, asciiFine: true, asciiSpeed: 1, clock24h: true,
-        startTime: Date.now(), lastAsciiFrame: '',
-        gh: { owner: '', repo: '', branch: 'main', path: '', mode: 'idle', currentFileText: '', currentFileName: '' }
+        peeking: false, pixPlaying: true, pixSpeed: 1, pixSkyMode: 'auto', clock24h: true,
+        startTime: Date.now(),
+        spUrl: localStorage.getItem('suzume.spotify') || 'https://open.spotify.com/embed/track/7LHAKF7pBqHch8o6Yo0ad5?utm_source=generator&theme=0',
+        profile: JSON.parse(localStorage.getItem('suzume.profile') || '{"host":"suzume@tojime","region":"Kyushu -> Tokyo","comp":"3-leg chair, Daijin"}')
       };
 
       const toastEl = $('#toast'); let toastT = null;
       const toast = m => { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 1700); };
       const setFooter = m => $('#footer-status').textContent = m;
       const copyText = (t, l = 'copied') => t ? navigator.clipboard.writeText(t).then(() => toast(l)).catch(() => toast('clipboard blocked')) : toast('nothing to copy');
-      const THEMES = ['suzume', 'tokoyo', 'obsidian', 'paper'];
 
       function setWorkspace(ws) {
-        if (!['shell', 'github', 'audio', 'ascii', 'notes'].includes(ws)) return;
+        if (!['desktop', 'pixel', 'audio', 'notes'].includes(ws)) return;
         state.ws = ws; localStorage.setItem('suzume.ws', ws);
         if (state.peeking) togglePeek(false);
         $$('.ws-pill').forEach(e => e.classList.toggle('active', e.dataset.ws === ws));
         $$('.view').forEach(e => e.classList.toggle('active', e.id === `view-${ws}`));
         $$('.tree-item[data-action^="ws:"]').forEach(e => e.classList.toggle('active', e.dataset.action === `ws:${ws}`));
         setFooter(`workspace: ${ws}`);
-        if (ws === 'shell') setTimeout(() => $('#term-input').focus(), 20);
+        if (ws === 'desktop') setTimeout(() => $('#term-input').focus(), 20);
         if (ws === 'notes') setTimeout(() => $('#notes-editor').focus(), 20);
-        if (ws === 'ascii' || ws === 'shell') resizeAsciiCanvases();
-        if (ws === 'audio') resizeAudioCanvases();
+        if (ws === 'audio') resizeViz();
       }
 
       function setTheme(theme) {
@@ -368,288 +410,352 @@
         state.peeking = typeof force === 'boolean' ? force : !state.peeking;
         $('#app-shell').classList.toggle('peeking', state.peeking);
         $('#peek-btn').textContent = state.peeking ? '[show ui]' : '[peek]';
-        setFooter(state.peeking ? 'peeking sky (press h or [show ui])' : `workspace: ${state.ws}`);
       }
 
       $$('.ws-pill').forEach(b => b.addEventListener('click', () => setWorkspace(b.dataset.ws)));
       $('#theme-cycle-btn').addEventListener('click', () => setTheme(THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length]));
       $('#door-lock-btn').addEventListener('click', () => setDoorLocked(!state.doorLocked));
       $('#peek-btn').addEventListener('click', () => togglePeek());
+      $('#goto-pixel-btn').addEventListener('click', () => setWorkspace('pixel'));
+      $('#goto-audio-btn').addEventListener('click', () => setWorkspace('audio'));
+      $('#goto-notes-btn').addEventListener('click', () => setWorkspace('notes'));
 
-      // Shinkai Scenic Wallpaper Canvas
-      const bgCanvas = $('#bg-scene-canvas'), bgCtx = bgCanvas.getContext('2d');
-      const resizeBg = () => { bgCanvas.width = Math.floor(innerWidth * devicePixelRatio); bgCanvas.height = Math.floor(innerHeight * devicePixelRatio); };
-      window.addEventListener('resize', resizeBg); resizeBg();
-      const CLOUDS = [{x:.14,y:.44,s:1.25,v:.0045},{x:.46,y:.36,s:1.55,v:.0032},{x:.80,y:.42,s:1.30,v:.0052},{x:.96,y:.52,s:.95,v:.0065}];
+      function toSpotifyEmbed(raw) {
+        const m = raw.trim().match(/(track|album|playlist|episode)\/([a-zA-Z0-9]+)/);
+        return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0` : null;
+      }
+      function applySpotify(embedUrl) {
+        state.spUrl = embedUrl; localStorage.setItem('suzume.spotify', embedUrl);
+        $('#desktop-spotify-frame').src = embedUrl;
+        $('#audio-spotify-frame').src = embedUrl;
+      }
+      const SP_TRACK = 'https://open.spotify.com/embed/track/7LHAKF7pBqHch8o6Yo0ad5?utm_source=generator&theme=0';
+      const SP_ALBUM = 'https://open.spotify.com/embed/album/7HT4WPE6gHPxrRmgzhhTMr?utm_source=generator&theme=0';
+      $('#mini-sp-mode-btn').addEventListener('click', () => applySpotify(state.spUrl.includes('/track/') ? SP_ALBUM : SP_TRACK));
+      $('#sp-track-btn').addEventListener('click', () => { applySpotify(SP_TRACK); toast('spotify: Suzume track'); });
+      $('#sp-album-btn').addEventListener('click', () => { applySpotify(SP_ALBUM); toast('spotify: Suzume single/ep'); });
+      $('#sp-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const emb = toSpotifyEmbed($('#sp-url-input').value);
+        if (!emb) return toast('paste a valid open.spotify.com link');
+        applySpotify(emb); $('#sp-url-input').value = ''; toast('spotify loaded');
+      });
 
-      function drawCumulus(ctx, cx, cy, s, night) {
-        const puffs = [[0,0,115],[-85,22,85],[90,26,88],[-150,48,60],[155,50,62],[-35,-45,78],[45,-35,72]];
-        ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
-        for (const [px, py, r] of puffs) {
-          const g = ctx.createRadialGradient(px, py+12, r*.2, px, py+10, r*1.15);
-          g.addColorStop(0, night ? 'rgba(130,58,92,.28)' : 'rgba(155,198,232,.72)');
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py+14, r*1.1, 0, Math.PI*2); ctx.fill();
-        }
-        for (const [px, py, r] of puffs) {
-          const g = ctx.createRadialGradient(px-r*.2, py-r*.35, r*.1, px, py, r);
-          if (night) { g.addColorStop(0,'rgba(247,174,128,.35)'); g.addColorStop(.65,'rgba(156,72,102,.18)'); g.addColorStop(1,'rgba(40,22,58,0)'); }
-          else { g.addColorStop(0,'rgba(255,253,246,.96)'); g.addColorStop(.7,'rgba(242,246,250,.75)'); g.addColorStop(1,'rgba(200,225,246,0)'); }
-          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI*2); ctx.fill();
-        }
-        ctx.restore();
+      /* =====================================================================
+       * SHARED PIXEL-ART PRIMITIVES & SCULPTED SHINKAI CUMULUS ENGINE
+       * =================================================================== */
+      const hash2 = (x, y) => { let n = (x*374761393 + y*668265263)^0x5bf03635; n = Math.imul(n^(n>>>13), 1274126177); return ((n^(n>>>16))>>>0)/4294967295; };
+      const vnoise = (x, y) => { const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,ux=fx*fx*(3-2*fx),uy=fy*fy*(3-2*fy),a=hash2(ix,iy),b=hash2(ix+1,iy),c=hash2(ix,iy+1),d=hash2(ix+1,iy+1); return a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy; };
+      const fbm = (x, y, oct=4) => { let v=0,a=.5,f=1; for(let i=0;i<oct;i++){v+=a*vnoise(x*f,y*f);f*=2.03;a*=.5;} return v; };
+      const B4 = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => v/16 - .5);
+
+      // Clean banded sky with narrow Bayer dithering only along band edges
+      function skyBandColor(ny, x, y, bands) {
+        const scaled = Math.max(0, Math.min(bands.length - 1.001, ny * (bands.length - 1)));
+        const idx = Math.floor(scaled), frac = scaled - idx;
+        const b = B4[(x & 3) + ((y & 3) << 2)];
+        const pick = (frac > .34 && frac < .66 && frac + b * .45 > .5) || frac >= .66 ? idx + 1 : idx;
+        return bands[Math.min(bands.length - 1, pick)];
       }
 
-      function drawDoor(ctx, dx, horizonY, doorH, tokoyo, locked, t) {
-        const doorW = doorH * .54, topY = horizonY - doorH + 10, leftX = dx - doorW / 2;
-        ctx.save();
-        ctx.save(); ctx.globalAlpha = .32; ctx.translate(0, (horizonY+10)*2); ctx.scale(1, -.78);
-        ctx.fillStyle = locked ? '#cbd5e1' : '#fde68a'; ctx.fillRect(leftX+4, topY, doorW-8, doorH); ctx.restore();
-        if (!locked) {
-          const glow = ctx.createRadialGradient(dx, topY+doorH*.5, 4, dx, topY+doorH*.5, doorH*1.15);
-          glow.addColorStop(0, 'rgba(255,242,185,.95)');
-          glow.addColorStop(.35, tokoyo ? 'rgba(244,130,92,.45)' : 'rgba(255,222,138,.40)');
-          glow.addColorStop(1, 'rgba(255,200,120,0)');
-          ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(dx, topY+doorH*.5, doorH*1.15, 0, Math.PI*2); ctx.fill();
-        }
-        ctx.fillStyle = tokoyo ? '#e2d7d3' : '#fbf8f1'; ctx.fillRect(leftX, topY, doorW, doorH);
-        ctx.strokeStyle = tokoyo ? '#2d243b' : '#3a424d'; ctx.lineWidth = 1.5; ctx.strokeRect(leftX, topY, doorW, doorH);
-        const pad = 6, innerW = doorW - pad*2, innerH = doorH - pad;
-        if (locked) {
-          ctx.fillStyle = tokoyo ? '#cfc4c2' : '#efe9dc'; ctx.fillRect(leftX+pad, topY+pad, innerW, innerH);
-          ctx.strokeStyle = tokoyo ? '#584c68' : '#7b8085';
-          ctx.strokeRect(leftX+pad+5, topY+pad+6, innerW-10, innerH*.36);
-          ctx.strokeRect(leftX+pad+5, topY+pad+innerH*.48, innerW-10, innerH*.44);
-          ctx.fillStyle = `rgba(194,59,43,${.65+.35*Math.sin(t*3)})`;
-          ctx.beginPath(); ctx.arc(leftX+doorW-14, topY+doorH*.54, 4, 0, Math.PI*2); ctx.fill();
-        } else {
-          const pg = ctx.createLinearGradient(0, topY+pad, 0, topY+doorH);
-          pg.addColorStop(0,'#1c1845'); pg.addColorStop(.55,'#c8535d'); pg.addColorStop(1,'#ffe39b');
-          ctx.fillStyle = pg; ctx.fillRect(leftX+pad, topY+pad, innerW, innerH);
-          ctx.fillStyle = tokoyo ? '#dcd0cc' : '#f4efe4';
-          ctx.beginPath(); ctx.moveTo(leftX+pad, topY+pad); ctx.lineTo(leftX+pad+innerW*.52, topY+pad+10);
-          ctx.lineTo(leftX+pad+innerW*.52, topY+doorH-6); ctx.lineTo(leftX+pad, topY+doorH); ctx.closePath(); ctx.fill(); ctx.stroke();
-        }
-        ctx.strokeStyle = tokoyo ? 'rgba(255,214,153,.38)' : 'rgba(255,255,255,.58)'; ctx.lineWidth = 1;
-        for (let r = 0; r < 2; r++) {
-          const p = (t * .35 + r * .5) % 1; ctx.globalAlpha = (1 - p) * .55;
-          ctx.beginPath(); ctx.ellipse(dx, horizonY+10, doorW*(.65+p*1.1), 4+p*6, 0, 0, Math.PI*2); ctx.stroke();
-        }
-        ctx.restore();
-      }
+      // Sculpted multi-puff cumulus cloud bank (flat anvil bottom + sunlit rounded tops)
+      const CLOUD_PUFFS = [
+        // Cluster A (tall Shinkai tower on left-center)
+        { cx:.18, cy:.54, rx:.13, ry:.16 }, { cx:.26, cy:.40, rx:.11, ry:.17 }, { cx:.33, cy:.52, rx:.12, ry:.15 },
+        { cx:.23, cy:.60, rx:.18, ry:.09 }, { cx:.11, cy:.61, rx:.09, ry:.08 },
+        // Cluster B (sweeping mid cloud)
+        { cx:.58, cy:.47, rx:.10, ry:.13 }, { cx:.66, cy:.35, rx:.12, ry:.18 }, { cx:.74, cy:.49, rx:.11, ry:.13 },
+        { cx:.66, cy:.56, rx:.17, ry:.08 },
+        // Cluster C (horizon wisp)
+        { cx:.92, cy:.55, rx:.13, ry:.11 }, { cx:.86, cy:.59, rx:.09, ry:.07 }
+      ];
 
-      function renderBg(ts) {
-        const t = ts * .001, theme = state.theme, w = innerWidth, h = innerHeight;
-        bgCtx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-        if (theme === 'obsidian' || theme === 'paper') {
-          bgCtx.fillStyle = theme === 'paper' ? '#d8ceb0' : '#08080a'; bgCtx.fillRect(0, 0, w, h);
-          requestAnimationFrame(renderBg); return;
-        }
-        const tokoyo = theme === 'tokoyo', hy = h * .72;
-        const sky = bgCtx.createLinearGradient(0, 0, 0, hy);
-        if (tokoyo) { sky.addColorStop(0,'#07081c'); sky.addColorStop(.42,'#221547'); sky.addColorStop(.76,'#87254d'); sky.addColorStop(.94,'#e47240'); sky.addColorStop(1,'#fbd085'); }
-        else { sky.addColorStop(0,'#14529e'); sky.addColorStop(.42,'#3d8fd8'); sky.addColorStop(.8,'#9bd6f4'); sky.addColorStop(1,'#f4ebd4'); }
-        bgCtx.fillStyle = sky; bgCtx.fillRect(0, 0, w, hy);
-        if (tokoyo) {
-          for (let i = 0; i < 65; i++) {
-            const sx = ((i*197+31)%997)/997*w, sy = ((i*313+17)%607)/607*(hy*.75);
-            bgCtx.fillStyle = `rgba(255,244,224,${.25+.55*(.5+.5*Math.sin(t*1.8+i))})`;
-            bgCtx.fillRect(sx, sy, i%5?1.2:2, i%5?1.2:2);
+      function sampleSculptedCloud(nx, ny, x, y, t, speed, dusk) {
+        // Wrap horizontal coordinate smoothly across [0..1]
+        const sx = ((nx + t * speed) % 1 + 1) % 1;
+        let maxD = -9, topLight = 0;
+        const edgeJitter = (vnoise(sx * 24, ny * 24) - .5) * .12;
+
+        for (let i = 0; i < CLOUD_PUFFS.length; i++) {
+          const p = CLOUD_PUFFS[i];
+          let dx = Math.abs(sx - p.cx);
+          if (dx > .5) dx = 1 - dx;
+          const dy = ny - p.cy;
+          // Flatten bottom of cloud puffs for crisp anime horizon anvil
+          const ryEff = dy > 0 ? p.ry * .52 : p.ry;
+          const dist = Math.hypot(dx / p.rx, dy / ryEff);
+          const inside = 1 - dist + edgeJitter;
+          if (inside > maxD) {
+            maxD = inside;
+            // Top-left sunlit vector for day, bottom-lit sunset glow for Tokoyo
+            topLight = dusk ? (dy / ryEff) * .65 + .35 : (-dy / ryEff) * .72 - ((sx - p.cx) / p.rx) * .22 + .35;
           }
-          bgCtx.save(); bgCtx.strokeStyle='rgba(240,113,103,.22)'; bgCtx.lineWidth=18; bgCtx.lineCap='round';
-          bgCtx.beginPath(); bgCtx.moveTo(-40,hy*.25); bgCtx.bezierCurveTo(w*.35,hy*.1+Math.sin(t*.4)*28,w*.65,hy*.55,w+40,hy*.2); bgCtx.stroke(); bgCtx.restore();
         }
-        for (const c of CLOUDS) drawCumulus(bgCtx, (((c.x - t*c.v)%1.3+1.3)%1.3-.15)*w, c.y*hy, c.s*(w/1400), tokoyo);
-        bgCtx.fillStyle = tokoyo ? '#1b1433' : '#2e556e'; bgCtx.beginPath(); bgCtx.moveTo(0, hy);
-        for (let x = 0; x <= w; x += 24) bgCtx.lineTo(x, hy - 14 - Math.sin(x*.0045)*18 - Math.cos(x*.011)*9);
-        bgCtx.lineTo(w, hy); bgCtx.closePath(); bgCtx.fill();
-        const water = bgCtx.createLinearGradient(0, hy, 0, h);
-        if (tokoyo) { water.addColorStop(0,'#c8644e'); water.addColorStop(.28,'#4e2046'); water.addColorStop(1,'#090a1c'); }
-        else { water.addColorStop(0,'#cbe8f2'); water.addColorStop(.32,'#5c9fd1'); water.addColorStop(1,'#163f73'); }
-        bgCtx.fillStyle = water; bgCtx.fillRect(0, hy, w, h-hy);
-        bgCtx.fillStyle = tokoyo ? 'rgba(255,214,150,.22)' : 'rgba(255,255,255,.28)';
-        for (let i = 0; i < 18; i++) {
-          const wy = hy + 10 + i*((h-hy)/18), wx = w*.65 + Math.sin(t*.9+i*1.3)*45, sw = 28 + (i%4)*16;
-          bgCtx.fillRect(wx - sw/2, wy, sw, 1.3);
-        }
-        drawDoor(bgCtx, w*.72, hy, Math.min(185, h*.26), tokoyo, state.doorLocked, t);
-        requestAnimationFrame(renderBg);
-      }
-      requestAnimationFrame(renderBg);
 
+        if (maxD <= 0) return null;
+        const b = B4[(x & 3) + ((y & 3) << 2)] * .16;
+        const shade = Math.max(0, Math.min(1, topLight + maxD * .28 + b));
+
+        if (dusk) {
+          if (shade > .76) return [254, 212, 134];
+          if (shade > .54) return [236, 128, 124];
+          if (shade > .32) return [158, 66, 98];
+          return [68, 36, 82];
+        }
+        if (shade > .74) return [255, 252, 244];
+        if (shade > .50) return [234, 243, 252];
+        if (shade > .28) return [178, 210, 238];
+        return [120, 162, 206];
+      }
+
+      const DAY_BANDS = [[20,66,144],[34,98,180],[58,138,214],[102,178,234],[158,214,244],[218,240,248]];
+      const DUSK_BANDS = [[9,11,30],[22,19,58],[62,25,74],[136,44,82],[214,96,68],[250,186,102]];
+
+      /* =====================================================================
+       * FULL-BLEED 320x180 PIXEL SKY WALLPAPER (#bg-scene-canvas)
+       * =================================================================== */
+      const BW = 320, BH = 180;
+      const bgCanvas = $('#bg-scene-canvas'), bgCtx = bgCanvas.getContext('2d');
+      bgCanvas.width = BW; bgCanvas.height = BH;
+      const bgImg = bgCtx.createImageData(BW, BH), bpx = bgImg.data;
+      const bgHillFar = new Int16Array(BW), bgHillNear = new Int16Array(BW);
+      const BG_HORIZON = 128;
+      for (let x = 0; x < BW; x++) {
+        const nx = x / BW;
+        bgHillFar[x] = BG_HORIZON - 7 - Math.floor(fbm(nx * 3.2 + 2.1, 1.4, 3) * 18);
+        bgHillNear[x] = BG_HORIZON - 2 - Math.floor(fbm(nx * 5.8 + 8.3, 4.1, 3) * 10);
+      }
+
+      function setBgPx(x, y, r, g, b) { const i=(y*BW+x)*4; bpx[i]=r; bpx[i+1]=g; bpx[i+2]=b; bpx[i+3]=255; }
+
+      function renderPixelWallpaper(t) {
+        const theme = state.theme;
+        if (theme === 'obsidian' || theme === 'paper') {
+          const c = theme === 'paper' ? [217, 207, 177] : [8, 8, 10];
+          for (let i = 0; i < BW * BH * 4; i += 4) { bpx[i]=c[0]; bpx[i+1]=c[1]; bpx[i+2]=c[2]; bpx[i+3]=255; }
+          if (theme === 'obsidian') {
+            for (let s = 0; s < 32; s++) setBgPx((s*73+19)%BW, (s*41+7)%BH, 48, 50, 62);
+          }
+          bgCtx.putImageData(bgImg, 0, 0);
+          return;
+        }
+
+        const dusk = theme === 'tokoyo';
+        const dCx = 228, dHW = 16, dTop = 74, dBot = BG_HORIZON;
+        const meteorProg = (t * 0.22) % 3.5;
+
+        const getWallpaperSky = (x, y) => {
+          const nx = x / BW, ny = y / BG_HORIZON;
+          // Sculpted drifting pixel clouds
+          const cld = sampleSculptedCloud(nx, ny, x, y, t, .012, dusk);
+          if (cld) return cld;
+
+          if (dusk) {
+            // Crisp pixel stars in upper zenith
+            if (ny < .58) {
+              const h = hash2(x * 7 + 3, y * 11 + 5);
+              if (h > .9965) {
+                const tw = Math.sin(t * 2.5 + x) > .3;
+                return tw ? [255, 250, 224] : [188, 198, 228];
+              }
+            }
+            // Shooting star streak across Tokoyo sky
+            if (meteorProg < 1) {
+              const mx = Math.floor(40 + meteorProg * 140), my = Math.floor(16 + meteorProg * 44);
+              const dx = mx - x, dy = my - y;
+              if (dx >= 0 && dx < 14 && Math.abs(dy * 3 - dx) <= 1) {
+                return dx < 2 ? [255, 252, 220] : [248, 180, 148];
+              }
+            }
+            return skyBandColor(ny, x, y, DUSK_BANDS);
+          }
+          return skyBandColor(ny, x, y, DAY_BANDS);
+        };
+
+        for (let y = 0; y < BH; y++) {
+          for (let x = 0; x < BW; x++) {
+            let rgb;
+            // Standing Pixel White Door
+            if (y >= dTop && y <= dBot && Math.abs(x - dCx) <= dHW) {
+              if (y <= dTop + 1 || Math.abs(x - dCx) >= dHW - 1) rgb = [250, 246, 236];
+              else if (state.doorLocked) {
+                const kx = dCx + dHW - 4, ky = 102;
+                if (Math.hypot(x - kx, y - ky) <= 1.7) rgb = (Math.sin(t * 4) > 0) ? [232, 66, 54] : [175, 42, 36];
+                else if (x === dCx || y === 98) rgb = [188, 182, 174];
+                else rgb = [234, 228, 214];
+              } else {
+                const leafX = dCx - dHW + 11;
+                if (x < leafX) rgb = (y === 82 || y === 104) ? [204, 198, 186] : [244, 238, 226];
+                else if (x === leafX) rgb = [138, 134, 130];
+                else {
+                  const pn = (y - dTop) / (dBot - dTop);
+                  const ember = hash2(x, y + Math.floor(t * 7)) > .94 && pn > .3;
+                  if (ember || pn > .78) rgb = [255, 244, 178];
+                  else if (pn > .45) rgb = skyBandColor((pn - .45) * 2.8, x, y, [[180,62,92],[238,136,92],[255,226,138]]);
+                  else rgb = [38, 28, 82];
+                }
+              }
+            } else if (y <= dBot) {
+              if (y >= bgHillNear[x]) rgb = dusk ? [22, 16, 44] : [32, 68, 84];
+              else if (y >= bgHillFar[x]) rgb = dusk ? [40, 25, 66] : [64, 114, 152];
+              else rgb = getWallpaperSky(x, y);
+            } else {
+              // Rippled mirror water reflection
+              const dist = y - dBot;
+              const rx = Math.max(0, Math.min(BW - 1, Math.round(x + Math.sin(dist * .42 - t * 2.6 + x * .05) * 2.2)));
+              const my = dBot - dist;
+              if (my >= dTop && my <= dBot && Math.abs(rx - dCx) <= dHW) {
+                if (!state.doorLocked && Math.abs(rx - dCx) < dHW - 2 && dist < 44) {
+                  const fade = 1 - dist / 44;
+                  rgb = hash2(x, y + Math.floor(t * 7)) > .3 ? [Math.round(135 + 120 * fade), Math.round(105 + 125 * fade), Math.round(80 + 70 * fade)] : [54, 92, 140];
+                } else rgb = [174, 188, 206];
+              } else if (my >= 0 && my < bgHillFar[rx]) {
+                const s = getWallpaperSky(rx, my);
+                rgb = [Math.round(s[0] * (dusk ? .68 : .76)), Math.round(s[1] * (dusk ? .58 : .84)), Math.round(s[2] * (dusk ? .78 : .94))];
+              } else {
+                rgb = dusk ? [24, 18, 44] : [26, 66, 110];
+              }
+              // Crisp 1px/2px sunlit water glints
+              if (dist % 3 === 0 && Math.sin(x * .18 + t * 2.1 + dist) > .88) rgb = dusk ? [255, 224, 166] : [255, 252, 240];
+            }
+            setBgPx(x, y, rgb[0], rgb[1], rgb[2]);
+          }
+        }
+        bgCtx.putImageData(bgImg, 0, 0);
+      }
+
+      // Clock, Fullscreen, Sidebar
       const updateClock = () => $('#clock-btn').textContent = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:!state.clock24h });
       setInterval(updateClock, 1000); updateClock();
-      $('#clock-btn').addEventListener('click', () => { state.clock24h = !state.clock24h; updateClock(); toast(state.clock24h ? '24h clock' : '12h clock'); });
-      $('#fs-btn').addEventListener('click', () => !document.fullscreenElement ? document.documentElement.requestFullscreen?.().catch(() => toast('fullscreen blocked')) : document.exitFullscreen?.());
+      $('#clock-btn').addEventListener('click', () => { state.clock24h=!state.clock24h; updateClock(); toast(state.clock24h?'24h':'12h'); });
+      $('#fs-btn').addEventListener('click', () => !document.fullscreenElement ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.());
       const updateVp = () => $('#vp-size').textContent = `${innerWidth}x${innerHeight}`;
-      window.addEventListener('resize', () => { updateVp(); resizeAsciiCanvases(); resizeAudioCanvases(); }); updateVp();
-
-      $('#sidebar-filter').addEventListener('input', e => {
-        const q = e.target.value.trim().toLowerCase();
-        $$('.tree-item', $('#sidebar-tree')).forEach(i => i.classList.toggle('hidden-by-filter', !i.textContent.toLowerCase().includes(q)));
-      });
+      window.addEventListener('resize', () => { updateVp(); resizeViz(); }); updateVp();
+      $('#sidebar-filter').addEventListener('input', e => { const q=e.target.value.trim().toLowerCase(); $$('.tree-item',$('#sidebar-tree')).forEach(i=>i.classList.toggle('hidden-by-filter',!i.textContent.toLowerCase().includes(q))); });
       $$('.tree-item', $('#sidebar-tree')).forEach(i => i.addEventListener('click', () => {
         const [k, v] = i.dataset.action.split(':');
         if (k === 'ws') setWorkspace(v);
         if (k === 'theme') setTheme(v);
-        if (k === 'scene') { setScene(v); setWorkspace('ascii'); }
-        if (k === 'repo') { setWorkspace('github'); $('#gh-query').value = v; fetchGithubTarget(v); }
+        if (k === 'scene') setScene(v);
       }));
 
-      // Shell & Pure-ASCII Neofetch
-      const termOut = $('#term-output'), termInput = $('#term-input'), cmdHist = []; let histIdx = -1;
-      const printTerm = (t, c = '') => { const d = document.createElement('div'); d.className = `term-line ${c}`; d.textContent = t; termOut.appendChild(d); termOut.scrollTop = termOut.scrollHeight; };
+      // Editable Neofetch
       function renderNeofetch() {
-        const s = Math.floor((Date.now() - state.startTime) / 1000);
-        const ua = navigator.userAgent.includes('Firefox') ? 'Firefox' : navigator.userAgent.includes('Edg') ? 'Edge' : 'Chromium';
+        const s = Math.floor((Date.now()-state.startTime)/1000), p = state.profile;
+        $('#term-title-host').textContent = p.host;
+        $('#term-prompt-prefix').textContent = `${p.host}:~$`;
         const sw = ['#2a74be','#f6eeda','#c23b2b','#f4b476','#22d3ee','#7a2048','#1b2229'];
-        const logo = state.doorLocked
-          ? '  +---------+\n  | +-----+ |\n  | |  x  | |\n  | +-----+ |\n  | +----o+ |\n  | |     | |\n==+=+=====+=+=='
-          : '  +---------+\n  | /\\  *   |\n  |/  \\   . |\n  |    \\    |\n  |  *  \\ . |\n  |      \\  |\n==+=======+=+==';
-        $('#neofetch-box').innerHTML = `<pre class="ascii-logo">${logo}</pre><div class="sys-kv"><div><span class="k">suzume@tojime</span></div><div style="color:var(--text-dim)">---------------</div><div><span class="k">Region:</span> Kyushu -> Tokyo</div><div><span class="k">Door:</span> ${state.doorLocked?'locked (tojime)':'ajar (ever-after)'}</div><div><span class="k">Theme:</span> ${state.theme}</div><div><span class="k">Host:</span> ${ua} (${innerWidth}x${innerHeight})</div><div><span class="k">Companion:</span> 3-leg chair, Daijin</div><div><span class="k">Uptime:</span> ${Math.floor(s/60)}m ${s%60}s</div><div class="swatches">${sw.map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</div></div>`;
+        const logo = state.doorLocked ? '  +---------+\n  | +-----+ |\n  | |  x  | |\n  | +-----+ |\n  | +----o+ |\n==+=+=====+=+==' : '  +---------+\n  | /\\  *   |\n  |/  \\   . |\n  |    \\    |\n  |  *  \\ . |\n==+=======+=+==';
+        $('#neofetch-box').innerHTML = `<pre class="ascii-logo">${logo}</pre><div class="sys-kv"><div><span class="k">${p.host}</span></div><div><span class="k">Region:</span> ${p.region}</div><div><span class="k">Door:</span> ${state.doorLocked?'locked (戸締まり)':'ajar (ever-after)'}</div><div><span class="k">Theme:</span> ${state.theme} • ${state.scene}</div><div><span class="k">Companion:</span> ${p.comp}</div><div><span class="k">Uptime:</span> ${Math.floor(s/60)}m ${s%60}s</div><div class="swatches">${sw.map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</div></div>`;
       }
-      $('#refresh-fetch-btn').addEventListener('click', () => { renderNeofetch(); toast('refreshed'); });
+      const nfForm = $('#nf-edit-form'), nfBox = $('#neofetch-box');
+      $('#edit-fetch-btn').addEventListener('click', () => {
+        const open = nfForm.classList.toggle('open');
+        nfBox.style.display = open ? 'none' : 'grid';
+        if (open) { $('#nf-in-host').value=state.profile.host; $('#nf-in-region').value=state.profile.region; $('#nf-in-comp').value=state.profile.comp; }
+      });
+      $('#nf-cancel-btn').addEventListener('click', () => { nfForm.classList.remove('open'); nfBox.style.display='grid'; });
+      nfForm.addEventListener('submit', e => {
+        e.preventDefault();
+        state.profile = { host: $('#nf-in-host').value.trim()||'suzume@tojime', region: $('#nf-in-region').value.trim()||'Kyushu', comp: $('#nf-in-comp').value.trim()||'Chair' };
+        localStorage.setItem('suzume.profile', JSON.stringify(state.profile));
+        nfForm.classList.remove('open'); nfBox.style.display='grid'; renderNeofetch(); toast('profile saved');
+      });
 
-      function runCommand(raw) {
+      // Terminal
+      const termOut = $('#term-output'), termIn = $('#term-input'), hist = []; let hIdx = -1;
+      const pTerm = (t, c='') => { const d=document.createElement('div'); d.className=`term-line ${c}`; d.textContent=t; termOut.appendChild(d); termOut.scrollTop=termOut.scrollHeight; };
+      function runCmd(raw) {
         const line = raw.trim(); if (!line) return;
-        cmdHist.unshift(line); histIdx = -1; printTerm(`suzume@tojime:~$ ${line}`, 'term-cmd');
+        hist.unshift(line); hIdx = -1; pTerm(`${state.profile.host}:~$ ${line}`, 'term-cmd');
         const [cmd, ...args] = line.split(/\s+/), rest = args.join(' ');
         switch (cmd.toLowerCase()) {
-          case 'help': printTerm('commands: help | lock | unlock | peek | theme <name> | go <ws> | gh <repo> | ascii <scene> | play | pause | calc <expr> | neofetch | clear', 'term-muted'); break;
+          case 'help': pTerm('help | lock | unlock | peek | theme <suzume|tokoyo|obsidian|paper> | scene <doorway|aurora|rain|train|torus> | go <desktop|pixel|audio|notes> | play | pause | calc <expr> | clear', 'term-muted'); break;
           case 'clear': termOut.innerHTML = ''; break;
-          case 'lock': setDoorLocked(true); printTerm('key turned. back door sealed.', 'term-ok'); break;
-          case 'unlock': case 'open': setDoorLocked(false); printTerm('door unlatched — ever-after light visible.', 'term-ok'); break;
-          case 'peek': togglePeek(); printTerm('toggled sky peek', 'term-ok'); break;
-          case 'neofetch': renderNeofetch(); printTerm(`Door: ${state.doorLocked?'locked':'ajar'} | Theme: ${state.theme}`, 'term-ok'); break;
-          case 'go': ['shell','github','audio','ascii','notes'].includes(rest) ? (setWorkspace(rest), printTerm(`switched -> ${rest}`,'term-ok')) : printTerm('usage: go <shell|github|audio|ascii|notes>','term-err'); break;
-          case 'theme': THEMES.includes(rest) ? (setTheme(rest), printTerm(`theme -> ${rest}`,'term-ok')) : printTerm('usage: theme <suzume|tokoyo|obsidian|paper>','term-err'); break;
-          case 'gh': rest ? (setWorkspace('github'), $('#gh-query').value=rest, fetchGithubTarget(rest), printTerm(`fetching github://${rest}...`,'term-ok')) : printTerm('usage: gh <user|owner/repo>','term-err'); break;
-          case 'ascii': ['doorway','aurora','rain','contour','torus'].includes(rest) ? (setScene(rest), printTerm(`scene -> ${rest}`,'term-ok')) : printTerm('usage: ascii <doorway|aurora|rain|contour|torus>','term-err'); break;
-          case 'play': audioEngine.play(); printTerm('audio playing','term-ok'); break;
-          case 'pause': audioEngine.pause(); printTerm('audio paused','term-muted'); break;
-          case 'date': printTerm(new Date().toString(),'term-muted'); break;
-          case 'echo': printTerm(rest); break;
-          case 'calc':
-            if (!rest || !/^[0-9+\-*/().%\s]+$/.test(rest)) printTerm('invalid expression','term-err');
-            else { try { printTerm(`= ${Function(`"use strict"; return (${rest})`)()}`, 'term-ok'); } catch { printTerm('math error','term-err'); } }
-            break;
-          default: printTerm(`zsh: command not found: ${cmd} (try 'help')`, 'term-err');
+          case 'lock': setDoorLocked(true); pTerm('door sealed (戸締まり).', 'term-ok'); break;
+          case 'unlock': case 'open': setDoorLocked(false); pTerm('door opened.', 'term-ok'); break;
+          case 'peek': togglePeek(); break;
+          case 'theme': THEMES.includes(rest) ? (setTheme(rest), pTerm(`theme -> ${rest}`,'term-ok')) : pTerm('themes: suzume | tokoyo | obsidian | paper','term-err'); break;
+          case 'scene': SCENES.includes(rest) ? (setScene(rest), pTerm(`pixel scene -> ${rest}`,'term-ok')) : pTerm('scenes: doorway | aurora | rain | train | torus','term-err'); break;
+          case 'go': ['desktop','pixel','audio','notes'].includes(rest) ? (setWorkspace(rest), pTerm(`-> ${rest}`,'term-ok')) : pTerm('workspaces: desktop | pixel | audio | notes','term-err'); break;
+          case 'play': audioEngine.play(); pTerm('playing SUZUME synth','term-ok'); break;
+          case 'pause': audioEngine.pause(); pTerm('paused','term-muted'); break;
+          case 'calc': /^[0-9+\-*/().%\s]+$/.test(rest) ? pTerm(`= ${Function(`"use strict";return(${rest})`)()}`,'term-ok') : pTerm('invalid expr','term-err'); break;
+          default: pTerm(`zsh: command not found: ${cmd} (try 'help')`, 'term-err');
         }
       }
-      $('#term-form').addEventListener('submit', e => { e.preventDefault(); runCommand(termInput.value); termInput.value = ''; });
-      termInput.addEventListener('keydown', e => {
-        if (e.key === 'ArrowUp' && histIdx < cmdHist.length - 1) { e.preventDefault(); termInput.value = cmdHist[++histIdx]; }
-        else if (e.key === 'ArrowDown') { e.preventDefault(); termInput.value = histIdx > 0 ? cmdHist[--histIdx] : (histIdx = -1, ''); }
-        else if (e.key === 'Tab') { e.preventDefault(); const h = ['help','lock','unlock','peek','neofetch','go ','theme ','gh ','ascii ','play','pause','calc ','clear'].find(c => c.startsWith(termInput.value.trim())); if (h) termInput.value = h; }
+      $('#term-form').addEventListener('submit', e => { e.preventDefault(); runCmd(termIn.value); termIn.value=''; });
+      termIn.addEventListener('keydown', e => {
+        if (e.key==='ArrowUp' && hIdx<hist.length-1) { e.preventDefault(); termIn.value=hist[++hIdx]; }
+        else if (e.key==='ArrowDown') { e.preventDefault(); termIn.value = hIdx>0 ? hist[--hIdx] : (hIdx=-1,''); }
+        else if (e.key==='Tab') { e.preventDefault(); const h=['help','lock','unlock','peek','theme ','scene ','go ','play','pause','calc ','clear'].find(c=>c.startsWith(termIn.value.trim())); if (h) termIn.value=h; }
       });
-      $('#term-help-btn').addEventListener('click', () => runCommand('help'));
-      $('#term-clear-btn').addEventListener('click', () => runCommand('clear'));
-      $('#goto-ascii-btn').addEventListener('click', () => setWorkspace('ascii'));
-      printTerm('suzume.sh — tojime workspace ready.', 'term-ok');
-      printTerm("type 'help' or 'lock' / 'theme tokoyo' / press 'h' to peek the sky.", 'term-muted');
+      $('#term-help-btn').addEventListener('click', () => runCmd('help'));
+      $('#term-clear-btn').addEventListener('click', () => runCmd('clear'));
+      pTerm('suzume.sh — 320x180 pixel sky + 200x125 pixel studio.', 'term-ok');
+      pTerm("press 'h' or [peek] to see the full pixel Shinkai sky.", 'term-muted');
 
-      // Live GitHub Browser
-      const ghList = $('#gh-list'), ghViewer = $('#gh-viewer');
-      function renderCodeLines(text, fn = '') {
-        state.gh.currentFileText = text; state.gh.currentFileName = fn; $('#gh-file-title').textContent = fn || 'viewer';
-        const frag = document.createDocumentFragment();
-        text.split('\n').slice(0, 2500).forEach((ln, i) => {
-          const r = document.createElement('div'); r.className = 'code-line';
-          const n = document.createElement('span'); n.className = 'ln'; n.textContent = i + 1;
-          const c = document.createElement('span'); c.className = 'lc'; c.textContent = ln || ' ';
-          r.append(n, c); frag.appendChild(r);
-        });
-        ghViewer.innerHTML = ''; ghViewer.appendChild(frag);
+      // Synced Notes
+      const nEl = $('#notes-editor'), nGut = $('#notes-gutter'), mnEl = $('#mini-notes-editor'), mnGut = $('#mini-notes-gutter');
+      const defNotes = '# ~/tojime-log.md\n\n- 320x180 sculpted pixel sky wallpaper + 200x125 pixel studio.\n- Official Suzume Spotify embed + SUZUME Dm 78bpm synth.\n- Press h or [peek] to admire the pixel sky.\n\n## Doors sealed:\n- [x] Miyazaki ruined onsen\n- [ ] Ehime abandoned school\n- [ ] Tokyo underground';
+      const initNotes = localStorage.getItem('suzume.notes') ?? defNotes;
+      nEl.value = initNotes; mnEl.value = initNotes;
+      function syncNotes(src) {
+        const val = src.value; nEl.value = val; mnEl.value = val;
+        localStorage.setItem('suzume.notes', val);
+        const gut = val.split('\n').map((_, i) => i+1).join('<br>');
+        nGut.innerHTML = gut; mnGut.innerHTML = gut;
+        nGut.scrollTop = nEl.scrollTop; mnGut.scrollTop = mnEl.scrollTop;
+        const bf = val.slice(0, src.selectionStart||0).split('\n'), w = val.trim()?val.trim().split(/\s+/).length:0;
+        $('#notes-cursor-info').textContent = `Ln ${bf.length}, Col ${bf[bf.length-1].length+1} • ${val.split('\n').length} lines • ${w} words`;
       }
-      async function ghFetch(u) {
-        const res = await fetch(u, { headers: { Accept: 'application/vnd.github+json' } });
-        if (!res.ok) throw new Error(res.status === 403 ? 'GitHub API rate limit (60/hr)' : `GitHub HTTP ${res.status}`);
-        return res.json();
-      }
-      async function fetchGithubTarget(raw) {
-        const t = raw.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, ''); if (!t) return;
-        ghList.innerHTML = `<div style="padding:12px;color:var(--text-muted);">loading ${t}...</div>`;
-        try {
-          if (t.includes('/')) {
-            const [owner, repo] = t.split('/');
-            Object.assign(state.gh, { owner, repo, path: '', mode: 'repo' });
-            const info = await ghFetch(`https://api.github.com/repos/${owner}/${repo}`);
-            state.gh.branch = info.default_branch || 'main';
-            $('#gh-repo-stats').textContent = `★ ${info.stargazers_count.toLocaleString()} • ${info.language || 'repo'}`;
-            await loadRepoDir('');
-            const rm = $$('.gh-row', ghList).find(b => /^readme/i.test(b.dataset.name || '')); if (rm) rm.click();
-          } else {
-            Object.assign(state.gh, { owner: t, repo: '', mode: 'user' });
-            $('#gh-tree-title').textContent = `@${t} repos`; $('#gh-repo-stats').textContent = 'user';
-            const repos = await ghFetch(`https://api.github.com/users/${t}/repos?sort=updated&per_page=40`);
-            ghList.innerHTML = repos.length ? '' : `<div style="padding:12px;color:var(--text-muted);">no public repos</div>`;
-            repos.forEach(r => {
-              const b = document.createElement('button'); b.className = 'gh-row';
-              b.innerHTML = `<span class="gh-row-name">${r.name}</span><span class="gh-meta">★${r.stargazers_count} ${r.language||''}</span>`;
-              b.addEventListener('click', () => { $('#gh-query').value = r.full_name; fetchGithubTarget(r.full_name); });
-              ghList.appendChild(b);
-            });
-          }
-          setFooter(`github: loaded ${t}`);
-        } catch (err) { ghList.innerHTML = `<div style="padding:12px;color:var(--accent);">${err.message}</div>`; }
-      }
-      async function loadRepoDir(path) {
-        const { owner, repo } = state.gh; state.gh.path = path;
-        $('#gh-tree-title').textContent = `${owner}/${repo}${path ? '/' + path : ''}`;
-        const items = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`);
-        const sorted = Array.isArray(items) ? items.sort((a,b) => a.type === b.type ? a.name.localeCompare(b.name) : a.type === 'dir' ? -1 : 1) : [];
-        ghList.innerHTML = '';
-        sorted.forEach(e => {
-          const b = document.createElement('button'); b.className = 'gh-row'; b.dataset.name = e.name;
-          b.innerHTML = `<span class="gh-row-name">${e.type==='dir'?'[dir] ':''}${e.name}</span><span class="gh-meta">${e.type==='file'?(e.size/1024).toFixed(1)+'k':'>'}</span>`;
-          b.addEventListener('click', async () => {
-            $$('.gh-row', ghList).forEach(x => x.classList.remove('active')); b.classList.add('active');
-            if (e.type === 'dir') await loadRepoDir(e.path);
-            else {
-              ghViewer.innerHTML = `<div style="padding:14px;color:var(--text-muted);">fetching ${e.path}...</div>`;
-              try {
-                if (e.size > 600000) return renderCodeLines(`// File ${(e.size/1024).toFixed(0)} KB -> ${e.html_url}`, e.path);
-                const r = await fetch(e.download_url); renderCodeLines(await r.text(), e.path);
-              } catch (err) { ghViewer.innerHTML = `<div style="padding:14px;color:var(--accent);">${err.message}</div>`; }
-            }
-          });
-          ghList.appendChild(b);
-        });
-      }
-      $('#gh-form').addEventListener('submit', e => { e.preventDefault(); fetchGithubTarget($('#gh-query').value); });
-      $('#gh-up-btn').addEventListener('click', () => { if (state.gh.mode !== 'repo' || !state.gh.path) return toast('at root'); const p = state.gh.path.split('/'); p.pop(); loadRepoDir(p.join('/')); });
-      $('#gh-clone-btn').addEventListener('click', () => state.gh.repo ? copyText(`git clone https://github.com/${state.gh.owner}/${state.gh.repo}.git`, 'clone cmd copied') : toast('load a repo first'));
-      $('#gh-open-btn').addEventListener('click', () => { const q = $('#gh-query').value.trim(); if (q) window.open(`https://github.com/${q}`, '_blank', 'noopener'); });
-      $('#gh-copy-file-btn').addEventListener('click', () => copyText(state.gh.currentFileText, 'file copied'));
-      $('#gh-to-notes-btn').addEventListener('click', () => {
-        if (!state.gh.currentFileText) return toast('open a file first');
-        $('#notes-editor').value += `\n\n// ${state.gh.owner}/${state.gh.repo}:${state.gh.currentFileName}\n${state.gh.currentFileText}\n`;
-        syncNotesUI(); saveNotes(); setWorkspace('notes'); toast('sent to notes');
-      });
+      nEl.addEventListener('input', () => syncNotes(nEl)); mnEl.addEventListener('input', () => syncNotes(mnEl));
+      nEl.addEventListener('scroll', () => nGut.scrollTop = nEl.scrollTop); mnEl.addEventListener('scroll', () => mnGut.scrollTop = mnEl.scrollTop);
+      nEl.addEventListener('click', () => syncNotes(nEl)); nEl.addEventListener('keyup', () => syncNotes(nEl));
+      $('#mini-notes-copy').addEventListener('click', () => copyText(nEl.value, 'notes copied'));
+      $('#notes-copy-btn').addEventListener('click', () => copyText(nEl.value, 'notes copied'));
+      $('#notes-new-btn').addEventListener('click', () => { if (!nEl.value || confirm('Clear notes?')) { nEl.value=''; syncNotes(nEl); toast('cleared'); } });
+      $('#notes-export-btn').addEventListener('click', () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([nEl.value],{type:'text/markdown'})); a.download='tojime-log.md'; a.click(); });
+      syncNotes(nEl);
 
-      // Audio Synth + Local File + Cava/Mirror
+      // Audio Synth (SUZUME Dm 78 BPM) + Cava Visualizer
       const TRACKS = [
-        { title:'01. suzume — sky doorway', artist:'web synth • pentatonic chime • 84 bpm', tempo:84, notes:[293.66,329.63,392.00,440.00,587.33], type:'triangle' },
-        { title:'02. ever-after — tokoyo', artist:'web synth • twilight pad • 70 bpm', tempo:70, notes:[220.00,261.63,329.63,440.00,523.25], type:'sine' },
-        { title:'03. kyushu morning train', artist:'web synth • coastal arp • 102 bpm', tempo:102, notes:[261.63,293.66,392.00,440.00,523.25], type:'triangle' }
+        { title:'SUZUME', artist:'Dm • 78 bpm • OST synth arrangement', tempo:78, suzumeSeq:true,
+          lead:[440,349.23,392,440,587.33,440,392,349.23,349.23,293.66,349.23,392,440,392,349.23,329.63,440,523.25,587.33,523.25,440,392,349.23,392,329.63,392,440,392,329.63,293.66,277.18,329.63],
+          chords:[[73.42,146.83,220,349.23],[58.27,116.54,174.61,293.66],[87.31,174.61,261.63,440],[65.41,130.81,196,329.63]] },
+        { title:'02. sky doorway', artist:'web synth • pentatonic • 84 bpm', tempo:84, notes:[293.66,329.63,392,440,587.33], type:'triangle' },
+        { title:'03. ever-after — tokoyo', artist:'web synth • twilight pad • 70 bpm', tempo:70, notes:[220,261.63,329.63,440,523.25], type:'sine' }
       ];
       const audioEngine = (() => {
-        let ctx=null, gain=null, analyser=null, timer=null, step=0, playing=false, muted=false, vol=.65, idx=0, viz='bars', url=null, name='', el=null, src=null;
+        let ctx=null, gain=null, echo=null, analyser=null, timer=null, step=0, playing=false, muted=false, vol=.65, idx=0, viz='bars', url=null, name='', el=null, src=null;
         const ensure = () => {
-          if (!ctx) { ctx = new (window.AudioContext||window.webkitAudioContext)(); gain = ctx.createGain(); gain.gain.value = muted?0:vol; analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = .82; gain.connect(analyser); analyser.connect(ctx.destination); }
+          if (!ctx) {
+            ctx = new (window.AudioContext||window.webkitAudioContext)(); gain = ctx.createGain(); gain.gain.value = muted?0:vol;
+            analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = .82;
+            const dly = ctx.createDelay(1), fb = ctx.createGain(), lp = ctx.createBiquadFilter();
+            dly.delayTime.value = .38; fb.gain.value = .28; lp.type='lowpass'; lp.frequency.value = 1700;
+            echo = ctx.createGain(); echo.gain.value = .32; echo.connect(dly); dly.connect(lp); lp.connect(fb); fb.connect(dly); lp.connect(gain);
+            gain.connect(analyser); analyser.connect(ctx.destination);
+          }
           if (ctx.state === 'suspended') ctx.resume();
+        };
+        const tone = (f, t, dur, amp, lp, rev, now=ctx.currentTime) => {
+          const o=ctx.createOscillator(), fl=ctx.createBiquadFilter(), g=ctx.createGain();
+          o.type=t; o.frequency.setValueAtTime(f,now); fl.type='lowpass'; fl.frequency.setValueAtTime(lp,now);
+          g.gain.setValueAtTime(.001,now); g.gain.exponentialRampToValueAtTime(amp,now+.035); g.gain.exponentialRampToValueAtTime(.001,now+dur);
+          o.connect(fl); fl.connect(g); g.connect(gain); if (rev) g.connect(echo); o.start(now); o.stop(now+dur+.04);
         };
         const tick = () => {
           if (!ctx || !playing || url) return;
-          const tr = TRACKS[idx], now = ctx.currentTime, pat = [0,2,4,2,1,3,4,1], freq = tr.notes[pat[step % pat.length]];
-          const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-          o.type = tr.type; o.frequency.setValueAtTime(freq, now); f.type = 'lowpass'; f.frequency.setValueAtTime(1650, now);
-          g.gain.setValueAtTime(.001, now); g.gain.exponentialRampToValueAtTime(.16, now+.03); g.gain.exponentialRampToValueAtTime(.001, now+.65);
-          o.connect(f); f.connect(g); g.connect(gain); o.start(now); o.stop(now+.68);
-          if (step % 4 === 0) {
-            const s = ctx.createOscillator(), sg = ctx.createGain(); s.type='sine'; s.frequency.setValueAtTime(tr.notes[0]/2, now);
-            sg.gain.setValueAtTime(.001, now); sg.gain.exponentialRampToValueAtTime(.22, now+.02); sg.gain.exponentialRampToValueAtTime(.001, now+.55);
-            s.connect(sg); sg.connect(gain); s.start(now); s.stop(now+.58);
+          const tr = TRACKS[idx], now = ctx.currentTime;
+          if (tr.suzumeSeq) {
+            const s = step % 32, f = tr.lead[s];
+            tone(f, 'sine', .78, .16, 1500, true, now); tone(f*2, 'triangle', .32, .03, 2200, true, now);
+            if (s % 8 === 0) tr.chords[Math.floor(s/8)].forEach((cf, ci) => tone(cf, ci===0?'sine':'triangle', 2.4, ci===0?.2:.045, 720, false, now));
+            if (s % 4 === 0) tone(tr.chords[Math.floor(s/8)][0], 'sine', .45, .14, 320, false, now);
+          } else {
+            const pat=[0,2,4,2,1,3,4,1]; tone(tr.notes[pat[step%pat.length]], tr.type, .65, .16, 1650, true, now);
+            if (step%4===0) tone(tr.notes[0]/2, 'sine', .55, .22, 420, false, now);
           }
           step++;
         };
@@ -657,7 +763,7 @@
           $('#play-pause-btn').textContent = playing ? '❚❚' : '▶'; $('#bar-audio-dot').classList.toggle('live', playing);
           $('#track-title').textContent = url ? name : TRACKS[idx].title;
           $('#track-artist').textContent = url ? 'local audio file' : TRACKS[idx].artist;
-          $('#bar-audio-label').textContent = url ? `${playing?'▶':'❚❚'} ${name}` : (playing ? `▶ ${TRACKS[idx].title}` : `audio: ${TRACKS[idx].title} (idle)`);
+          $('#bar-audio-label').textContent = url ? `${playing?'▶':'❚❚'} ${name}` : (playing ? `▶ ${TRACKS[idx].title}` : `synth: ${TRACKS[idx].title} (idle)`);
           $$('.track-pick').forEach((b, i) => b.classList.toggle('active', !url && i === idx));
         };
         const loop = () => { clearInterval(timer); tick(); timer = setInterval(tick, (60/TRACKS[idx].tempo/2)*1000); };
@@ -667,38 +773,27 @@
             TRACKS.forEach((tr, i) => {
               const b = document.createElement('button'); b.className = 'tree-item track-pick';
               b.innerHTML = `<span>${tr.title}</span><span class="tree-tag">${tr.tempo}bpm</span>`;
-              b.addEventListener('click', () => { url = null; if (el) el.pause(); idx = i; this.play(); });
+              b.addEventListener('click', () => { url=null; if (el) el.pause(); idx=i; step=0; this.play(); });
               l.appendChild(b);
             }); ui();
           },
-          playDoorChime(locked) {
-            ensure(); const now = ctx.currentTime;
-            (locked ? [587.33,440] : [440,587.33,880]).forEach((f, i) => {
-              const o = ctx.createOscillator(), g = ctx.createGain(); o.type='sine'; o.frequency.setValueAtTime(f, now+i*.06);
-              g.gain.setValueAtTime(.001, now+i*.06); g.gain.exponentialRampToValueAtTime(.11, now+i*.06+.015); g.gain.exponentialRampToValueAtTime(.001, now+i*.06+.35);
-              o.connect(g); g.connect(gain); o.start(now+i*.06); o.stop(now+i*.06+.38);
-            });
-          },
-          play() { ensure(); playing = true; url && el ? el.play() : loop(); ui(); },
-          pause() { playing = false; clearInterval(timer); if (el) el.pause(); ui(); },
+          playDoorChime(locked) { ensure(); const n=ctx.currentTime; (locked?[587.33,440]:[440,587.33,880]).forEach((f,i)=>tone(f,'sine',.35,.11,2400,true,n+i*.06)); },
+          play() { ensure(); playing=true; url&&el?el.play():loop(); ui(); },
+          pause() { playing=false; clearInterval(timer); if(el)el.pause(); ui(); },
           toggle() { playing ? this.pause() : this.play(); },
-          next() { url=null; if (el) el.pause(); idx=(idx+1)%TRACKS.length; if (playing) loop(); ui(); },
-          prev() { url=null; if (el) el.pause(); idx=(idx-1+TRACKS.length)%TRACKS.length; if (playing) loop(); ui(); },
-          setVolume(v) { vol=v; if (gain && ctx) gain.gain.setTargetAtTime(muted?0:vol, ctx.currentTime, .02); $('#vol-pct').textContent=`${Math.round(v*100)}%`; },
-          toggleMute() { muted=!muted; this.setVolume(vol); $('#mute-btn').textContent = muted?'[muted]':'[vol]'; },
+          next() { url=null; if(el)el.pause(); idx=(idx+1)%TRACKS.length; step=0; if(playing)loop(); ui(); },
+          prev() { url=null; if(el)el.pause(); idx=(idx-1+TRACKS.length)%TRACKS.length; step=0; if(playing)loop(); ui(); },
+          setVolume(v) { vol=v; if(gain&&ctx)gain.gain.setTargetAtTime(muted?0:vol,ctx.currentTime,.02); $('#vol-pct').textContent=`${Math.round(v*100)}%`; },
+          toggleMute() { muted=!muted; this.setVolume(vol); $('#mute-btn').textContent=muted?'[muted]':'[vol]'; },
           loadLocalFile(file) {
-            ensure(); clearInterval(timer); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(file); name = file.name;
-            if (!el) {
-              el = new Audio(); src = ctx.createMediaElementSource(el); src.connect(gain);
-              el.addEventListener('timeupdate', () => { if (!el.duration) return; $('#audio-seek').value=(el.currentTime/el.duration)*100; $('#audio-time-cur').textContent=fmtT(el.currentTime); $('#audio-time-dur').textContent=fmtT(el.duration); });
-              el.addEventListener('ended', () => { playing=false; ui(); });
-            }
-            el.src = url; this.play();
+            ensure(); clearInterval(timer); if (url) URL.revokeObjectURL(url); url=URL.createObjectURL(file); name=file.name;
+            if (!el) { el=new Audio(); src=ctx.createMediaElementSource(el); src.connect(gain); el.addEventListener('timeupdate',()=>{if(!el.duration)return;$('#audio-seek').value=(el.currentTime/el.duration)*100;$('#audio-time-cur').textContent=fmtT(el.currentTime);$('#audio-time-dur').textContent=fmtT(el.duration);}); el.addEventListener('ended',()=>{playing=false;ui();}); }
+            el.src=url; this.play(); toast(`loaded ${file.name}`);
           },
-          seek(p) { if (el && el.duration) el.currentTime = (p/100)*el.duration; },
-          toggleVizMode() { viz = viz==='bars'?'mirror':'bars'; $('#viz-mode-label').textContent = viz==='bars'?'cava bars':'symmetric wave'; },
-          getVizData(a) { if (!analyser || !playing) return false; analyser.getByteFrequencyData(a); return true; },
-          getVizMode: () => viz, isPlaying: () => playing
+          seek(p) { if(el&&el.duration)el.currentTime=(p/100)*el.duration; },
+          toggleVizMode() { viz=viz==='bars'?'mirror':'bars'; $('#viz-mode-label').textContent=viz==='bars'?'cava bars':'symmetric wave'; },
+          getVizData(a) { if(!analyser||!playing)return false; analyser.getByteFrequencyData(a); return true; },
+          getVizMode: () => viz
         };
       })();
       const fmtT = s => `${Math.floor(s/60)}:${Math.floor(s%60).toString().padStart(2,'0')}`;
@@ -712,342 +807,295 @@
       $('#audio-seek').addEventListener('input', e => audioEngine.seek(parseFloat(e.target.value)));
       $('#viz-toggle-btn').addEventListener('click', () => audioEngine.toggleVizMode());
       $('#audio-file-input').addEventListener('change', e => e.target.files?.[0] && audioEngine.loadLocalFile(e.target.files[0]));
+      const av = $('#view-audio');
+      av.addEventListener('dragover', e => { e.preventDefault(); av.classList.add('drop-over'); });
+      av.addEventListener('dragleave', () => av.classList.remove('drop-over'));
+      av.addEventListener('drop', e => { e.preventDefault(); av.classList.remove('drop-over'); const f=e.dataTransfer?.files?.[0]; if(f&&f.type.startsWith('audio/')) audioEngine.loadLocalFile(f); });
 
-      const vizC = $('#viz-canvas'), vizX = vizC.getContext('2d'), covC = $('#cover-canvas'), covX = covC.getContext('2d'), fBuf = new Uint8Array(128);
-      function resizeAudioCanvases() { [vizC, covC].forEach(c => { const r = c.parentElement.getBoundingClientRect(); if (r.width >= 10) { c.width = Math.floor(r.width*devicePixelRatio); c.height = Math.floor(r.height*devicePixelRatio); } }); }
-      function drawAudio(t) {
+      const vizC = $('#viz-canvas'), vizX = vizC.getContext('2d'), fBuf = new Uint8Array(128);
+      function resizeViz() { const r = vizC.parentElement.getBoundingClientRect(); if (r.width >= 10) { vizC.width = Math.floor(r.width*devicePixelRatio); vizC.height = Math.floor(r.height*devicePixelRatio); } }
+      function drawViz(t) {
         if (state.ws === 'audio') {
-          if (!vizC.width) resizeAudioCanvases();
+          if (!vizC.width) resizeViz();
           const w = vizC.width, h = vizC.height, live = audioEngine.getVizData(fBuf), n = 48;
           vizX.clearRect(0, 0, w, h);
           if (audioEngine.getVizMode() === 'bars') {
-            const g = Math.max(3, Math.floor(w*.008)), bw = (w - g*(n+1))/n;
-            for (let i = 0; i < n; i++) {
-              const v = live ? fBuf[Math.floor(i*1.3)]/255 : (Math.sin(t*.002+i*.35)*.08+.1)*.45, bh = Math.max(4, v*h*.82);
-              vizX.fillStyle = v > .72 ? '#f07167' : '#93c5fd'; vizX.fillRect(g+i*(bw+g), h-bh, bw, bh);
-            }
+            const g = Math.max(3, Math.floor(w*.008)), bw = (w-g*(n+1))/n;
+            for (let i=0;i<n;i++) { const v=live?fBuf[Math.floor(i*1.3)]/255:(Math.sin(t*.002+i*.35)*.08+.1)*.45, bh=Math.max(4,v*h*.82); vizX.fillStyle=v>.72?'#f07167':'#93c5fd'; vizX.fillRect(g+i*(bw+g),h-bh,bw,bh); }
           } else {
-            const cx = w/2, rg = 3*devicePixelRatio, rh = Math.max(2, (h*.82)/n - rg), top = (h - n*(rh+rg))/2;
-            for (let i = 0; i < n; i++) {
-              const d = Math.abs(i-n/2)/(n/2), env = Math.max(.08, 1-d*.9), v = live ? (fBuf[Math.floor((1-d)*40)]/255)*env : (.14+.06*Math.sin(t*.003+i*.4))*env, hw = Math.max(4, v*(w*.42));
-              vizX.fillStyle = live ? '#f4b476' : '#64748b'; vizX.fillRect(cx-hw, top+i*(rh+rg), hw*2, rh);
-            }
+            const cx=w/2, rg=3*devicePixelRatio, rh=Math.max(2,(h*.82)/n-rg), top=(h-n*(rh+rg))/2;
+            for (let i=0;i<n;i++) { const d=Math.abs(i-n/2)/(n/2), env=Math.max(.08,1-d*.9), v=live?(fBuf[Math.floor((1-d)*40)]/255)*env:(.14+.06*Math.sin(t*.003+i*.4))*env, hw=Math.max(4,v*(w*.42)); vizX.fillStyle=live?'#f4b476':'#64748b'; vizX.fillRect(cx-hw,top+i*(rh+rg),hw*2,rh); }
           }
-          const cw = covC.width/devicePixelRatio, ch = covC.height/devicePixelRatio;
-          if (cw > 20 && ch > 20) {
-            covX.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); covX.clearRect(0,0,cw,ch);
-            const cols = Math.floor(cw/6), rows = Math.floor(ch/10), spin = audioEngine.isPlaying() ? t*.0022 : .4, bass = live ? fBuf[2]/255 : .18, ramp = ' .,:;+=*#%@';
-            covX.font = `9px ${getComputedStyle(document.body).fontFamily}`; covX.textBaseline = 'top';
-            for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-              const dx = (x-cols/2)*.6, dy = y-rows/2, r = Math.hypot(dx, dy), mr = Math.min(cols*.6, rows)*.43;
-              if (r > mr) continue;
-              if (r < mr*.14) { covX.fillStyle='#f07167'; covX.fillText('o', x*6, y*10); continue; }
-              const gleam = Math.pow(Math.abs(Math.cos((Math.atan2(dy,dx)+spin)*2)), 3)*.65;
-              const chG = ramp[Math.floor(Math.min(1, (Math.sin(r*2.2-bass*3)*.5+.5)*.45 + gleam*.65 + bass*.25)*(ramp.length-1))];
-              if (chG !== ' ') { covX.fillStyle = gleam>.4 ? '#fde68a' : '#7ea8d8'; covX.fillText(chG, x*6, y*10); }
+        }
+        requestAnimationFrame(drawViz);
+      }
+      requestAnimationFrame(drawViz);
+
+      /* =====================================================================
+       * 200x125 PIXEL ART STUDIO
+       * =================================================================== */
+      const PW = 200, PH = 125;
+      const offC = document.createElement('canvas'); offC.width = PW; offC.height = PH;
+      const offX = offC.getContext('2d');
+      const imgData = offX.createImageData(PW, PH), px = imgData.data;
+      const miniPC = $('#mini-pixel-canvas'), studPC = $('#studio-pixel-canvas');
+      [miniPC, studPC].forEach(c => { c.width = PW; c.height = PH; });
+
+      const setPx = (x, y, r, g, b) => { const i=(y*PW+x)*4; px[i]=r; px[i+1]=g; px[i+2]=b; px[i+3]=255; };
+      const pickRamp = (val, x, y, pal) => pal[Math.floor(Math.max(0, Math.min(.999, val + B4[(x&3)+((y&3)<<2)]*.18)) * pal.length)];
+
+      const mtnH = new Int16Array(PW), treeH = new Int16Array(PW), hillH = new Int16Array(PW), cityH = new Int16Array(PW);
+      for (let x = 0; x < PW; x++) {
+        const nx = x / PW;
+        const r1 = fbm(nx*4.2+1.7, 2.3, 4), r2 = Math.abs(fbm(nx*9+7.1, 5.1, 3)-.5)*2;
+        mtnH[x] = 84 - Math.floor((Math.pow(r1,1.35)*.38 + (1-r2)*.14 - Math.exp(-Math.pow((nx-.38)*5.2,2))*.12)*PH*1.05);
+        treeH[x] = 84 - Math.floor(hash2(x,19)*4 + (x%4===0?2:0));
+        hillH[x] = 84 - Math.floor(fbm(nx*2.6+4.2, 1.5, 3)*14);
+        cityH[x] = 95 - Math.floor((.24 + hash2(Math.floor(nx*18), 42)*.48)*PH*.65);
+      }
+
+      const PAL_AUR = [[14,34,62],[24,132,126],[52,218,154],[130,248,214],[170,138,248]];
+
+      function renderPixelScene(t) {
+        const sc = state.scene;
+        const dusk = state.pixSkyMode === 'dusk' || (state.pixSkyMode === 'auto' && state.theme === 'tokoyo');
+
+        if (sc === 'doorway') {
+          const dCx = 112, dHW = 14, dTop = 36, dBot = 84;
+          const getSky = (x, y) => {
+            const nx = x/PW, ny = y/dBot;
+            const cld = sampleSculptedCloud(nx, ny, x, y, t, .012, dusk);
+            if (cld) return cld;
+            if (dusk && ny < .55 && hash2(x*5+3, y*7+9) > .994) return [255,244,214];
+            return skyBandColor(ny, x, y, dusk ? DUSK_BANDS : DAY_BANDS);
+          };
+
+          for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) {
+            let rgb;
+            if (y >= dTop && y <= dBot && Math.abs(x - dCx) <= dHW) {
+              if (y <= dTop+1 || Math.abs(x - dCx) >= dHW-1) rgb = [250,246,236];
+              else if (state.doorLocked) {
+                const kx = dCx + dHW - 4, ky = 62;
+                if (Math.hypot(x-kx, y-ky) <= 1.6) rgb = [220,58,48];
+                else if (x===dCx || y===58) rgb = [190,185,176];
+                else rgb = [234,228,214];
+              } else {
+                const leafX = dCx - dHW + 10;
+                if (x < leafX) rgb = (y===42||y===62) ? [208,202,190] : [242,236,224];
+                else if (x === leafX) rgb = [148,144,138];
+                else {
+                  const pn = (y - dTop) / (dBot - dTop);
+                  if (pn > .76 || (hash2(x, y+Math.floor(t*7)) > .94 && pn > .3)) rgb = [255,244,176];
+                  else if (pn > .45) rgb = skyBandColor((pn-.45)*3, x, y, [[200,66,94],[244,148,98],[255,232,148]]);
+                  else rgb = [36,30,86];
+                }
+              }
+            } else if (y <= dBot) {
+              rgb = y >= hillH[x] ? (dusk ? [34,26,56] : [38,78,94]) : getSky(x, y);
+            } else {
+              const dist = y - dBot, rx = Math.max(0, Math.min(PW-1, Math.round(x + Math.sin(dist*.45 - t*2.8 + x*.06)*2.1))), my = dBot - dist;
+              if (my >= dTop && my <= dBot && Math.abs(rx - dCx) <= dHW) {
+                if (!state.doorLocked && Math.abs(rx-dCx) < dHW-2 && dist < 34) {
+                  const fade = 1 - dist/34;
+                  rgb = hash2(x, y + Math.floor(t*8)) > .3 ? [Math.round(140+115*fade), Math.round(110+125*fade), Math.round(90+70*fade)] : [60,98,148];
+                } else rgb = [180,192,208];
+              } else if (my >= 0 && my < hillH[rx]) {
+                const s = getSky(rx, my);
+                rgb = [Math.round(s[0]*(dusk?.65:.74)), Math.round(s[1]*(dusk?.55:.82)), Math.round(s[2]*(dusk?.75:.92))];
+              } else rgb = dusk ? [28,22,48] : [26,68,110];
+              if (dist % 4 === 0 && Math.sin(x*.2 + t*2 + dist) > .87) rgb = [255,250,230];
+            }
+            setPx(x, y, rgb[0], rgb[1], rgb[2]);
+          }
+        } else if (sc === 'aurora') {
+          const cabX = 152, cabY = 81;
+          const getAurSky = (x, y) => {
+            const nx = x/PW, ny = y/84;
+            const c1 = .24 + .12*Math.sin(nx*5.4+t*.45) + (fbm(nx*3.4-t*.18, ny*2.2, 3)-.5)*.16;
+            const b1 = Math.exp(-Math.abs(ny-c1)*13) * (.55 + .65*vnoise(nx*12-t*.6, ny*6));
+            const c2 = .38 + .09*Math.cos(nx*4.1-t*.3) + (fbm(nx*4.1+t*.14, ny*2.8, 3)-.5)*.14;
+            const b2 = Math.exp(-Math.abs(ny-c2)*16) * (.45 + .55*vnoise(nx*15+t*.5, ny*8));
+            const a = Math.min(1, b1*.95 + b2*.75);
+            if (a > .16) return pickRamp(a, x, y, PAL_AUR);
+            if (hash2(x*3+7, y*5+11) > .991) return [226,232,240];
+            return skyBandColor(ny, x, y, [[8,14,32],[12,24,48],[18,36,68]]);
+          };
+          for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) {
+            let rgb;
+            if (Math.abs(x-cabX)<=5 && y>=cabY-2 && y<=84) {
+              if (y<cabY && Math.abs(x-cabX)<=84-y+3) rgb = [88,96,112];
+              else if (y===cabY+1 && (x===cabX-2||x===cabX+2)) rgb = [252,196,64];
+              else rgb = [54,48,46];
+            } else if (y < mtnH[x]) rgb = getAurSky(x, y);
+            else if (y < treeH[x]) {
+              const slope = x>0 ? mtnH[x]-mtnH[x-1] : 0, snow = (y - mtnH[x]) < 4 ? .35 : 0;
+              rgb = pickRamp(Math.max(.1, Math.min(.95, .28 + (slope<0?.3:-.16) + snow + fbm(x*.12,y*.12,2)*.25)), x, y, [[20,30,48],[44,58,82],[96,116,142],[216,226,238]]);
+            } else if (y <= 84) rgb = [16,28,36];
+            else {
+              const d = y-84, rx = Math.max(0,Math.min(PW-1,Math.round(x+Math.sin(d*.45-t*2.4+x*.08)*1.8))), my = 84-d;
+              if (Math.abs(rx-cabX)<=3 && d<26 && hash2(x,y+Math.floor(t*6))>.35) rgb = [245,168,48];
+              else if (my>=0 && my<mtnH[rx]) { const s=getAurSky(rx,my); rgb=[Math.round(s[0]*.72),Math.round(s[1]*.78),Math.round(s[2]*.84)]; }
+              else rgb = [12,22,40];
+            }
+            setPx(x, y, rgb[0], rgb[1], rgb[2]);
+          }
+        } else if (sc === 'rain') {
+          const stY = 96, neonX = 48;
+          for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) {
+            const sy = cityH[x], rf = ((y*.8 - x*.4 - t*22 + hash2(x,1)*16)%12+12)%12;
+            let rgb = skyBandColor(y/stY, x, y, [[10,12,26],[18,22,44],[30,28,58]]);
+            if (Math.abs(x-neonX)<=2 && y>sy+5 && y<stY-5) rgb = ((y+Math.floor(t*4))%5===0) ? [255,150,210] : [236,72,153];
+            else if (y >= sy && y < stY) {
+              if (x%6>=2 && x%6<=3 && y%5>=2 && y%5<=3 && hash2(Math.floor(x/6),Math.floor(y/5))>.58) rgb = hash2(x,y)>.72 ? [56,189,248] : [252,211,77];
+              else rgb = [22,26,42];
+            } else if (y >= stY) {
+              const pd = vnoise(x*.08, y*.14 - t*1.5);
+              if (Math.abs(x-neonX)<=4 && hash2(x,y+Math.floor(t*8))>.4) rgb = [236,72,153];
+              else rgb = pd > .58 ? [48,118,168] : [18,22,36];
+            }
+            if (rf < 1.1 && (x%3===0)) rgb = (x%9===0) ? [244,114,182] : [96,185,248];
+            setPx(x, y, rgb[0], rgb[1], rgb[2]);
+          }
+        } else if (sc === 'train') {
+          const seaY = 66, trackY = 90, trainX = Math.floor(((t * 36) % (PW + 140)) - 120);
+          for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) {
+            let rgb;
+            if (y < seaY) {
+              rgb = sampleSculptedCloud(x/PW, y/seaY, x, y, t, .008, false) || skyBandColor(y/seaY, x, y, DAY_BANDS);
+            } else if (y < trackY) {
+              const glint = Math.abs(x - 140) < 28 && hash2(x, y+Math.floor(t*5)) > .72;
+              rgb = glint ? [255,248,210] : skyBandColor((y-seaY)/(trackY-seaY), x, y, [[32,110,178],[46,138,202],[92,174,218]]);
+            } else rgb = y < trackY+4 ? [76,72,68] : skyBandColor((y-trackY)/35, x, y, [[48,92,62],[34,68,48]]);
+
+            if (y >= trackY-13 && y < trackY && x >= trainX && x < trainX+108) {
+              const rx = (x - trainX) % 36;
+              if (rx >= 33) rgb = [30,32,36];
+              else if (y === trackY-13 || y === trackY-1) rgb = [54,58,64];
+              else if (y >= trackY-10 && y <= trackY-7 && rx >= 4 && rx <= 29 && rx % 6 >= 1 && rx % 6 <= 4) rgb = [56,128,184];
+              else if (y === trackY-5) rgb = [194,59,43];
+              else rgb = [244,236,214];
+            }
+            const poleX = Math.floor((x + t*48) % 80);
+            if (poleX < 2 && y > 18 && y < trackY+18) rgb = [38,34,32];
+            if (y === 24 + Math.round(Math.sin((poleX/80)*Math.PI)*7)) rgb = [46,44,48];
+            setPx(x, y, rgb[0], rgb[1], rgb[2]);
+          }
+        } else if (sc === 'torus') {
+          for (let y=0;y<PH;y++) for (let x=0;x<PW;x++) setPx(x, y, 10, 12, 22);
+          const zb = new Float32Array(PW*PH), A = t*.9, B = t*.45;
+          for (let j=0; j<6.283; j+=.035) for (let i=0; i<6.283; i+=.016) {
+            const ct=Math.cos(j),st=Math.sin(j),sp=Math.sin(i),cp=Math.cos(i),cA=Math.cos(A),sA=Math.sin(A),cB=Math.cos(B),sB=Math.sin(B),h2=ct+2.1;
+            const D=1/(sp*h2*sA+st*cA+4.8), t2=sp*h2*cA-st*sA, x=Math.floor(PW/2+68*D*(cp*h2*cB-t2*sB)), y=Math.floor(PH/2+68*D*(cp*h2*sB+t2*cB));
+            if (x>=0 && x<PW && y>=0 && y<PH && D>zb[x+PW*y]) {
+              zb[x+PW*y]=D;
+              const l=Math.max(.05,Math.min(1,(((st*sA-sp*ct*cA)*cB-sp*ct*sA-st*cA-cp*ct*sB)+.35)*.74));
+              const c = pickRamp(l, x, y, [[92,24,32],[194,59,43],[244,148,76],[255,238,162]]);
+              setPx(x, y, c[0], c[1], c[2]);
             }
           }
         }
-        requestAnimationFrame(drawAudio);
-      }
-      requestAnimationFrame(drawAudio);
-
-      // Pure 7-bit Aligned Atmospheric ASCII Engine (ascii.rest grade)
-      const miniC = $('#mini-ascii-canvas'), studC = $('#studio-ascii-canvas');
-      const hash2 = (x, y) => { let n = (x*374761393 + y*668265263)^0x5bf03635; n = Math.imul(n^(n>>>13), 1274126177); return ((n^(n>>>16))>>>0)/4294967295; };
-      const vnoise = (x, y) => { const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,ux=fx*fx*(3-2*fx),uy=fy*fy*(3-2*fy),a=hash2(ix,iy),b=hash2(ix+1,iy),c=hash2(ix,iy+1),d=hash2(ix+1,iy+1); return a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy; };
-      const fbm = (x, y, oct=4) => { let v=0,a=.5,f=1; for (let i=0;i<oct;i++){v+=a*vnoise(x*f,y*f);f*=2.03;a*=.5;} return v; };
-      const B4 = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => v/16 - .5);
-      const RAMP = ' .,:;irsXA253hMHGS#9B&@';
-      const RTORUS = '.,-~:;=!*#$@';
-      const dither = (l, x, y, r = RAMP) => r[Math.floor(Math.max(0, Math.min(.999, l + B4[(x&3)+((y&3)<<2)]*.15)) * r.length)];
-      const lerpHex = (c1, c2, t) => { const k=Math.max(0,Math.min(1,t)); return `rgb(${Math.round(((c1>>16)&255)*(1-k)+((c2>>16)&255)*k)},${Math.round(((c1>>8)&255)*(1-k)+((c2>>8)&255)*k)},${Math.round((c1&255)*(1-k)+(c2&255)*k)})`; };
-
-      const tCache = new Map();
-      function getTerrain(cols, rows) {
-        const k = `${cols}x${rows}`; if (tCache.has(k)) return tCache.get(k);
-        const mtnY=new Float32Array(cols), mtnSlope=new Float32Array(cols), treeY=new Float32Array(cols), skyLine=new Float32Array(cols), coastY=new Float32Array(cols), shoreRow=Math.floor(rows*.66);
-        for (let x = 0; x < cols; x++) {
-          const nx = x/cols, r1 = fbm(nx*4.2+1.7,2.3,4), r2 = Math.abs(fbm(nx*9+7.1,5.1,3)-.5)*2;
-          mtnY[x] = shoreRow - Math.floor((Math.pow(r1,1.35)*.34 + (1-r2)*.12 - Math.exp(-Math.pow((nx-.38)*5.2,2))*.11)*rows*1.12) - 2;
-          mtnSlope[x] = x ? mtnY[x] - mtnY[x-1] : 0;
-          treeY[x] = shoreRow - Math.floor(hash2(x,19)*2.4 + (x%3===0?1.3:0));
-          skyLine[x] = Math.floor(rows*(.76 - (.26 + hash2(Math.floor(nx*20),42)*.42)*.54));
-          coastY[x] = shoreRow - Math.floor(fbm(nx*2.8+4.2,1.5,3)*rows*.14);
-        }
-        const d = { mtnY, mtnSlope, treeY, skyLine, coastY, shoreRow }; tCache.set(k, d); return d;
+        offX.putImageData(imgData, 0, 0);
+        const target = state.ws === 'pixel' ? studPC : miniPC;
+        const tx = target.getContext('2d');
+        tx.imageSmoothingEnabled = false;
+        tx.drawImage(offC, 0, 0);
       }
 
-      function resizeAsciiCanvases() { [miniC, studC].forEach(c => { const r = c.parentElement.getBoundingClientRect(); if (r.width >= 10) { c.width = Math.floor(r.width*devicePixelRatio); c.height = Math.floor(r.height*devicePixelRatio); } }); }
       function setScene(name) {
+        if (!SCENES.includes(name)) return;
         state.scene = name; localStorage.setItem('suzume.scene', name);
-        const m = { doorway:'suzume doorway', aurora:'aurora fjord', rain:'tokyo rain', contour:'topo contour', torus:'solar torus' };
+        const m = { doorway:'suzume doorway', aurora:'aurora fjord', rain:'tokyo rain', train:'kyushu train', torus:'solar torus' };
         $('#mini-scene-name').textContent = m[name] || name;
         $$('.tree-item[data-action^="scene:"]').forEach(b => b.classList.toggle('active', b.dataset.action === `scene:${name}`));
         $$('[data-scene-pick]').forEach(b => b.classList.toggle('primary', b.dataset.scenePick === name));
       }
       $$('[data-scene-pick]').forEach(b => b.addEventListener('click', () => setScene(b.dataset.scenePick)));
-      $('#ascii-speed').addEventListener('input', e => state.asciiSpeed = parseFloat(e.target.value));
-      $('#ascii-play-btn').addEventListener('click', () => { state.asciiPlaying = !state.asciiPlaying; $('#ascii-play-btn').textContent = state.asciiPlaying ? '[pause]' : '[play]'; });
-      $('#ascii-density-btn').addEventListener('click', () => { state.asciiFine = !state.asciiFine; $('#ascii-density-btn').textContent = `[density: ${state.asciiFine?'fine':'med'}]`; });
-      $('#ascii-color-btn').addEventListener('click', () => { state.asciiColor = !state.asciiColor; $('#ascii-color-btn').textContent = `[color: ${state.asciiColor?'on':'off'}]`; });
-      $('#ascii-copy-btn').addEventListener('click', () => copyText(state.lastAsciiFrame, 'ascii copied'));
-      $('#ascii-export-btn').addEventListener('click', () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([state.lastAsciiFrame],{type:'text/plain'})); a.download=`${state.scene}-ascii.txt`; a.click(); });
-
-      // Smooth full-field sky samplers (every pixel has atmospheric depth)
-      function sampleAurora(nx, ny, t, x, y) {
-        const d = t * .22;
-        const c1 = .18 + .10*Math.sin(nx*5.2+t*.45) + (fbm(nx*3.4-d, ny*2.2+d*.3, 3)-.5)*.14;
-        const b1 = Math.exp(-Math.abs(ny-c1)*17) * (.55 + .75*vnoise(nx*14-t*.8, ny*6));
-        const c2 = .29 + .08*Math.cos(nx*4.1-t*.35) + (fbm(nx*4.1+d*.7, ny*2.8-d*.2, 3)-.5)*.12;
-        const b2 = Math.exp(-Math.abs(ny-c2)*21) * (.45 + .65*vnoise(nx*18+t*.6, ny*8));
-        const aur = Math.min(1, b1*.95 + b2*.72);
-        if (aur > .12) {
-          const mix = Math.max(0, Math.min(1, (ny-c1+.08)*5.5));
-          return { ch: dither(.25 + aur*.75, x, y), col: b2 > b1*1.12 ? lerpHex(0x2ee88a, 0x8b5cf6, mix) : lerpHex(0x22d3ee, 0x2ee88a, mix) };
-        }
-        if (hash2(x*3+7, y*5+11) > .985) {
-          const tw = Math.sin(t*2.4+x*.7+y)*.5+.5;
-          return { ch: tw > .7 ? '+' : '*', col: tw > .7 ? '#e2e8f0' : '#64748b' };
-        }
-        return { ch: dither(.08 + (1-ny)*.09, x, y), col: '#132036' };
+      $('#pix-speed').addEventListener('input', e => state.pixSpeed = parseFloat(e.target.value));
+      $('#pix-play-btn').addEventListener('click', () => { state.pixPlaying=!state.pixPlaying; $('#pix-play-btn').textContent=state.pixPlaying?'[pause]':'[play]'; });
+      $('#pix-dusk-btn').addEventListener('click', () => {
+        const order = ['auto','day','dusk'];
+        state.pixSkyMode = order[(order.indexOf(state.pixSkyMode)+1)%3];
+        $('#pix-dusk-btn').textContent = `[sky: ${state.pixSkyMode}]`;
+      });
+      function exportPng() {
+        const exp = document.createElement('canvas'); exp.width = 800; exp.height = 500;
+        const ex = exp.getContext('2d'); ex.imageSmoothingEnabled = false; ex.drawImage(offC, 0, 0, 800, 500);
+        const a = document.createElement('a'); a.href = exp.toDataURL('image/png'); a.download = `${state.scene}-200x125.png`; a.click();
+        toast('exported 800x500 png');
       }
+      $('#mini-png-btn').addEventListener('click', exportPng);
+      $('#pix-export-btn').addEventListener('click', exportPng);
 
-      function sampleSuzumeSky(nx, ny, t, x, y, dusk) {
-        if (dusk) {
-          const n = fbm(nx*3.5 - t*.10, ny*3.8, 4);
-          const hg = Math.pow(Math.max(0, ny/.66), 2.2);
-          const l = n*.45 + hg*.62;
-          if (hash2(x*5+3, y*7+9) > .983 && ny < .42) return { ch: '*', col: '#fef3c7' };
-          return { ch: dither(.10 + l*.78, x, y), col: hg > .58 ? lerpHex(0xd94668, 0xfbbf24, hg) : lerpHex(0x131636, 0x8a2852, l) };
+      // Single synchronized animation loop for both 320x180 pixel sky & 200x125 studio
+      let pT = 0, bgT = 0, lTs = 0, lDr = 0;
+      (function masterLoop(ts) {
+        if (!lTs) lTs = ts;
+        const dt = Math.min(.05, (ts - lTs) / 1000);
+        lTs = ts;
+        bgT += dt;
+        if (state.pixPlaying) pT += dt * state.pixSpeed;
+        if (ts - lDr > 75) {
+          lDr = ts;
+          renderPixelWallpaper(bgT);
+          if (state.ws === 'desktop' || state.ws === 'pixel') renderPixelScene(pT);
         }
-        const n = fbm(nx*3.0 - t*.06, ny*3.4, 4);
-        const cloudEnv = n - Math.abs(ny - .38)*.58;
-        if (cloudEnv > .22) {
-          const sun = Math.max(0, Math.min(1, (cloudEnv - .22)*2.7 - ny*.3));
-          return { ch: dither(.30 + sun*.68, x, y), col: sun > .55 ? '#fffdf7' : sun > .24 ? '#bae6fd' : '#60a5fa' };
-        }
-        return { ch: dither(.10 + ny*.16, x, y), col: lerpHex(0x164488, 0x3b82c4, ny/.66) };
-      }
-
-      function sampleDoorPx(x, y, t, dCx, dHW, dTop, dBot, nx, ny) {
-        if (y === dTop || Math.abs(x - dCx) >= dHW - 1) return { ch: y === dTop ? '=' : '#', col: '#f8fafc' };
-        if (state.doorLocked) {
-          if (x === dCx + dHW - 2 && y === Math.floor((dTop+dBot)*.54)) return { ch: '@', col: '#f07167' };
-          if (y === Math.floor((dTop+dBot)*.44)) return { ch: '-', col: '#94a3b8' };
-          return { ch: (x + y) % 2 ? ':' : '.', col: '#d6d3cb' };
-        }
-        const le = dCx - dHW + Math.floor(dHW * .72);
-        if (x < le) return { ch: ':', col: '#e7e5df' };
-        if (x === le) return { ch: '|', col: '#94a3b8' };
-        const pn = (y - dTop) / Math.max(1, dBot - dTop);
-        const sw = fbm(nx*14, ny*9 - t*.8, 2);
-        return {
-          ch: dither(.42 + pn*.56, x, y),
-          col: pn > .68 ? '#fef08a' : pn > .38 ? '#fb7185' : sw > .48 ? '#a78bfa' : '#312e81'
-        };
-      }
-
-      function renderAscii(canvas, t, cap, showD) {
-        const ctx = canvas.getContext('2d'), cw = canvas.width/devicePixelRatio, ch = canvas.height/devicePixelRatio;
-        if (cw < 20 || ch < 20) return;
-        ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); ctx.clearRect(0,0,cw,ch);
-        const cellW = state.asciiFine ? 5.8 : 7.6, cellH = state.asciiFine ? 9.6 : 12.5;
-        const cols = Math.floor(cw / cellW), rows = Math.floor(ch / cellH);
-        if (showD) $('#ascii-dims').textContent = `${cols}x${rows}`;
-        ctx.font = `${state.asciiFine ? 9 : 11.5}px ${getComputedStyle(document.body).fontFamily}`;
-        ctx.textBaseline = 'top';
-
-        const scene = state.scene, colOn = state.asciiColor, terr = getTerrain(cols, rows), dusk = state.theme === 'tokoyo';
-        const dCx = Math.floor(cols * .54), dHW = Math.max(5, Math.floor(cols * .065));
-        const dTop = Math.max(3, Math.floor(terr.shoreRow - rows * .44)), dBot = terr.shoreRow;
-        const cabX = Math.floor(cols * .77), cabY = terr.shoreRow - 2;
-        let out = cap ? [] : null, lastC = '', tChars = null, tLum = null;
-
-        if (scene === 'torus') {
-          tChars = new Array(cols*rows).fill(' '); tLum = new Float32Array(cols*rows); const zb = new Float32Array(cols*rows);
-          const A = t*.85, B = t*.42, asp = cellW/cellH, sx = Math.min(cols*asp,rows)*.44/asp, sy = Math.min(cols*asp,rows)*.44;
-          for (let j=0; j<6.283; j+=.05) for (let i=0; i<6.283; i+=.02) {
-            const ct=Math.cos(j),st=Math.sin(j),sp=Math.sin(i),cp=Math.cos(i),cA=Math.cos(A),sA=Math.sin(A),cB=Math.cos(B),sB=Math.sin(B),h2=ct+2.15;
-            const D=1/(sp*h2*sA+st*cA+5.2), t2=sp*h2*cA-st*sA, x=Math.floor(cols/2+sx*D*(cp*h2*cB-t2*sB)*1.45), y=Math.floor(rows/2+sy*D*(cp*h2*sB+t2*cB)*1.45);
-            if (x>=0 && x<cols && y>=0 && y<rows && D>zb[x+cols*y]) {
-              const o=x+cols*y; zb[o]=D; const l=Math.max(.05,Math.min(1,(((st*sA-sp*ct*cA)*cB-sp*ct*sA-st*cA-cp*ct*sB)+.3)*.72));
-              tLum[o]=l; tChars[o]=RTORUS[Math.floor(l*(RTORUS.length-1))];
-            }
-          }
-        }
-
-        for (let y = 0; y < rows; y++) {
-          let rowS = ''; const ny = y / rows;
-          for (let x = 0; x < cols; x++) {
-            const nx = x / cols; let glyph = ' ', col = '#d4d4d8';
-
-            if (scene === 'doorway') {
-              const sh = terr.shoreRow;
-              if (y >= dTop && y <= sh && Math.abs(x - dCx) <= dHW) {
-                const dp = sampleDoorPx(x, y, t, dCx, dHW, dTop, dBot, nx, ny);
-                glyph = dp.ch; col = dp.col;
-              } else if (y <= sh) {
-                if (y >= terr.coastY[x]) {
-                  const l = .22 + fbm(nx*14, ny*14, 2)*.28;
-                  glyph = dither(l, x, y); col = dusk ? '#251c3d' : '#24495c';
-                } else {
-                  const p = sampleSuzumeSky(nx, ny, t, x, y, dusk);
-                  glyph = p.ch; col = p.col;
-                }
-              } else {
-                const d = y - sh, rx = Math.max(0, Math.min(cols-1, Math.round(x + Math.sin(d*.8 - t*2.4 + nx*12)*1.5)));
-                const my = sh - d;
-                if (my >= dTop && my <= sh && Math.abs(rx - dCx) <= dHW) {
-                  const dp = sampleDoorPx(rx, my, t, dCx, dHW, dTop, dBot, rx/cols, my/rows);
-                  glyph = d % 2 ? dp.ch : '~';
-                  col = !state.doorLocked && dp.col === '#fef08a' ? '#f59e0b' : dp.col;
-                } else if (my >= 0 && my < terr.coastY[rx]) {
-                  const p = sampleSuzumeSky(rx/cols, my/rows, t, rx, my, dusk);
-                  glyph = (Math.sin(nx*18 + t*1.6 + d*.6) > .55) ? '~' : p.ch;
-                  col = dusk ? '#431a3d' : '#1e4e7a';
-                } else {
-                  glyph = d % 2 ? '.' : '-'; col = dusk ? '#1c1530' : '#173654';
-                }
-              }
-            } else if (scene === 'aurora') {
-              const sh = terr.shoreRow;
-              if (Math.abs(x-cabX)<=3 && y>=cabY-1 && y<=sh) {
-                glyph = y===cabY-1 ? (Math.abs(x-cabX)<=2?'^':' ') : (y===cabY&&(x===cabX-1||x===cabX+1)?'#':'=');
-                col = (y===cabY&&(x===cabX-1||x===cabX+1)) ? '#fbbf24' : '#475569';
-              } else if (y < terr.mtnY[x]) {
-                const p = sampleAurora(nx, ny, t, x, y); glyph = p.ch; col = p.col;
-              } else if (y < terr.treeY[x]) {
-                const depth = (y - terr.mtnY[x]) / Math.max(1, sh - terr.mtnY[x]);
-                const lum = Math.max(.12, Math.min(.95, .24 + (terr.mtnSlope[x]<0?.30:-.14) + (depth<.20?.32:0) + fbm(nx*18,ny*18,2)*.32));
-                glyph = dither(lum, x, y); col = lum>.66 ? '#e2e8f0' : lum>.38 ? '#64748b' : '#283447';
-              } else if (y <= sh) {
-                glyph = (x + y) % 2 ? '^' : '#'; col = '#1b2838';
-              } else {
-                const d = y - sh, rx = Math.max(0, Math.min(cols-1, Math.round(x + Math.sin(d*.75 - t*2.5 + nx*12)*1.4))), my = sh - d;
-                if (Math.abs(rx-cabX)<=2 && d<rows*.25 && hash2(x, Math.floor(y+t*5))>.38) {
-                  glyph = d%2 ? '~' : '-'; col = '#f59e0b';
-                } else if (my >= 0 && my < terr.mtnY[rx]) {
-                  const p = sampleAurora(rx/cols, my/rows, t, rx, my);
-                  glyph = (d%2 && p.ch !== '.') ? '~' : p.ch;
-                  col = p.col === '#132036' ? '#0f1b2d' : p.col;
-                } else {
-                  glyph = Math.sin(nx*16 + t*1.7 + d*.5) > .4 ? '~' : '.'; col = '#172538';
-                }
-              }
-            } else if (scene === 'rain') {
-              const sy = terr.skyLine[x], stY = Math.floor(rows*.78), nc = Math.floor(cols*.25);
-              const rf = ((y*.7 - x*.35 - t*14 + hash2(x,1)*12)%9+9)%9;
-              if (Math.abs(x-nc)<=1 && y>sy+3 && y<stY-3) {
-                glyph = (y%2) ? '#' : '@'; col = ((y+Math.floor(t*2))%4===0) ? '#f472b6' : '#fb7185';
-              } else if (y >= sy && y < stY) {
-                if (x%4===1 && y%3===1 && hash2(Math.floor(x/4),Math.floor(y/3))>.6) { glyph = '+'; col = hash2(x,y)>.72 ? '#38bdf8' : '#fcd34d'; }
-                else { glyph = rf < .7 ? '/' : ':'; col = rf < .7 ? '#475569' : '#161e2e'; }
-              } else if (y >= stY) {
-                const pd = vnoise(nx*16, ny*12 - t*1.5);
-                if (Math.abs(x-nc)<=3 && hash2(x, Math.floor(y+t*6))>.45) { glyph='~'; col='#f472b6'; }
-                else { glyph = pd>.56 ? '=' : rf<.6 ? '/' : '.'; col = pd>.68 ? '#38bdf8' : '#273244'; }
-              } else {
-                glyph = rf < .85 ? '/' : '.'; col = rf < .85 ? (x%9===0?'#f472b6':'#38bdf8') : '#151c2c';
-              }
-            } else if (scene === 'contour') {
-              const hv = fbm(nx*3.8+t*.14, ny*3.8-t*.1, 4), sc = hv*9, fr = Math.abs((sc%1)-.5);
-              if (fr < .085) { const b=Math.floor(sc); glyph=fr<.03?'#':fr<.06?'=':'-'; col=b>=6?'#f1fa8c':b>=4?'#50fa7b':b>=2?'#38bdf8':'#64748b'; }
-              else { glyph = '.'; col = '#111827'; }
-            } else if (scene === 'torus') {
-              const o = x + cols*y; glyph = tChars[o];
-              if (glyph !== ' ') { const l=tLum[o]; col=l>.78?'#fef08a':l>.52?'#fb923c':l>.28?'#dc2626':'#7f1d1d'; }
-              else if ((x*7+y*13)%31 === 0) { glyph = '.'; col = '#1a1f2e'; }
-            }
-
-            if (cap) rowS += glyph;
-            if (glyph !== ' ') { const fc = colOn ? col : '#d4d4d8'; if (fc !== lastC) { ctx.fillStyle = fc; lastC = fc; } ctx.fillText(glyph, x*cellW, y*cellH); }
-          }
-          if (cap) out.push(rowS);
-        }
-        if (cap) state.lastAsciiFrame = out.join('\n');
-      }
-
-      let aT=0, lTs=0, lDr=0;
-      (function loop(ts) {
-        if (!lTs) lTs = ts; const dt = Math.min(.05, (ts-lTs)/1000); lTs = ts;
-        if (state.asciiPlaying) aT += dt * state.asciiSpeed;
-        if (ts - lDr > 34) { lDr = ts; if (state.ws==='shell') renderAscii(miniC,aT,false,false); if (state.ws==='ascii') renderAscii(studC,aT,true,true); }
-        requestAnimationFrame(loop);
+        requestAnimationFrame(masterLoop);
       })(0);
-
-      // Notes
-      const nEl = $('#notes-editor'), nGut = $('#notes-gutter');
-      nEl.value = localStorage.getItem('suzume.notes') ?? '# ~/tojime-log.md\n\n- Press h or [peek] to view the Shinkai sky & standing door.\n- Click door: open/locked (or type lock) to seal the door.\n- Cycle theme: suzume / tokoyo / obsidian / paper.\n\n## Doors sealed:\n- [x] Miyazaki ruined onsen\n- [ ] Ehime abandoned school\n- [ ] Tokyo underground';
-      function syncNotesUI() {
-        const v = nEl.value, ls = v.split('\n'); nGut.innerHTML = ls.map((_, i) => i+1).join('<br>'); nGut.scrollTop = nEl.scrollTop;
-        const bf = v.slice(0, nEl.selectionStart||0).split('\n'), w = v.trim()?v.trim().split(/\s+/).length:0;
-        $('#notes-cursor-info').textContent = `Ln ${bf.length}, Col ${bf[bf.length-1].length+1} • ${ls.length} lines • ${w} words`;
-      }
-      const saveNotes = () => { localStorage.setItem('suzume.notes', nEl.value); $('#notes-save-state').textContent = 'saved to localStorage'; };
-      nEl.addEventListener('input', () => { syncNotesUI(); saveNotes(); });
-      nEl.addEventListener('scroll', () => nGut.scrollTop = nEl.scrollTop);
-      nEl.addEventListener('click', syncNotesUI); nEl.addEventListener('keyup', syncNotesUI);
-      $('#notes-new-btn').addEventListener('click', () => { if (!nEl.value || confirm('Clear scratchpad?')) { nEl.value=''; syncNotesUI(); saveNotes(); toast('cleared'); } });
-      $('#notes-copy-btn').addEventListener('click', () => copyText(nEl.value, 'notes copied'));
-      $('#notes-export-btn').addEventListener('click', () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([nEl.value],{type:'text/markdown'})); a.download='tojime-log.md'; a.click(); });
-      syncNotesUI();
 
       // Command Palette & Shortcuts
       const pBack = $('#palette-backdrop'), pIn = $('#palette-input'), pList = $('#palette-list'); let pIdx = 0;
       const ACTIONS = [
-        { l:'door: toggle lock / open (tojime)', t:'key', r:()=>setDoorLocked(!state.doorLocked) },
+        { l:'door: toggle lock / open (戸締まり)', t:'key', r:()=>setDoorLocked(!state.doorLocked) },
         { l:'sky: toggle peek mode', t:'h', r:()=>togglePeek() },
         { l:'theme: suzume sky', t:'theme', r:()=>setTheme('suzume') },
         { l:'theme: tokoyo (ever-after)', t:'theme', r:()=>setTheme('tokoyo') },
         { l:'theme: obsidian', t:'theme', r:()=>setTheme('obsidian') },
         { l:'theme: archival paper', t:'theme', r:()=>setTheme('paper') },
-        { l:'workspace: shell', t:'1', r:()=>setWorkspace('shell') },
-        { l:'workspace: github', t:'2', r:()=>setWorkspace('github') },
-        { l:'workspace: audio', t:'3', r:()=>setWorkspace('audio') },
-        { l:'workspace: ascii', t:'4', r:()=>setWorkspace('ascii') },
-        { l:'workspace: notes', t:'5', r:()=>setWorkspace('notes') },
-        { l:'ascii: suzume doorway', t:'scene', r:()=>{setScene('doorway');setWorkspace('ascii');} },
-        { l:'ascii: aurora fjord', t:'scene', r:()=>{setScene('aurora');setWorkspace('ascii');} },
-        { l:'ascii: tokyo rain', t:'scene', r:()=>{setScene('rain');setWorkspace('ascii');} },
-        { l:'ascii: topo contour', t:'scene', r:()=>{setScene('contour');setWorkspace('ascii');} },
-        { l:'ascii: solar torus', t:'scene', r:()=>{setScene('torus');setWorkspace('ascii');} },
-        { l:'audio: play / pause', t:'media', r:()=>audioEngine.toggle() },
+        { l:'workspace: desktop (tiled)', t:'1', r:()=>setWorkspace('desktop') },
+        { l:'workspace: pixel (200x125 studio)', t:'2', r:()=>setWorkspace('pixel') },
+        { l:'workspace: audio (spotify & cava)', t:'3', r:()=>setWorkspace('audio') },
+        { l:'workspace: notes (nvim)', t:'4', r:()=>setWorkspace('notes') },
+        { l:'pixel: suzume doorway', t:'scene', r:()=>setScene('doorway') },
+        { l:'pixel: aurora fjord', t:'scene', r:()=>setScene('aurora') },
+        { l:'pixel: tokyo rain', t:'scene', r:()=>setScene('rain') },
+        { l:'pixel: kyushu train', t:'scene', r:()=>setScene('train') },
+        { l:'pixel: solar torus', t:'scene', r:()=>setScene('torus') },
+        { l:'pixel: export crisp .png', t:'png', r:exportPng },
+        { l:'audio: play / pause SUZUME synth', t:'media', r:()=>audioEngine.toggle() },
         { l:'system: fullscreen', t:'fs', r:()=>$('#fs-btn').click() }
       ];
       let fPal = ACTIONS;
       function renderPal() {
-        const q = pIn.value.trim().toLowerCase(); fPal = ACTIONS.filter(a => a.l.includes(q) || a.t.includes(q));
+        const q = pIn.value.trim().toLowerCase(); fPal = ACTIONS.filter(a=>a.l.toLowerCase().includes(q)||a.t.includes(q));
         pIdx = Math.max(0, Math.min(pIdx, fPal.length-1)); pList.innerHTML = '';
-        fPal.forEach((it, i) => {
-          const b = document.createElement('button'); b.className = `palette-item ${i===pIdx?'selected':''}`;
-          b.innerHTML = `<span>${it.l}</span><span class="kbd">${it.t}</span>`;
-          b.addEventListener('click', () => { pBack.classList.remove('open'); it.r(); });
-          pList.appendChild(b);
-        });
+        fPal.forEach((it,i)=>{ const b=document.createElement('button'); b.className=`palette-item ${i===pIdx?'selected':''}`; b.innerHTML=`<span>${it.l}</span><span class="kbd">${it.t}</span>`; b.addEventListener('click',()=>{pBack.classList.remove('open');it.r();}); pList.appendChild(b); });
       }
-      const openPal = () => { pBack.classList.add('open'); pIn.value=''; pIdx=0; renderPal(); setTimeout(()=>pIn.focus(), 10); };
+      const openPal = () => { pBack.classList.add('open'); pIn.value=''; pIdx=0; renderPal(); setTimeout(()=>pIn.focus(),10); };
       $('#open-palette-btn').addEventListener('click', openPal);
-      pBack.addEventListener('click', e => { if (e.target === pBack) pBack.classList.remove('open'); });
+      pBack.addEventListener('click', e => { if (e.target===pBack) pBack.classList.remove('open'); });
       pIn.addEventListener('input', () => { pIdx=0; renderPal(); });
       pIn.addEventListener('keydown', e => {
-        if (e.key === 'ArrowDown') { e.preventDefault(); pIdx=Math.min(fPal.length-1,pIdx+1); renderPal(); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); pIdx=Math.max(0,pIdx-1); renderPal(); }
-        else if (e.key === 'Enter' && fPal[pIdx]) { e.preventDefault(); const fn=fPal[pIdx].r; pBack.classList.remove('open'); fn(); }
-        else if (e.key === 'Escape') pBack.classList.remove('open');
+        if (e.key==='ArrowDown') { e.preventDefault(); pIdx=Math.min(fPal.length-1,pIdx+1); renderPal(); }
+        else if (e.key==='ArrowUp') { e.preventDefault(); pIdx=Math.max(0,pIdx-1); renderPal(); }
+        else if (e.key==='Enter' && fPal[pIdx]) { e.preventDefault(); const fn=fPal[pIdx].r; pBack.classList.remove('open'); fn(); }
+        else if (e.key==='Escape') pBack.classList.remove('open');
       });
       document.addEventListener('keydown', e => {
-        if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k') { e.preventDefault(); pBack.classList.contains('open') ? pBack.classList.remove('open') : openPal(); return; }
+        if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k') { e.preventDefault(); pBack.classList.contains('open')?pBack.classList.remove('open'):openPal(); return; }
         if (e.key==='Escape' && pBack.classList.contains('open')) { pBack.classList.remove('open'); return; }
-        const tag = document.activeElement?.tagName; if (tag==='INPUT' || tag==='TEXTAREA') return;
+        const tag = document.activeElement?.tagName; if (tag==='INPUT'||tag==='TEXTAREA') return;
         if (e.key==='/') { e.preventDefault(); $('#sidebar-filter').focus(); }
         else if (e.key.toLowerCase()==='h') togglePeek();
-        else if (['1','2','3','4','5'].includes(e.key)) setWorkspace(['shell','github','audio','ascii','notes'][Number(e.key)-1]);
+        else if (['1','2','3','4'].includes(e.key)) setWorkspace(['desktop','pixel','audio','notes'][Number(e.key)-1]);
         else if (e.key===' ' && state.ws==='audio') { e.preventDefault(); audioEngine.toggle(); }
       });
 
-      setDoorLocked(state.doorLocked, true); setTheme(state.theme); setScene(state.scene); setWorkspace(state.ws);
-      resizeAsciiCanvases(); resizeAudioCanvases();
+      applySpotify(state.spUrl);
+      setDoorLocked(state.doorLocked, true);
+      setTheme(state.theme);
+      setScene(state.scene);
+      setWorkspace(state.ws);
+      renderPixelWallpaper(0);
     })();
   </script>
 </body>
