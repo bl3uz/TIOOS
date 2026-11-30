@@ -15,7 +15,7 @@
     [data-theme="paper"] { --bg:#d9cfb1; --surface:#efe5c7; --surface-2:#e5dab8; --surface-hover:#dcd0ac; --border:#3a3327; --border-active:#b5332a; --text:#1e1b16; --text-muted:#695f4d; --text-dim:#968a73; --accent:#b5332a; --accent-fg:#efe5c7; --ok:#2e6b46; --radius:0px; --radius-pill:0px; --blur:0px; }
     * { box-sizing:border-box; margin:0; padding:0; }
     html, body { height:100%; width:100%; background:var(--bg); color:var(--text); font-family:var(--font-mono); font-size:12.5px; line-height:1.45; overflow:hidden; -webkit-font-smoothing:antialiased; }
-    #bg-scene-canvas { position:fixed; inset:0; width:100vw; height:100vh; object-fit:cover; z-index:0; pointer-events:none; image-rendering:pixelated; image-rendering:crisp-edges; }
+    #bg-scene-canvas { position:fixed; inset:0; width:100vw; height:100vh; z-index:0; pointer-events:none; image-rendering:pixelated; image-rendering:crisp-edges; }
     ::-webkit-scrollbar { width:5px; height:5px; } ::-webkit-scrollbar-thumb { background:var(--border); }
     button, input, textarea { font-family:inherit; font-size:inherit; color:inherit; background:transparent; border:none; outline:none; }
     button { cursor:pointer; }
@@ -82,7 +82,6 @@
     .prompt-prefix { color:var(--accent); font-weight:700; white-space:nowrap; font-size:11.5px; }
     .term-input-row input { flex:1; font-size:12px; }
 
-    /* NEOFETCH WITH DAIJIN + CHAIR INSIDE */
     .neofetch-box { padding:9px 10px; display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:center; font-size:11.5px; }
     .nf-companion { display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; user-select:none; padding:4px; border:1px solid var(--border); background:var(--surface-2); border-radius:var(--radius-pill); }
     .nf-companion:hover { border-color:var(--border-active); }
@@ -97,9 +96,8 @@
     .nf-edit-row { display:grid; grid-template-columns:76px 1fr; align-items:center; gap:6px; }
     .nf-edit-row input { border:1px solid var(--border); background:var(--surface-2); padding:3px 6px; font-size:11.5px; }
 
-    /* UNWARPED PIXEL HOST */
-    .pixel-host { flex:1; position:relative; overflow:hidden; background:#070b14; display:flex; align-items:center; justify-content:center; padding:4px; }
-    canvas.pixel-canvas { width:100%; height:100%; object-fit:contain; display:block; image-rendering:pixelated; image-rendering:crisp-edges; }
+    .pixel-host { flex:1; position:relative; overflow:hidden; background:#070b14; display:flex; }
+    canvas.pixel-canvas { width:100%; height:100%; display:block; image-rendering:pixelated; image-rendering:crisp-edges; }
 
     .spotify-mini-box { padding:5px; background:var(--surface-2); display:flex; flex-direction:column; gap:5px; }
     .desktop-sp-bar { display:none; gap:5px; } .desktop-sp-bar.open { display:flex; }
@@ -191,7 +189,7 @@
           <div class="tree-section">
             <div class="tree-heading"><span>workspaces</span><span>4</span></div>
             <button class="tree-item active" data-action="ws:desktop"><span>~ desktop</span><span class="tree-tag">tiled</span></button>
-            <button class="tree-item" data-action="ws:pixel"><span>~ pixel</span><span class="tree-tag">200x125</span></button>
+            <button class="tree-item" data-action="ws:pixel"><span>~ pixel</span><span class="tree-tag">studio</span></button>
             <button class="tree-item" data-action="ws:audio"><span>~ audio</span><span class="tree-tag">spotify</span></button>
             <button class="tree-item" data-action="ws:notes"><span>~ diary</span><span class="tree-tag">nvim</span></button>
           </div>
@@ -213,13 +211,12 @@
         </div>
         <div class="sidebar-footer">
           <div style="display:flex;justify-content:space-between;"><span>keystone</span><span id="keystone-status">open</span></div>
-          <div style="display:flex;justify-content:space-between;"><span>sky</span><span>320x180 px</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>sky</span><span id="sky-dims">0x0</span></div>
           <div style="display:flex;justify-content:space-between;"><span>viewport</span><span id="vp-size">0x0</span></div>
         </div>
       </aside>
 
       <main class="main-pane">
-        <!-- 1. DESKTOP BENTO -->
         <section class="view active" id="view-desktop">
           <div class="search-dock">
             <form class="search-row" id="web-search-form">
@@ -257,7 +254,6 @@
           </div>
 
           <div class="bento-col-right">
-            <!-- NEOFETCH WITH DAIJIN + 3-LEGGED CHAIR INSIDE -->
             <div class="panel">
               <div class="panel-header">
                 <div class="panel-title">neofetch — 戸締まり</div>
@@ -281,7 +277,6 @@
               </form>
             </div>
 
-            <!-- UNWARPED 200x125 PIXEL SCENE -->
             <div class="panel">
               <div class="panel-header">
                 <div class="panel-title">pixel — <span id="mini-scene-name">suzume doorway</span></div>
@@ -290,7 +285,6 @@
               <div class="pixel-host"><canvas class="pixel-canvas" id="mini-pixel-canvas"></canvas></div>
             </div>
 
-            <!-- AUTO-EMBED SPOTIFY -->
             <div class="panel">
               <div class="panel-header">
                 <div class="panel-title">spotify — <span id="desktop-sp-label">suzume ost</span></div>
@@ -306,7 +300,6 @@
           </div>
         </section>
 
-        <!-- 2. PIXEL STUDIO -->
         <section class="view" id="view-pixel">
           <div class="studio-bar">
             <div class="studio-controls">
@@ -318,7 +311,7 @@
               <button class="t-btn" data-scene-pick="torus">solar torus</button>
             </div>
             <div class="studio-controls">
-              <span style="font-size:11px;color:var(--text-dim);">200×125 px</span>
+              <span id="studio-pix-dims" style="font-size:11px;color:var(--text-dim);">0x0 • 4x</span>
               <label style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:6px;">speed<input type="range" id="pix-speed" min="0.2" max="2.5" step="0.1" value="1" style="width:76px;" /></label>
               <button class="t-btn" id="pix-dusk-btn">[sky: auto]</button>
               <button class="t-btn primary" id="pix-export-btn">[export .png]</button>
@@ -327,7 +320,6 @@
           <div class="panel focused"><div class="pixel-host"><canvas class="pixel-canvas" id="studio-pixel-canvas"></canvas></div></div>
         </section>
 
-        <!-- 3. AUDIO -->
         <section class="view" id="view-audio">
           <div class="panel">
             <div class="panel-header">
@@ -357,7 +349,6 @@
           </div>
         </section>
 
-        <!-- 4. DAILY DIARY -->
         <section class="view" id="view-notes">
           <div class="panel">
             <div class="panel-header"><div class="panel-title">diary index</div><div class="panel-actions"><button class="t-btn primary" id="diary-today-btn">[+ today]</button></div></div>
@@ -378,7 +369,7 @@
 
     <footer class="footer-bar">
       <div class="footer-hints"><span><span class="kbd">1-4</span> workspace</span><span><span class="kbd">^K</span> palette</span><span><span class="kbd">h</span> peek pixel sky</span><span><span class="kbd">/</span> filter</span></div>
-      <div id="footer-status">suzume.sh • 320x180 pixel sky • door ajar</div>
+      <div id="footer-status">suzume.sh • crisp integer pixel grid • door ajar</div>
     </footer>
   </div>
 
@@ -423,7 +414,8 @@
         $$('.view').forEach(e => e.classList.toggle('active', e.id === `view-${ws}`));
         $$('.tree-item[data-action^="ws:"]').forEach(e => e.classList.toggle('active', e.dataset.action === `ws:${ws}`));
         setFooter(`workspace: ${ws}`);
-        if (ws === 'desktop') setTimeout(() => $('#term-input').focus(), 20);
+        if (ws === 'desktop') { setTimeout(() => $('#term-input').focus(), 20); syncPixelSizes(); }
+        if (ws === 'pixel') syncPixelSizes();
         if (ws === 'notes') setTimeout(() => $('#notes-editor').focus(), 20);
         if (ws === 'audio') resizeViz();
       }
@@ -515,7 +507,7 @@
       }
       renderLinks();
 
-      // Spotify Auto-Embedder (links, URIs, full <iframe> snippets)
+      // Spotify Auto-Embedder
       const DEFAULT_SP = [
         { label: 'suzume track', type: 'track', id: '7LHAKF7pBqHch8o6Yo0ad5', fixed: true },
         { label: 'suzume ep', type: 'album', id: '7HT4WPE6gHPxrRmgzhhTMr', fixed: true }
@@ -563,76 +555,244 @@
       $('#desktop-sp-toggle').addEventListener('click', () => { const b=$('#desktop-sp-bar'); if (b.classList.toggle('open')) setTimeout(()=>$('#desktop-sp-input').focus(),10); });
       renderSpPresets();
 
-      // Shared Pixel Engine + 320x180 Shinkai Wallpaper
+      /* =====================================================================
+       * UNWARPED SQUARE-PIXEL ART ENGINE (Dynamic Integer Grids)
+       * =================================================================== */
       const hash2 = (x, y) => { let n = (x*374761393 + y*668265263)^0x5bf03635; n = Math.imul(n^(n>>>13), 1274126177); return ((n^(n>>>16))>>>0)/4294967295; };
       const vnoise = (x, y) => { const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,ux=fx*fx*(3-2*fx),uy=fy*fy*(3-2*fy),a=hash2(ix,iy),b=hash2(ix+1,iy),c=hash2(ix,iy+1),d=hash2(ix+1,iy+1); return a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy; };
       const fbm = (x, y, oct=4) => { let v=0,a=.5,f=1; for(let i=0;i<oct;i++){v+=a*vnoise(x*f,y*f);f*=2.03;a*=.5;} return v; };
       const B4 = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => v/16 - .5);
+
       function skyBandColor(ny, x, y, bands) {
         const sc = Math.max(0, Math.min(bands.length-1.001, ny*(bands.length-1))), i = Math.floor(sc), f = sc - i, b = B4[(x&3)+((y&3)<<2)];
         return bands[Math.min(bands.length-1, ((f>.34&&f<.66&&f+b*.45>.5)||f>=.66)?i+1:i)];
       }
+
+      // True square-aspect cloud clusters (no horizontal stretching!)
       const PUFFS = [
-        {cx:.18,cy:.54,rx:.13,ry:.16},{cx:.26,cy:.40,rx:.11,ry:.17},{cx:.33,cy:.52,rx:.12,ry:.15},{cx:.23,cy:.60,rx:.18,ry:.09},{cx:.11,cy:.61,rx:.09,ry:.08},
-        {cx:.58,cy:.47,rx:.10,ry:.13},{cx:.66,cy:.35,rx:.12,ry:.18},{cx:.74,cy:.49,rx:.11,ry:.13},{cx:.66,cy:.56,rx:.17,ry:.08},{cx:.92,cy:.55,rx:.13,ry:.11},{cx:.86,cy:.59,rx:.09,ry:.07}
+        {cx:.18,cy:.56,r:.15},{cx:.25,cy:.41,r:.13},{cx:.32,cy:.54,r:.13},{cx:.23,cy:.61,r:.11},{cx:.11,cy:.62,r:.09},
+        {cx:.59,cy:.48,r:.12},{cx:.66,cy:.34,r:.15},{cx:.73,cy:.49,r:.13},{cx:.66,cy:.58,r:.10},
+        {cx:.91,cy:.55,r:.12},{cx:.86,cy:.60,r:.09}
       ];
-      function sampleCloud(nx, ny, x, y, t, sp, dusk) {
-        const sx = ((nx+t*sp)%1+1)%1, jit = (vnoise(sx*24,ny*24)-.5)*.12; let mD = -9, tl = 0;
-        for (let i=0;i<PUFFS.length;i++) {
-          const p = PUFFS[i]; let dx = Math.abs(sx-p.cx); if (dx>.5) dx=1-dx;
-          const dy = ny-p.cy, ry = dy>0 ? p.ry*.52 : p.ry, ins = 1 - Math.hypot(dx/p.rx, dy/ry) + jit;
-          if (ins > mD) { mD = ins; tl = dusk ? (dy/ry)*.65+.35 : (-dy/ry)*.72 - ((sx-p.cx)/p.rx)*.22 + .35; }
+
+      function sampleCloud(nx, ny, x, y, W, H, t, sp, dusk) {
+        const asp = W / H; // Correct horizontal wrap & radial distance for square pixels
+        const sx = ((nx + t * sp) % 1 + 1) % 1;
+        const jit = (vnoise(sx * 22 * asp, ny * 22) - .5) * .11;
+        let mD = -9, tl = 0;
+        for (let i = 0; i < PUFFS.length; i++) {
+          const p = PUFFS[i];
+          let dx = Math.abs(sx - p.cx); if (dx > .5) dx = 1 - dx;
+          const dxSq = dx * asp; // Convert X into Y-scaled square units
+          const dy = ny - p.cy;
+          const ry = dy > 0 ? p.r * .62 : p.r; // Gentle flat cumulus base
+          const rx = p.r * 1.15;
+          const ins = 1 - Math.hypot(dxSq / rx, dy / ry) + jit;
+          if (ins > mD) {
+            mD = ins;
+            tl = dusk ? (dy / ry) * .65 + .35 : (-dy / ry) * .72 - ((sx - p.cx) * asp / rx) * .22 + .35;
+          }
         }
         if (mD <= 0) return null;
-        const sh = Math.max(0, Math.min(1, tl + mD*.28 + B4[(x&3)+((y&3)<<2)]*.16));
+        const sh = Math.max(0, Math.min(1, tl + mD * .28 + B4[(x & 3) + ((y & 3) << 2)] * .15));
         return dusk ? (sh>.76?[254,212,134]:sh>.54?[236,128,124]:sh>.32?[158,66,98]:[68,36,82])
           : (sh>.74?[255,252,244]:sh>.50?[234,243,252]:sh>.28?[178,210,238]:[120,162,206]);
       }
+
       const DAY_BANDS = [[20,66,144],[34,98,180],[58,138,214],[102,178,234],[158,214,244],[218,240,248]];
       const DUSK_BANDS = [[9,11,30],[22,19,58],[62,25,74],[136,44,82],[214,96,68],[250,186,102]];
+      const PAL_AUR = [[14,34,62],[24,132,126],[52,218,154],[130,248,214],[170,138,248]];
 
-      const BW = 320, BH = 180, BG_HOR = 128;
-      const bgC = $('#bg-scene-canvas'), bgX = bgC.getContext('2d'); bgC.width = BW; bgC.height = BH;
-      const bgImg = bgX.createImageData(BW, BH), bpx = bgImg.data;
-      const bgFar = new Int16Array(BW), bgNear = new Int16Array(BW);
-      for (let x=0;x<BW;x++) { bgFar[x]=BG_HOR-7-Math.floor(fbm((x/BW)*3.2+2.1,1.4,3)*18); bgNear[x]=BG_HOR-2-Math.floor(fbm((x/BW)*5.8+8.3,4.1,3)*10); }
-      const setBg = (x,y,r,g,b) => { const i=(y*BW+x)*4; bpx[i]=r; bpx[i+1]=g; bpx[i+2]=b; bpx[i+3]=255; };
+      // Cache terrain buffers per WxH
+      const terrainCache = new Map();
+      function getTerrain(W, H) {
+        const k = `${W}x${H}`;
+        if (terrainCache.has(k)) return terrainCache.get(k);
+        const shore = Math.floor(H * .68);
+        const far = new Int16Array(W), near = new Int16Array(W), mtn = new Int16Array(W), tree = new Int16Array(W), city = new Int16Array(W);
+        for (let x = 0; x < W; x++) {
+          const nx = x / W;
+          far[x] = shore - Math.floor(H * .04) - Math.floor(fbm(nx * 3.4 + 2.1, 1.4, 3) * H * .10);
+          near[x] = shore - Math.floor(H * .01) - Math.floor(fbm(nx * 6.0 + 8.3, 4.1, 3) * H * .055);
+          const r1 = fbm(nx * 4.2 + 1.7, 2.3, 4), r2 = Math.abs(fbm(nx * 9 + 7.1, 5.1, 3) - .5) * 2;
+          mtn[x] = shore - Math.floor((Math.pow(r1, 1.35) * .36 + (1 - r2) * .13 - Math.exp(-Math.pow((nx - .38) * 5.2, 2)) * .11) * H);
+          tree[x] = shore - Math.floor(hash2(x, 19) * Math.max(2, H * .035) + (x % 4 === 0 ? 1 : 0));
+          city[x] = Math.floor(H * .76) - Math.floor((.24 + hash2(Math.floor(nx * 18), 42) * .46) * H * .64);
+        }
+        const d = { shore, far, near, mtn, tree, city };
+        terrainCache.set(k, d);
+        return d;
+      }
 
-      function renderPixelWallpaper(t) {
-        const th = state.theme;
-        if (th==='obsidian'||th==='paper') {
-          const c = th==='paper' ? [217,207,177] : [8,8,10];
-          for (let i=0;i<BW*BH*4;i+=4) { bpx[i]=c[0]; bpx[i+1]=c[1]; bpx[i+2]=c[2]; bpx[i+3]=255; }
-          if (th==='obsidian') for (let s=0;s<32;s++) setBg((s*73+19)%BW,(s*41+7)%BH,48,50,62);
-          bgX.putImageData(bgImg,0,0); return;
+      // Reusable integer pixel buffer renderer (zero warping!)
+      const bgC = $('#bg-scene-canvas'), miniPC = $('#mini-pixel-canvas'), studPC = $('#studio-pixel-canvas');
+      const buffers = new Map();
+      function getBuf(canvas) {
+        let b = buffers.get(canvas);
+        if (!b || b.w !== canvas.width || b.h !== canvas.height) {
+          const ctx = canvas.getContext('2d');
+          b = { ctx, w: canvas.width, h: canvas.height, img: ctx.createImageData(canvas.width, canvas.height) };
+          buffers.set(canvas, b);
         }
-        const dusk = th==='tokoyo', dCx=228, dHW=16, dTop=74, dBot=BG_HOR, met=(t*.22)%3.5;
-        const getSky = (x,y) => {
-          const nx=x/BW, ny=y/BG_HOR, cld=sampleCloud(nx,ny,x,y,t,.012,dusk); if (cld) return cld;
-          if (dusk) {
-            if (ny<.58 && hash2(x*7+3,y*11+5)>.9965) return Math.sin(t*2.5+x)>.3 ? [255,250,224] : [188,198,228];
-            if (met<1) { const mx=Math.floor(40+met*140),my=Math.floor(16+met*44),dx=mx-x,dy=my-y; if(dx>=0&&dx<14&&Math.abs(dy*3-dx)<=1) return dx<2?[255,252,220]:[248,180,148]; }
-            return skyBandColor(ny,x,y,DUSK_BANDS);
-          }
-          return skyBandColor(ny,x,y,DAY_BANDS);
-        };
-        for (let y=0;y<BH;y++) for (let x=0;x<BW;x++) {
-          let rgb;
-          if (y>=dTop&&y<=dBot&&Math.abs(x-dCx)<=dHW) {
-            if (y<=dTop+1||Math.abs(x-dCx)>=dHW-1) rgb=[250,246,236];
-            else if (state.doorLocked) rgb = Math.hypot(x-(dCx+dHW-4),y-102)<=1.7 ? (Math.sin(t*4)>0?[232,66,54]:[175,42,36]) : (x===dCx||y===98)?[188,182,174]:[234,228,214];
-            else { const lx=dCx-dHW+11; if(x<lx) rgb=(y===82||y===104)?[204,198,186]:[244,238,226]; else if(x===lx) rgb=[138,134,130]; else { const pn=(y-dTop)/(dBot-dTop); rgb=(hash2(x,y+Math.floor(t*7))>.94&&pn>.3)||pn>.78?[255,244,178]:pn>.45?skyBandColor((pn-.45)*2.8,x,y,[[180,62,92],[238,136,92],[255,226,138]]):[38,28,82]; } }
-          } else if (y<=dBot) rgb = y>=bgNear[x]?(dusk?[22,16,44]:[32,68,84]):y>=bgFar[x]?(dusk?[40,25,66]:[64,114,152]):getSky(x,y);
-          else {
-            const dist=y-dBot, rx=Math.max(0,Math.min(BW-1,Math.round(x+Math.sin(dist*.42-t*2.6+x*.05)*2.2))), my=dBot-dist;
-            if (my>=dTop&&my<=dBot&&Math.abs(rx-dCx)<=dHW) { if(!state.doorLocked&&Math.abs(rx-dCx)<dHW-2&&dist<44){const f=1-dist/44;rgb=hash2(x,y+Math.floor(t*7))>.3?[Math.round(135+120*f),Math.round(105+125*f),Math.round(80+70*f)]:[54,92,140];}else rgb=[174,188,206]; }
-            else if (my>=0&&my<bgFar[rx]) { const s=getSky(rx,my); rgb=[Math.round(s[0]*(dusk?.68:.76)),Math.round(s[1]*(dusk?.58:.84)),Math.round(s[2]*(dusk?.78:.94))]; }
-            else rgb = dusk?[24,18,44]:[26,66,110];
-            if (dist%3===0 && Math.sin(x*.18+t*2.1+dist)>.88) rgb=dusk?[255,224,166]:[255,252,240];
-          }
-          setBg(x,y,rgb[0],rgb[1],rgb[2]);
+        return b;
+      }
+
+      function syncPixelSizes() {
+        // Wallpaper at crisp 4x integer pixels
+        const bw = Math.max(80, Math.floor(innerWidth / 4)), bh = Math.max(60, Math.floor(innerHeight / 4));
+        if (bgC.width !== bw || bgC.height !== bh) { bgC.width = bw; bgC.height = bh; $('#sky-dims').textContent = `${bw}x${bh}`; }
+
+        // Mini panel at exact 3x integer pixels
+        const mr = miniPC.parentElement.getBoundingClientRect();
+        if (mr.width > 20 && mr.height > 20) {
+          const mw = Math.max(40, Math.floor(mr.width / 3)), mh = Math.max(30, Math.floor(mr.height / 3));
+          if (miniPC.width !== mw || miniPC.height !== mh) { miniPC.width = mw; miniPC.height = mh; }
         }
-        bgX.putImageData(bgImg,0,0);
+        // Studio at exact 4x integer pixels
+        const sr = studPC.parentElement.getBoundingClientRect();
+        if (sr.width > 20 && sr.height > 20) {
+          const sw = Math.max(60, Math.floor(sr.width / 4)), sh = Math.max(40, Math.floor(sr.height / 4));
+          if (studPC.width !== sw || studPC.height !== sh) { studPC.width = sw; studPC.height = sh; $('#studio-pix-dims').textContent = `${sw}x${sh} px • 4x`; }
+        }
+      }
+
+      function renderPixelTo(canvas, sc, dusk, t, isBg) {
+        const W = canvas.width, H = canvas.height;
+        if (W < 10 || H < 10) return;
+        const { ctx, img } = getBuf(canvas), px = img.data;
+        const setP = (x, y, r, g, b) => { const i = (y * W + x) * 4; px[i]=r; px[i+1]=g; px[i+2]=b; px[i+3]=255; };
+
+        if (isBg && (state.theme === 'obsidian' || state.theme === 'paper')) {
+          const c = state.theme === 'paper' ? [217, 207, 177] : [8, 8, 10];
+          for (let i = 0; i < W * H * 4; i += 4) { px[i]=c[0]; px[i+1]=c[1]; px[i+2]=c[2]; px[i+3]=255; }
+          if (state.theme === 'obsidian') for (let s = 0; s < 36; s++) setP((s*73+19)%W, (s*41+7)%H, 48, 50, 62);
+          ctx.putImageData(img, 0, 0); return;
+        }
+
+        const tr = getTerrain(W, H), dBot = tr.shore;
+
+        if (sc === 'doorway') {
+          const dH = Math.max(24, Math.floor(H * .42));
+          const dHW = Math.max(7, Math.floor(dH * .27)); // True 0.54 door aspect!
+          const dTop = dBot - dH;
+          const dCx = isBg ? Math.floor(W * .72) : Math.floor(W * .54);
+          const met = (t * .22) % 3.5;
+
+          const getSky = (x, y) => {
+            const nx = x / W, ny = y / dBot;
+            const cld = sampleCloud(nx, ny, x, y, W, dBot, t, .010, dusk);
+            if (cld) return cld;
+            if (dusk) {
+              if (ny < .58 && hash2(x * 7 + 3, y * 11 + 5) > .996) return Math.sin(t * 2.5 + x) > .3 ? [255, 250, 224] : [188, 198, 228];
+              if (met < 1) {
+                const mx = Math.floor(W * .15 + met * W * .45), my = Math.floor(dBot * .12 + met * dBot * .32), dx = mx - x, dy = my - y;
+                if (dx >= 0 && dx < 12 && Math.abs(dy * 3 - dx) <= 1) return dx < 2 ? [255, 252, 220] : [248, 180, 148];
+              }
+              return skyBandColor(ny, x, y, DUSK_BANDS);
+            }
+            return skyBandColor(ny, x, y, DAY_BANDS);
+          };
+
+          for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+            let rgb;
+            if (y >= dTop && y <= dBot && Math.abs(x - dCx) <= dHW) {
+              const trim = Math.max(1, Math.floor(dHW * .14));
+              if (y <= dTop + trim || Math.abs(x - dCx) >= dHW - trim) rgb = [250, 246, 236];
+              else if (state.doorLocked) {
+                const kx = dCx + dHW - trim - 2, ky = dTop + Math.floor(dH * .55);
+                if (Math.hypot(x - kx, y - ky) <= 1.5) rgb = Math.sin(t * 4) > 0 ? [232, 66, 54] : [175, 42, 36];
+                else rgb = (x === dCx || y === dTop + Math.floor(dH * .45)) ? [188, 182, 174] : [234, 228, 214];
+              } else {
+                const lx = dCx - dHW + Math.floor(dHW * .72);
+                if (x < lx) rgb = (y === dTop + Math.floor(dH * .22) || y === dTop + Math.floor(dH * .6)) ? [204, 198, 186] : [244, 238, 226];
+                else if (x === lx) rgb = [138, 134, 130];
+                else {
+                  const pn = (y - dTop) / dH;
+                  rgb = (hash2(x, y + Math.floor(t * 7)) > .94 && pn > .3) || pn > .78 ? [255, 244, 178]
+                    : pn > .45 ? skyBandColor((pn - .45) * 2.8, x, y, [[180, 62, 92], [238, 136, 92], [255, 226, 138]]) : [38, 28, 82];
+                }
+              }
+            } else if (y <= dBot) {
+              rgb = y >= tr.near[x] ? (dusk ? [22, 16, 44] : [32, 68, 84]) : y >= tr.far[x] ? (dusk ? [40, 25, 66] : [64, 114, 152]) : getSky(x, y);
+            } else {
+              const dist = y - dBot, maxRef = Math.max(12, H - dBot);
+              const rx = Math.max(0, Math.min(W - 1, Math.round(x + Math.sin(dist * .45 - t * 2.5 + x * .06) * 1.6)));
+              const my = dBot - dist;
+              const baseWater = dusk ? [24, 18, 44] : [26, 66, 110];
+              if (my >= dTop && my <= dBot && Math.abs(rx - dCx) <= dHW) {
+                const fade = Math.max(0, 1 - dist / (dH * .9)) * .58;
+                const refCol = !state.doorLocked && Math.abs(rx - dCx) < dHW - 2 ? [255, 224, 138] : [214, 224, 236];
+                rgb = [Math.round(baseWater[0]*(1-fade)+refCol[0]*fade), Math.round(baseWater[1]*(1-fade)+refCol[1]*fade), Math.round(baseWater[2]*(1-fade)+refCol[2]*fade)];
+              } else if (my >= 0 && my < tr.far[rx]) {
+                const s = getSky(rx, my);
+                rgb = [Math.round(s[0] * (dusk ? .64 : .74)), Math.round(s[1] * (dusk ? .54 : .82)), Math.round(s[2] * (dusk ? .76 : .92))];
+              } else rgb = baseWater;
+              if (dist % 3 === 0 && Math.sin(x * .20 + t * 2.1 + dist) > .90) rgb = dusk ? [255, 224, 166] : [255, 252, 240];
+            }
+            setP(x, y, rgb[0], rgb[1], rgb[2]);
+          }
+        } else if (sc === 'aurora') {
+          const cabX = Math.floor(W * .76), cabY = dBot - 3;
+          const getA = (x, y) => {
+            const nx = x / W, ny = y / dBot;
+            const b1 = Math.exp(-Math.abs(ny - (.24 + .12 * Math.sin(nx * 5.4 + t * .45) + (fbm(nx * 3.4 - t * .18, ny * 2.2, 3) - .5) * .16)) * 13) * (.55 + .65 * vnoise(nx * 12 - t * .6, ny * 6));
+            const b2 = Math.exp(-Math.abs(ny - (.38 + .09 * Math.cos(nx * 4.1 - t * .3) + (fbm(nx * 4.1 + t * .14, ny * 2.8, 3) - .5) * .14)) * 16) * (.45 + .55 * vnoise(nx * 15 + t * .5, ny * 8));
+            const a = Math.min(1, b1 * .95 + b2 * .75);
+            return a > .16 ? skyBandColor(a, x, y, PAL_AUR) : hash2(x * 3 + 7, y * 5 + 11) > .991 ? [226, 232, 240] : skyBandColor(ny, x, y, [[8, 14, 32], [12, 24, 48], [18, 36, 68]]);
+          };
+          for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+            let rgb;
+            if (Math.abs(x - cabX) <= 4 && y >= cabY - 2 && y <= dBot) rgb = (y < cabY && Math.abs(x - cabX) <= dBot - y + 2) ? [88, 96, 112] : (y === cabY + 1 && (x === cabX - 2 || x === cabX + 2)) ? [252, 196, 64] : [54, 48, 46];
+            else if (y < tr.mtn[x]) rgb = getA(x, y);
+            else if (y < tr.tree[x]) { const sl = x > 0 ? tr.mtn[x] - tr.mtn[x - 1] : 0; rgb = skyBandColor(Math.max(.1, Math.min(.95, .28 + (sl < 0 ? .3 : -.16) + ((y - tr.mtn[x]) < 3 ? .35 : 0) + fbm(x * .12, y * .12, 2) * .25)), x, y, [[20, 30, 48], [44, 58, 82], [96, 116, 142], [216, 226, 238]]); }
+            else if (y <= dBot) rgb = [16, 28, 36];
+            else {
+              const d = y - dBot, rx = Math.max(0, Math.min(W - 1, Math.round(x + Math.sin(d * .45 - t * 2.4 + x * .08) * 1.5))), my = dBot - d;
+              rgb = (Math.abs(rx - cabX) <= 2 && d < H * .2 && hash2(x, y + Math.floor(t * 6)) > .35) ? [245, 168, 48]
+                : (my >= 0 && my < tr.mtn[rx]) ? (() => { const s = getA(rx, my); return [Math.round(s[0] * .72), Math.round(s[1] * .78), Math.round(s[2] * .84)]; })() : [12, 22, 40];
+            }
+            setP(x, y, rgb[0], rgb[1], rgb[2]);
+          }
+        } else if (sc === 'rain') {
+          const stY = Math.floor(H * .77), nX = Math.floor(W * .25);
+          for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+            const sy = tr.city[x], rf = ((y * .8 - x * .4 - t * 22 + hash2(x, 1) * 16) % 12 + 12) % 12;
+            let rgb = skyBandColor(y / stY, x, y, [[10, 12, 26], [18, 22, 44], [30, 28, 58]]);
+            if (Math.abs(x - nX) <= 2 && y > sy + 4 && y < stY - 4) rgb = ((y + Math.floor(t * 4)) % 5 === 0) ? [255, 150, 210] : [236, 72, 153];
+            else if (y >= sy && y < stY) rgb = (x % 6 >= 2 && x % 6 <= 3 && y % 5 >= 2 && y % 5 <= 3 && hash2(Math.floor(x / 6), Math.floor(y / 5)) > .58) ? (hash2(x, y) > .72 ? [56, 189, 248] : [252, 211, 77]) : [22, 26, 42];
+            else if (y >= stY) rgb = (Math.abs(x - nX) <= 3 && hash2(x, y + Math.floor(t * 8)) > .4) ? [236, 72, 153] : (vnoise(x * .08, y * .14 - t * 1.5) > .58 ? [48, 118, 168] : [18, 22, 36]);
+            if (rf < 1.1 && (x % 3 === 0)) rgb = (x % 9 === 0) ? [244, 114, 182] : [96, 185, 248];
+            setP(x, y, rgb[0], rgb[1], rgb[2]);
+          }
+        } else if (sc === 'train') {
+          const seaY = Math.floor(H * .53), trY = Math.floor(H * .73), trX = Math.floor(((t * 36) % (W + 140)) - 120);
+          for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+            let rgb = y < seaY ? (sampleCloud(x / W, y / seaY, x, y, W, seaY, t, .008, false) || skyBandColor(y / seaY, x, y, DAY_BANDS))
+              : y < trY ? ((Math.abs(x - W * .7) < W * .14 && hash2(x, y + Math.floor(t * 5)) > .72) ? [255, 248, 210] : skyBandColor((y - seaY) / (trY - seaY), x, y, [[32, 110, 178], [46, 138, 202], [92, 174, 218]]))
+              : y < trY + 3 ? [76, 72, 68] : skyBandColor((y - trY) / (H - trY), x, y, [[48, 92, 62], [34, 68, 48]]);
+            if (y >= trY - 12 && y < trY && x >= trX && x < trX + 108) {
+              const rx = (x - trX) % 36;
+              rgb = rx >= 33 ? [30, 32, 36] : (y === trY - 12 || y === trY - 1) ? [54, 58, 64] : (y >= trY - 9 && y <= trY - 6 && rx >= 4 && rx <= 29 && rx % 6 >= 1 && rx % 6 <= 4) ? [56, 128, 184] : y === trY - 4 ? [194, 59, 43] : [244, 236, 214];
+            }
+            const pX = Math.floor((x + t * 48) % 80);
+            if (pX < 2 && y > Math.floor(H * .14) && y < trY + 14) rgb = [38, 34, 32];
+            if (y === Math.floor(H * .18) + Math.round(Math.sin((pX / 80) * Math.PI) * 6)) rgb = [46, 44, 48];
+            setP(x, y, rgb[0], rgb[1], rgb[2]);
+          }
+        } else if (sc === 'torus') {
+          for (let i = 0; i < W * H * 4; i += 4) { px[i]=10; px[i+1]=12; px[i+2]=22; px[i+3]=255; }
+          const zb = new Float32Array(W * H), A = t * .9, B = t * .45, scR = Math.min(W, H) * .54;
+          for (let j = 0; j < 6.283; j += .035) for (let i = 0; i < 6.283; i += .016) {
+            const ct=Math.cos(j),st=Math.sin(j),sp=Math.sin(i),cp=Math.cos(i),cA=Math.cos(A),sA=Math.sin(A),cB=Math.cos(B),sB=Math.sin(B),h2=ct+2.1;
+            const D=1/(sp*h2*sA+st*cA+4.8),t2=sp*h2*cA-st*sA,x=Math.floor(W/2+scR*D*(cp*h2*cB-t2*sB)),y=Math.floor(H/2+scR*D*(cp*h2*sB+t2*cB));
+            if (x>=0&&x<W&&y>=0&&y<H&&D>zb[x+W*y]) {
+              zb[x+W*y]=D;
+              const c = skyBandColor(Math.max(.05,Math.min(1,(((st*sA-sp*ct*cA)*cB-sp*ct*sA-st*cA-cp*ct*sB)+.35)*.74)), x, y, [[92,24,32],[194,59,43],[244,148,76],[255,238,162]]);
+              setP(x, y, c[0], c[1], c[2]);
+            }
+          }
+        }
+        ctx.putImageData(img, 0, 0);
       }
 
       // Daijin & 3-Legged Chair inside Neofetch
@@ -648,17 +808,14 @@
         '"still awake? the sky doesn\'t care."'
       ];
       let qIdx = 0;
-
       function drawDaijinAndChair(t) {
         djX.clearRect(0, 0, 64, 32);
-        const awake = Date.now() < state.daijinAwakeUntil;
-        const r = (x, y, w, h, c) => { djX.fillStyle = c; djX.fillRect(x, y, w, h); };
+        const awake = Date.now() < state.daijinAwakeUntil, r = (x,y,w,h,c) => { djX.fillStyle=c; djX.fillRect(x,y,w,h); };
         const ink='#241e19', wood='#e6a83e', wd='#9c641c', wl='#fad472';
         r(4,6,13,14,ink); r(5,7,2,12,wd); r(14,7,2,24,wd); r(5,7,11,3,wood); r(6,7,9,1,wl); r(5,12,11,3,wood); r(6,12,9,1,wl);
         djX.clearRect(7,10,7,2); djX.clearRect(7,15,7,4);
         r(3,19,15,4,ink); r(4,20,13,2,wood); r(4,20,11,1,wl);
         r(5,23,3,9,ink); r(6,23,1,9,wd); r(13,23,4,9,ink); r(14,23,2,9,wd); r(15,23,3,9,ink); r(16,23,1,9,wood);
-
         const br=Math.sin(t*2.2)>.35?1:0, fur='#fcfaf4', sh='#d7dfe9';
         r(24,24,7,7,ink); r(25,25,5,5,sh); r(23,21,4,5,ink); r(24,22,2,3,fur);
         r(29,18+br,20,14-br,ink); r(32,17+br,14,2,ink); r(30,19+br,18,12-br,fur); r(33,18+br,12,2,fur); r(30,28,17,3,sh);
@@ -667,52 +824,32 @@
         r(49,16,11,13,fur); r(50,13,2,3,fur); r(58,13,2,3,fur);
         r(51,14,1,2,'#f29ea6'); r(58,14,1,2,'#f29ea6'); r(54,24,2,1,'#f29ea6'); r(48,29,12,2,sh);
         if (awake) { r(51,20,3,3,'#0e7490'); r(51,20,2,2,'#22d3ee'); r(57,20,3,3,'#0e7490'); r(57,20,2,2,'#22d3ee'); }
-        else {
-          r(51,21,3,1,'#475569'); r(57,21,3,1,'#475569');
-          const zy=8-Math.floor((t*2.2)%5), zc='#94a3b8';
-          r(53,zy,4,1,zc); r(55,zy+1,1,1,zc); r(54,zy+2,1,1,zc); r(53,zy+3,4,1,zc);
-        }
+        else { r(51,21,3,1,'#475569'); r(57,21,3,1,'#475569'); const zy=8-Math.floor((t*2.2)%5), zc='#94a3b8'; r(53,zy,4,1,zc); r(55,zy+1,1,1,zc); r(54,zy+2,1,1,zc); r(53,zy+3,4,1,zc); }
       }
-      $('#daijin-perch').addEventListener('click', () => {
-        state.daijinAwakeUntil = Date.now() + 3200;
-        $('#daijin-quote').textContent = `${QUOTES[qIdx++ % QUOTES.length]} — daijin`;
-        audioEngine.playCatChime();
-      });
+      $('#daijin-perch').addEventListener('click', () => { state.daijinAwakeUntil = Date.now() + 3200; $('#daijin-quote').textContent = `${QUOTES[qIdx++ % QUOTES.length]} — daijin`; audioEngine.playCatChime(); });
 
       // Pomodoro, Clock, Sidebar
       let pomoSec=25*60, pomoRunning=false, pomoBreak=false, pomoTimer=null;
-      function renderPomo() {
-        $('#pomo-time').textContent=`${String(Math.floor(pomoSec/60)).padStart(2,'0')}:${String(pomoSec%60).padStart(2,'0')}`;
-        $('#pomo-mode-lbl').textContent=pomoBreak?'break':'focus';
-        $('#pomo-toggle-btn').classList.toggle('on',pomoRunning);
-      }
-      function togglePomo() {
-        pomoRunning=!pomoRunning;
-        if (pomoRunning) pomoTimer=setInterval(()=>{ if(pomoSec>0){pomoSec--;renderPomo();} else { audioEngine.playDoorChime(false); pomoBreak=!pomoBreak; pomoSec=(pomoBreak?5:25)*60; toast(pomoBreak?'focus done — 5m break':'break done — focus'); renderPomo(); } }, 1000);
-        else clearInterval(pomoTimer);
-        renderPomo();
-      }
+      function renderPomo() { $('#pomo-time').textContent=`${String(Math.floor(pomoSec/60)).padStart(2,'0')}:${String(pomoSec%60).padStart(2,'0')}`; $('#pomo-mode-lbl').textContent=pomoBreak?'break':'focus'; $('#pomo-toggle-btn').classList.toggle('on',pomoRunning); }
+      function togglePomo() { pomoRunning=!pomoRunning; if(pomoRunning) pomoTimer=setInterval(()=>{if(pomoSec>0){pomoSec--;renderPomo();}else{audioEngine.playDoorChime(false);pomoBreak=!pomoBreak;pomoSec=(pomoBreak?5:25)*60;toast(pomoBreak?'focus done':'break done');renderPomo();}},1000); else clearInterval(pomoTimer); renderPomo(); }
       $('#pomo-toggle-btn').addEventListener('click', togglePomo);
-      $('#pomo-reset-btn').addEventListener('click', () => { clearInterval(pomoTimer); pomoRunning=false; pomoBreak=!pomoBreak; pomoSec=(pomoBreak?5:25)*60; renderPomo(); toast(pomoBreak?'5m break':'25m focus'); });
+      $('#pomo-reset-btn').addEventListener('click', () => { clearInterval(pomoTimer); pomoRunning=false; pomoBreak=!pomoBreak; pomoSec=(pomoBreak?5:25)*60; renderPomo(); });
       renderPomo();
 
       const updateClock = () => $('#clock-btn').textContent = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:!state.clock24h });
       setInterval(updateClock, 1000); updateClock();
       $('#clock-btn').addEventListener('click', () => { state.clock24h=!state.clock24h; updateClock(); toast(state.clock24h?'24h':'12h'); });
       $('#fs-btn').addEventListener('click', () => !document.fullscreenElement ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.());
-      const updateVp = () => $('#vp-size').textContent = `${innerWidth}x${innerHeight}`;
-      window.addEventListener('resize', () => { updateVp(); resizeViz(); }); updateVp();
+      const updateVp = () => { $('#vp-size').textContent = `${innerWidth}x${innerHeight}`; syncPixelSizes(); };
+      window.addEventListener('resize', () => { updateVp(); resizeViz(); });
       $('#sidebar-filter').addEventListener('input', e => { const q=e.target.value.trim().toLowerCase(); $$('.tree-item',$('#sidebar-tree')).forEach(i=>i.classList.toggle('hidden-by-filter',!i.textContent.toLowerCase().includes(q))); });
-      $$('.tree-item', $('#sidebar-tree')).forEach(i => i.addEventListener('click', () => {
-        const [k, v] = i.dataset.action.split(':');
-        if (k==='ws') setWorkspace(v); if (k==='theme') setTheme(v); if (k==='scene') setScene(v);
-      }));
+      $$('.tree-item', $('#sidebar-tree')).forEach(i => i.addEventListener('click', () => { const [k, v]=i.dataset.action.split(':'); if(k==='ws')setWorkspace(v); if(k==='theme')setTheme(v); if(k==='scene')setScene(v); }));
 
       // Neofetch & Terminal
       function renderNeofetch() {
-        const s = Math.floor((Date.now()-state.startTime)/1000), p = state.profile;
-        $('#term-title-host').textContent = p.host; $('#term-prompt-prefix').textContent = `${p.host}:~$`;
-        const sw = ['#2a74be','#f6eeda','#c23b2b','#f4b476','#22d3ee','#7a2048','#1b2229'];
+        const s=Math.floor((Date.now()-state.startTime)/1000), p=state.profile;
+        $('#term-title-host').textContent=p.host; $('#term-prompt-prefix').textContent=`${p.host}:~$`;
+        const sw=['#2a74be','#f6eeda','#c23b2b','#f4b476','#22d3ee','#7a2048','#1b2229'];
         $('#nf-stats').innerHTML = `<div><span class="k">${p.host}</span></div><div><span class="k">Region:</span> ${p.region}</div><div><span class="k">Door:</span> ${state.doorLocked?'locked (戸締まり)':'ajar'}</div><div><span class="k">Theme:</span> ${state.theme} • ${state.scene}</div><div><span class="k">Comp:</span> ${p.comp}</div><div><span class="k">Uptime:</span> ${Math.floor(s/60)}m ${s%60}s</div><div class="swatches">${sw.map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</div>`;
       }
       const nfForm=$('#nf-edit-form'), nfBox=$('#neofetch-box');
@@ -749,7 +886,7 @@
         else if (e.key==='Tab') { e.preventDefault(); const h=['help','lock','unlock','peek','rain','pomo','theme ','scene ','go ','play','pause','calc ','clear'].find(c=>c.startsWith(termIn.value.trim())); if(h)termIn.value=h; }
       });
       $('#term-help-btn').addEventListener('click', ()=>runCmd('help')); $('#term-clear-btn').addEventListener('click', ()=>runCmd('clear'));
-      pTerm('suzume.sh — ready. paste any spotify song/playlist to auto-embed.', 'term-ok');
+      pTerm('suzume.sh — unwarped integer pixels + auto spotify embed ready.', 'term-ok');
 
       // Daily Diary
       const DIARY_TAGS=['clear','rain','dusk','locked'], defDiary={};
@@ -839,10 +976,7 @@
         };
         const loop = () => { clearInterval(timer); tick(); timer=setInterval(tick,(60/TRACKS[idx].tempo/2)*1000); };
         return {
-          initList() {
-            const l=$('#track-list'); l.innerHTML='';
-            TRACKS.forEach((tr,i)=>{ const b=document.createElement('button'); b.className='tree-item track-pick'; b.innerHTML=`<span>${tr.title}</span><span class="tree-tag">${tr.tempo}bpm</span>`; b.addEventListener('click',()=>{url=null;if(el)el.pause();idx=i;step=0;this.play();}); l.appendChild(b); }); ui();
-          },
+          initList() { const l=$('#track-list'); l.innerHTML=''; TRACKS.forEach((tr,i)=>{ const b=document.createElement('button'); b.className='tree-item track-pick'; b.innerHTML=`<span>${tr.title}</span><span class="tree-tag">${tr.tempo}bpm</span>`; b.addEventListener('click',()=>{url=null;if(el)el.pause();idx=i;step=0;this.play();}); l.appendChild(b); }); ui(); },
           toggleRain() {
             ensure(); rainOn=!rainOn;
             if (rainOn) {
@@ -913,95 +1047,6 @@
       }
       requestAnimationFrame(drawViz);
 
-      // Unwarped 200x125 Pixel Art Studio
-      const PW=200, PH=125;
-      const offC=document.createElement('canvas'); offC.width=PW; offC.height=PH;
-      const offX=offC.getContext('2d'), imgData=offX.createImageData(PW,PH), px=imgData.data;
-      const miniPC=$('#mini-pixel-canvas'), studPC=$('#studio-pixel-canvas');
-      [miniPC,studPC].forEach(c=>{c.width=PW;c.height=PH;});
-      const setPx=(x,y,r,g,b)=>{const i=(y*PW+x)*4;px[i]=r;px[i+1]=g;px[i+2]=b;px[i+3]=255;};
-      const pickRamp=(v,x,y,pal)=>pal[Math.floor(Math.max(0,Math.min(.999,v+B4[(x&3)+((y&3)<<2)]*.18))*pal.length)];
-      const mtnH=new Int16Array(PW), treeH=new Int16Array(PW), hillH=new Int16Array(PW), cityH=new Int16Array(PW);
-      for (let x=0;x<PW;x++) {
-        const nx=x/PW, r1=fbm(nx*4.2+1.7,2.3,4), r2=Math.abs(fbm(nx*9+7.1,5.1,3)-.5)*2;
-        mtnH[x]=84-Math.floor((Math.pow(r1,1.35)*.38+(1-r2)*.14-Math.exp(-Math.pow((nx-.38)*5.2,2))*.12)*PH*1.05);
-        treeH[x]=84-Math.floor(hash2(x,19)*4+(x%4===0?2:0));
-        hillH[x]=84-Math.floor(fbm(nx*2.6+4.2,1.5,3)*14);
-        cityH[x]=95-Math.floor((.24+hash2(Math.floor(nx*18),42)*.48)*PH*.65);
-      }
-      const PAL_AUR=[[14,34,62],[24,132,126],[52,218,154],[130,248,214],[170,138,248]];
-
-      function renderPixelScene(t) {
-        const sc=state.scene, dusk=state.pixSkyMode==='dusk'||(state.pixSkyMode==='auto'&&state.theme==='tokoyo');
-        if (sc==='doorway') {
-          const dCx=112, dHW=14, dTop=36, dBot=84;
-          const getSky=(x,y)=>sampleCloud(x/PW,y/dBot,x,y,t,.012,dusk)||(dusk&&y/dBot<.55&&hash2(x*5+3,y*7+9)>.994?[255,244,214]:skyBandColor(y/dBot,x,y,dusk?DUSK_BANDS:DAY_BANDS));
-          for (let y=0;y<PH;y++) for (let x=0;x<PW;x++) {
-            let rgb;
-            if (y>=dTop&&y<=dBot&&Math.abs(x-dCx)<=dHW) {
-              if (y<=dTop+1||Math.abs(x-dCx)>=dHW-1) rgb=[250,246,236];
-              else if (state.doorLocked) rgb=Math.hypot(x-(dCx+dHW-4),y-62)<=1.6?[220,58,48]:(x===dCx||y===58)?[190,185,176]:[234,228,214];
-              else { const lx=dCx-dHW+10; if(x<lx) rgb=(y===42||y===62)?[208,202,190]:[242,236,224]; else if(x===lx) rgb=[148,144,138]; else { const pn=(y-dTop)/(dBot-dTop); rgb=(pn>.76||(hash2(x,y+Math.floor(t*7))>.94&&pn>.3))?[255,244,176]:pn>.45?skyBandColor((pn-.45)*3,x,y,[[200,66,94],[244,148,98],[255,232,148]]):[36,30,86]; } }
-            } else if (y<=dBot) rgb=y>=hillH[x]?(dusk?[34,26,56]:[38,78,94]):getSky(x,y);
-            else {
-              const dist=y-dBot, rx=Math.max(0,Math.min(PW-1,Math.round(x+Math.sin(dist*.45-t*2.8+x*.06)*2.1))), my=dBot-dist;
-              if (my>=dTop&&my<=dBot&&Math.abs(rx-dCx)<=dHW) { if(!state.doorLocked&&Math.abs(rx-dCx)<dHW-2&&dist<34){const f=1-dist/34;rgb=hash2(x,y+Math.floor(t*8))>.3?[Math.round(140+115*f),Math.round(110+125*f),Math.round(90+70*f)]:[60,98,148];}else rgb=[180,192,208]; }
-              else if (my>=0&&my<hillH[rx]) { const s=getSky(rx,my); rgb=[Math.round(s[0]*(dusk?.65:.74)),Math.round(s[1]*(dusk?.55:.82)),Math.round(s[2]*(dusk?.75:.92))]; }
-              else rgb=dusk?[28,22,48]:[26,68,110];
-              if (dist%4===0&&Math.sin(x*.2+t*2+dist)>.87) rgb=[255,250,230];
-            }
-            setPx(x,y,rgb[0],rgb[1],rgb[2]);
-          }
-        } else if (sc==='aurora') {
-          const cabX=152, cabY=81;
-          const getA=(x,y)=>{
-            const nx=x/PW, ny=y/84, b1=Math.exp(-Math.abs(ny-(.24+.12*Math.sin(nx*5.4+t*.45)+(fbm(nx*3.4-t*.18,ny*2.2,3)-.5)*.16))*13)*(.55+.65*vnoise(nx*12-t*.6,ny*6)), b2=Math.exp(-Math.abs(ny-(.38+.09*Math.cos(nx*4.1-t*.3)+(fbm(nx*4.1+t*.14,ny*2.8,3)-.5)*.14))*16)*(.45+.55*vnoise(nx*15+t*.5,ny*8)), a=Math.min(1,b1*.95+b2*.75);
-            return a>.16?pickRamp(a,x,y,PAL_AUR):hash2(x*3+7,y*5+11)>.991?[226,232,240]:skyBandColor(ny,x,y,[[8,14,32],[12,24,48],[18,36,68]]);
-          };
-          for (let y=0;y<PH;y++) for (let x=0;x<PW;x++) {
-            let rgb;
-            if (Math.abs(x-cabX)<=5&&y>=cabY-2&&y<=84) rgb=(y<cabY&&Math.abs(x-cabX)<=84-y+3)?[88,96,112]:(y===cabY+1&&(x===cabX-2||x===cabX+2))?[252,196,64]:[54,48,46];
-            else if (y<mtnH[x]) rgb=getA(x,y);
-            else if (y<treeH[x]) { const sl=x>0?mtnH[x]-mtnH[x-1]:0; rgb=pickRamp(Math.max(.1,Math.min(.95,.28+(sl<0?.3:-.16)+((y-mtnH[x])<4?.35:0)+fbm(x*.12,y*.12,2)*.25)),x,y,[[20,30,48],[44,58,82],[96,116,142],[216,226,238]]); }
-            else if (y<=84) rgb=[16,28,36];
-            else { const d=y-84,rx=Math.max(0,Math.min(PW-1,Math.round(x+Math.sin(d*.45-t*2.4+x*.08)*1.8))),my=84-d; rgb=(Math.abs(rx-cabX)<=3&&d<26&&hash2(x,y+Math.floor(t*6))>.35)?[245,168,48]:(my>=0&&my<mtnH[rx])?(()=>{const s=getA(rx,my);return[Math.round(s[0]*.72),Math.round(s[1]*.78),Math.round(s[2]*.84)];})():[12,22,40]; }
-            setPx(x,y,rgb[0],rgb[1],rgb[2]);
-          }
-        } else if (sc==='rain') {
-          const stY=96, nX=48;
-          for (let y=0;y<PH;y++) for (let x=0;x<PW;x++) {
-            const sy=cityH[x], rf=((y*.8-x*.4-t*22+hash2(x,1)*16)%12+12)%12;
-            let rgb=skyBandColor(y/stY,x,y,[[10,12,26],[18,22,44],[30,28,58]]);
-            if (Math.abs(x-nX)<=2&&y>sy+5&&y<stY-5) rgb=((y+Math.floor(t*4))%5===0)?[255,150,210]:[236,72,153];
-            else if (y>=sy&&y<stY) rgb=(x%6>=2&&x%6<=3&&y%5>=2&&y%5<=3&&hash2(Math.floor(x/6),Math.floor(y/5))>.58)?(hash2(x,y)>.72?[56,189,248]:[252,211,77]):[22,26,42];
-            else if (y>=stY) rgb=(Math.abs(x-nX)<=4&&hash2(x,y+Math.floor(t*8))>.4)?[236,72,153]:(vnoise(x*.08,y*.14-t*1.5)>.58?[48,118,168]:[18,22,36]);
-            if (rf<1.1&&(x%3===0)) rgb=(x%9===0)?[244,114,182]:[96,185,248];
-            setPx(x,y,rgb[0],rgb[1],rgb[2]);
-          }
-        } else if (sc==='train') {
-          const seaY=66, trY=90, trX=Math.floor(((t*36)%(PW+140))-120);
-          for (let y=0;y<PH;y++) for (let x=0;x<PW;x++) {
-            let rgb = y<seaY ? (sampleCloud(x/PW,y/seaY,x,y,t,.008,false)||skyBandColor(y/seaY,x,y,DAY_BANDS))
-              : y<trY ? ((Math.abs(x-140)<28&&hash2(x,y+Math.floor(t*5))>.72)?[255,248,210]:skyBandColor((y-seaY)/(trY-seaY),x,y,[[32,110,178],[46,138,202],[92,174,218]]))
-              : y<trY+4?[76,72,68]:skyBandColor((y-trY)/35,x,y,[[48,92,62],[34,68,48]]);
-            if (y>=trY-13&&y<trY&&x>=trX&&x<trX+108) { const rx=(x-trX)%36; rgb=rx>=33?[30,32,36]:(y===trY-13||y===trY-1)?[54,58,64]:(y>=trY-10&&y<=trY-7&&rx>=4&&rx<=29&&rx%6>=1&&rx%6<=4)?[56,128,184]:y===trY-5?[194,59,43]:[244,236,214]; }
-            const pX=Math.floor((x+t*48)%80); if(pX<2&&y>18&&y<trY+18)rgb=[38,34,32]; if(y===24+Math.round(Math.sin((pX/80)*Math.PI)*7))rgb=[46,44,48];
-            setPx(x,y,rgb[0],rgb[1],rgb[2]);
-          }
-        } else if (sc==='torus') {
-          for (let y=0;y<PH;y++) for (let x=0;x<PW;x++) setPx(x,y,10,12,22);
-          const zb=new Float32Array(PW*PH), A=t*.9, B=t*.45;
-          for (let j=0;j<6.283;j+=.035) for (let i=0;i<6.283;i+=.016) {
-            const ct=Math.cos(j),st=Math.sin(j),sp=Math.sin(i),cp=Math.cos(i),cA=Math.cos(A),sA=Math.sin(A),cB=Math.cos(B),sB=Math.sin(B),h2=ct+2.1;
-            const D=1/(sp*h2*sA+st*cA+4.8),t2=sp*h2*cA-st*sA,x=Math.floor(PW/2+68*D*(cp*h2*cB-t2*sB)),y=Math.floor(PH/2+68*D*(cp*h2*sB+t2*cB));
-            if (x>=0&&x<PW&&y>=0&&y<PH&&D>zb[x+PW*y]) { zb[x+PW*y]=D; const c=pickRamp(Math.max(.05,Math.min(1,(((st*sA-sp*ct*cA)*cB-sp*ct*sA-st*cA-cp*ct*sB)+.35)*.74)),x,y,[[92,24,32],[194,59,43],[244,148,76],[255,238,162]]); setPx(x,y,c[0],c[1],c[2]); }
-          }
-        }
-        offX.putImageData(imgData,0,0);
-        const target=state.ws==='pixel'?studPC:miniPC, tx=target.getContext('2d');
-        tx.imageSmoothingEnabled=false; tx.drawImage(offC,0,0);
-      }
-
       function setScene(name) {
         if (!SCENES.includes(name)) return;
         state.scene=name; localStorage.setItem('suzume.scene',name);
@@ -1015,9 +1060,10 @@
       $('#pix-play-btn').addEventListener('click',()=>{state.pixPlaying=!state.pixPlaying;$('#pix-play-btn').textContent=state.pixPlaying?'[pause]':'[play]';});
       $('#pix-dusk-btn').addEventListener('click',()=>{const o=['auto','day','dusk'];state.pixSkyMode=o[(o.indexOf(state.pixSkyMode)+1)%3];$('#pix-dusk-btn').textContent=`[sky: ${state.pixSkyMode}]`;});
       function exportPng() {
-        const exp=document.createElement('canvas'); exp.width=800; exp.height=500;
-        const ex=exp.getContext('2d'); ex.imageSmoothingEnabled=false; ex.drawImage(offC,0,0,800,500);
-        const a=document.createElement('a'); a.href=exp.toDataURL('image/png'); a.download=`${state.scene}-200x125.png`; a.click(); toast('exported 800x500 png');
+        const src = state.ws==='pixel' ? studPC : miniPC;
+        const exp=document.createElement('canvas'); exp.width=src.width*4; exp.height=src.height*4;
+        const ex=exp.getContext('2d'); ex.imageSmoothingEnabled=false; ex.drawImage(src,0,0,exp.width,exp.height);
+        const a=document.createElement('a'); a.href=exp.toDataURL('image/png'); a.download=`${state.scene}-${exp.width}x${exp.height}.png`; a.click(); toast(`exported ${exp.width}x${exp.height} png`);
       }
       $('#mini-png-btn').addEventListener('click',exportPng); $('#pix-export-btn').addEventListener('click',exportPng);
 
@@ -1025,7 +1071,15 @@
       (function masterLoop(ts) {
         if (!lTs) lTs=ts; const dt=Math.min(.05,(ts-lTs)/1000); lTs=ts; bgT+=dt;
         if (state.pixPlaying) pT+=dt*state.pixSpeed;
-        if (ts-lDr>75) { lDr=ts; renderPixelWallpaper(bgT); drawDaijinAndChair(bgT); if (state.ws==='desktop'||state.ws==='pixel') renderPixelScene(pT); }
+        if (ts-lDr>75) {
+          lDr=ts;
+          syncPixelSizes();
+          renderPixelTo(bgC, 'doorway', state.theme==='tokoyo', bgT, true);
+          drawDaijinAndChair(bgT);
+          const dusk = state.pixSkyMode==='dusk'||(state.pixSkyMode==='auto'&&state.theme==='tokoyo');
+          if (state.ws==='desktop') renderPixelTo(miniPC, state.scene, dusk, pT, false);
+          if (state.ws==='pixel') renderPixelTo(studPC, state.scene, dusk, pT, false);
+        }
         requestAnimationFrame(masterLoop);
       })(0);
 
@@ -1042,7 +1096,7 @@
         {l:'theme: obsidian',t:'theme',r:()=>setTheme('obsidian')},
         {l:'theme: archival paper',t:'theme',r:()=>setTheme('paper')},
         {l:'workspace: desktop (tiled)',t:'1',r:()=>setWorkspace('desktop')},
-        {l:'workspace: pixel (200x125 studio)',t:'2',r:()=>setWorkspace('pixel')},
+        {l:'workspace: pixel (studio)',t:'2',r:()=>setWorkspace('pixel')},
         {l:'workspace: audio (spotify & cava)',t:'3',r:()=>setWorkspace('audio')},
         {l:'workspace: diary (daily log)',t:'4',r:()=>setWorkspace('notes')},
         {l:'pixel: suzume doorway',t:'scene',r:()=>setScene('doorway')},
@@ -1081,7 +1135,7 @@
       });
 
       applySpotify(state.spUrl); setDoorLocked(state.doorLocked,true); setTheme(state.theme); setScene(state.scene); setWorkspace(state.ws);
-      renderPixelWallpaper(0); drawDaijinAndChair(0);
+      syncPixelSizes(); renderPixelTo(bgC,'doorway',state.theme==='tokoyo',0,true); drawDaijinAndChair(0);
     })();
   </script>
 </body>
