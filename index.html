@@ -21,18 +21,23 @@
     button { cursor:pointer; }
     .app-shell { position:relative; z-index:1; display:grid; grid-template-rows:38px 1fr 26px; height:100vh; padding:8px; gap:8px; }
     .topbar { display:flex; align-items:center; justify-content:space-between; gap:6px; min-width:0; }
-    .bar-group { display:flex; align-items:center; gap:3px; background:var(--surface); backdrop-filter:blur(var(--blur)); border:1px solid var(--border); border-radius:var(--radius); padding:3px; height:34px; }
-    .ws-pill, .bar-btn { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:var(--radius-pill); color:var(--text-muted); font-size:11.5px; white-space:nowrap; }
+    .bar-group { display:flex; align-items:center; gap:2px; background:var(--surface); backdrop-filter:blur(var(--blur)); border:1px solid var(--border); border-radius:var(--radius); padding:3px; height:34px; }
+    .ws-pill, .bar-btn { display:inline-flex; align-items:center; gap:4px; padding:2px 6px; border-radius:var(--radius-pill); color:var(--text-muted); font-size:11px; white-space:nowrap; }
     .ws-pill:hover, .bar-btn:hover { background:var(--surface-hover); color:var(--text); }
     .ws-pill.active { background:var(--accent); color:var(--accent-fg); font-weight:600; }
-    .ws-num { opacity:.65; font-size:10.5px; }
-    .bar-center { flex:1; max-width:440px; justify-content:space-between; padding:3px 6px; overflow:hidden; }
-    .now-playing-mini { display:flex; align-items:center; gap:7px; min-width:0; flex:1; }
+    .ws-num { opacity:.65; font-size:10px; }
+    .bar-center { flex:1; max-width:340px; justify-content:space-between; padding:3px 6px; overflow:hidden; }
+    .now-playing-mini { display:flex; align-items:center; gap:6px; min-width:0; flex:1; }
     .dot { width:7px; height:7px; border-radius:50%; background:var(--text-dim); flex-shrink:0; }
     .dot.live { background:var(--ok); box-shadow:0 0 6px var(--ok); }
-    .mini-track-text { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:11.5px; color:var(--text-muted); }
+    .mini-track-text { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:11px; color:var(--text-muted); }
     .bar-btn strong { color:var(--text); font-weight:600; }
     .bar-btn.sealed, .bar-btn.on { color:var(--accent); font-weight:600; }
+
+    .wx-pop { position:fixed; top:48px; right:12px; z-index:90; display:none; align-items:center; gap:5px; padding:6px 8px; background:var(--surface); backdrop-filter:blur(var(--blur)); border:1px solid var(--border-active); border-radius:var(--radius); box-shadow:0 10px 28px rgba(0,0,0,.35); flex-wrap:wrap; }
+    .wx-pop.open { display:flex; }
+    .wx-pop input { border:1px solid var(--border); background:var(--surface-2); padding:3px 7px; font-size:11.5px; width:135px; border-radius:var(--radius-pill); }
+
     .workspace-frame { display:grid; grid-template-columns:205px 1fr; gap:8px; min-height:0; transition:opacity 180ms ease, transform 180ms ease; }
     .app-shell.peeking .workspace-frame { opacity:0; pointer-events:none; transform:scale(.985); }
     .sidebar, .panel { background:var(--surface); backdrop-filter:blur(var(--blur)); border:1px solid var(--border); border-radius:var(--radius); display:flex; flex-direction:column; min-width:0; min-height:0; overflow:hidden; }
@@ -123,7 +128,6 @@
     .track-list { border-top:1px solid var(--border); padding-top:8px; display:flex; flex-direction:column; gap:3px; }
     canvas#viz-canvas { width:100%; height:100%; display:block; }
 
-    /* DIARY + SECRET LOCK SCREEN */
     #view-notes { grid-template-columns:230px 1fr; grid-template-rows:1fr; }
     .diary-list { flex:1; overflow-y:auto; padding:6px; display:flex; flex-direction:column; gap:3px; }
     .diary-entry-btn { width:100%; text-align:left; padding:6px 8px; border-radius:var(--radius-pill); color:var(--text-muted); display:flex; flex-direction:column; gap:2px; }
@@ -182,6 +186,8 @@
         <button class="bar-btn" id="open-palette-btn"><span>cmd</span><span class="kbd">^K</span></button>
       </div>
       <div class="bar-group">
+        <button class="bar-btn" id="wx-btn" title="Live weather (click to set city / auto-sky)">--°C</button>
+        <button class="bar-btn" id="bat-btn" title="System battery status">bat: --</button>
         <button class="bar-btn" id="pomo-toggle-btn"><span id="pomo-mode-lbl">focus</span> <strong id="pomo-time">25:00</strong></button>
         <button class="bar-btn" id="pomo-reset-btn">[↺]</button>
         <button class="bar-btn" id="door-lock-btn"><span>door:</span><strong id="door-state-label">open</strong></button>
@@ -191,6 +197,14 @@
         <button class="bar-btn" id="clock-btn">00:00:00</button>
       </div>
     </header>
+
+    <form class="wx-pop" id="wx-pop">
+      <input id="wx-city-in" type="text" placeholder="city (e.g. Jakarta)..." autocomplete="off" />
+      <button type="submit" class="t-btn primary">[set]</button>
+      <button type="button" class="t-btn" id="wx-gps-btn">[gps]</button>
+      <button type="button" class="t-btn" id="wx-auto-btn">[auto-sky: off]</button>
+      <button type="button" class="t-btn" id="wx-close-btn">[x]</button>
+    </form>
 
     <div class="workspace-frame">
       <aside class="sidebar">
@@ -248,7 +262,7 @@
               <div class="term-output" id="term-output"></div>
               <form class="term-input-row" id="term-form">
                 <span class="prompt-prefix" id="term-prompt-prefix">suzume@tojime:~$</span>
-                <input id="term-input" type="text" placeholder="try 'help', 'rain', 'pomo', 'lock', 'scene train'..." autocomplete="off" spellcheck="false" />
+                <input id="term-input" type="text" placeholder="try 'help', 'wx Tokyo', 'bat', 'rain', 'lock'..." autocomplete="off" spellcheck="false" />
               </form>
             </div>
 
@@ -382,10 +396,7 @@
           <div class="panel">
             <div class="panel-header">
               <div class="panel-title">diary index</div>
-              <div class="panel-actions">
-                <button class="t-btn primary" id="diary-today-btn">[+ today]</button>
-                <button class="t-btn" id="diary-new-btn">[+ new]</button>
-              </div>
+              <div class="panel-actions"><button class="t-btn primary" id="diary-today-btn">[+ today]</button><button class="t-btn" id="diary-new-btn">[+ new]</button></div>
             </div>
             <div class="sidebar-search"><input id="diary-search" type="text" placeholder="search entries..." autocomplete="off" /></div>
             <div class="diary-list" id="diary-list"></div>
@@ -403,7 +414,7 @@
               </div>
             </div>
             <form class="pass-bar" id="pass-bar">
-              <span style="font-size:11px;color:var(--text-muted);" id="pass-bar-lbl">passcode:</span>
+              <span style="font-size:11px;color:var(--text-muted);">passcode:</span>
               <input class="lock-input" id="pass-in-1" type="password" placeholder="new passcode" autocomplete="off" style="width:130px;padding:3px 7px;" />
               <input class="lock-input" id="pass-in-2" type="password" placeholder="confirm" autocomplete="off" style="width:130px;padding:3px 7px;" />
               <button type="submit" class="t-btn primary">[save pass]</button>
@@ -463,7 +474,8 @@
         peeking: false, pixPlaying: true, pixSpeed: 1, pixSkyMode: 'auto', clock24h: true,
         startTime: Date.now(), daijinAwakeUntil: 0,
         spUrl: localStorage.getItem('suzume.spotify') || 'https://open.spotify.com/embed/track/7LHAKF7pBqHch8o6Yo0ad5?utm_source=generator&theme=0',
-        profile: JSON.parse(localStorage.getItem('suzume.profile') || '{"host":"suzume@tojime","region":"Kyushu -> Tokyo","comp":"3-leg chair, Daijin"}')
+        profile: JSON.parse(localStorage.getItem('suzume.profile') || '{"host":"suzume@tojime","region":"Kyushu -> Tokyo","comp":"3-leg chair, Daijin"}'),
+        wx: JSON.parse(localStorage.getItem('suzume.wx') || '{"city":"Jakarta","lat":-6.2088,"lon":106.8456,"auto":false}')
       };
 
       const toastEl = $('#toast'); let toastT = null;
@@ -518,6 +530,87 @@
       $('#goto-audio-btn').addEventListener('click', () => setWorkspace('audio'));
       $('#goto-notes-btn').addEventListener('click', () => setWorkspace('notes'));
 
+      /* =====================================================================
+       * LIVE WEATHER (OPEN-METEO) + BATTERY STATUS
+       * =================================================================== */
+      const wmoLabel = c => c===0?'clear':c<=3?'cloudy':c<=48?'fog':(c<=67||(c>=80&&c<=82))?'rain':(c<=77||c>=85)?'snow':'storm';
+      let lastWxSummary = '--';
+      async function fetchWeather(quiet = true) {
+        try {
+          const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${state.wx.lat}&longitude=${state.wx.lon}&current=temperature_2m,weather_code,is_day`);
+          if (!r.ok) throw new Error();
+          const d = await r.json(), cur = d.current;
+          const temp = Math.round(cur.temperature_2m), cond = wmoLabel(cur.weather_code);
+          lastWxSummary = `${state.wx.city} ${temp}°C ${cond}`;
+          $('#wx-btn').textContent = `${temp}°C • ${cond}`;
+          if (state.wx.auto) {
+            setTheme(cur.is_day ? 'suzume' : 'tokoyo');
+            if (cond === 'rain' || cond === 'storm') setScene('rain');
+          }
+          if (!quiet) toast(lastWxSummary);
+        } catch {
+          $('#wx-btn').textContent = 'wx: off';
+        }
+      }
+      async function setWxCity(city) {
+        try {
+          const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&format=json`);
+          const d = await r.json();
+          if (!d.results?.length) return toast('city not found');
+          const hit = d.results[0];
+          state.wx.city = hit.name; state.wx.lat = hit.latitude; state.wx.lon = hit.longitude;
+          localStorage.setItem('suzume.wx', JSON.stringify(state.wx));
+          await fetchWeather(false);
+        } catch { toast('weather lookup failed'); }
+      }
+      $('#wx-btn').addEventListener('click', () => {
+        const open = $('#wx-pop').classList.toggle('open');
+        if (open) { $('#wx-city-in').value = state.wx.city; $('#wx-city-in').focus(); }
+      });
+      $('#wx-close-btn').addEventListener('click', () => $('#wx-pop').classList.remove('open'));
+      $('#wx-pop').addEventListener('submit', e => {
+        e.preventDefault();
+        const c = $('#wx-city-in').value.trim();
+        if (c) setWxCity(c);
+        $('#wx-pop').classList.remove('open');
+      });
+      $('#wx-gps-btn').addEventListener('click', () => {
+        if (!navigator.geolocation) return toast('no gps api');
+        navigator.geolocation.getCurrentPosition(pos => {
+          state.wx.city = 'GPS'; state.wx.lat = pos.coords.latitude; state.wx.lon = pos.coords.longitude;
+          localStorage.setItem('suzume.wx', JSON.stringify(state.wx));
+          fetchWeather(false); $('#wx-pop').classList.remove('open');
+        }, () => toast('gps denied'));
+      });
+      $('#wx-auto-btn').textContent = `[auto-sky: ${state.wx.auto?'on':'off'}]`;
+      $('#wx-auto-btn').addEventListener('click', () => {
+        state.wx.auto = !state.wx.auto;
+        localStorage.setItem('suzume.wx', JSON.stringify(state.wx));
+        $('#wx-auto-btn').textContent = `[auto-sky: ${state.wx.auto?'on':'off'}]`;
+        fetchWeather(false);
+      });
+      fetchWeather(true); setInterval(() => fetchWeather(true), 600000);
+
+      let batRef = null;
+      function renderBattery() {
+        if (!batRef) { $('#bat-btn').textContent = 'bat: n/a'; return; }
+        const pct = Math.round(batRef.level * 100);
+        $('#bat-btn').textContent = `bat: ${pct}%${batRef.charging ? '+' : ''}`;
+        $('#bat-btn').classList.toggle('on', batRef.charging);
+      }
+      if (navigator.getBattery) {
+        navigator.getBattery().then(b => {
+          batRef = b; renderBattery();
+          b.addEventListener('levelchange', renderBattery);
+          b.addEventListener('chargingchange', renderBattery);
+        }).catch(() => renderBattery());
+      } else renderBattery();
+      $('#bat-btn').addEventListener('click', () => {
+        if (!batRef) return toast('battery api unsupported in this browser');
+        const pct = Math.round(batRef.level * 100);
+        toast(`${pct}% • ${batRef.charging ? 'charging' : 'on battery'}`);
+      });
+
       // Search + Quick Links
       const BANGS = {
         '!yt': q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`,
@@ -530,14 +623,9 @@
         '!d': q => `https://duckduckgo.com/?q=${encodeURIComponent(q)}`
       };
       $('#engine-toggle-btn').textContent = `[${state.engine}]`;
-      $('#engine-toggle-btn').addEventListener('click', () => {
-        state.engine = state.engine === 'ddg' ? 'google' : 'ddg';
-        localStorage.setItem('suzume.engine', state.engine);
-        $('#engine-toggle-btn').textContent = `[${state.engine}]`;
-      });
+      $('#engine-toggle-btn').addEventListener('click', () => { state.engine = state.engine==='ddg'?'google':'ddg'; localStorage.setItem('suzume.engine', state.engine); $('#engine-toggle-btn').textContent = `[${state.engine}]`; });
       $('#web-search-form').addEventListener('submit', e => {
-        e.preventDefault();
-        const raw = $('#web-search-input').value.trim(); if (!raw) return;
+        e.preventDefault(); const raw = $('#web-search-input').value.trim(); if (!raw) return;
         const first = raw.split(/\s+/)[0].toLowerCase();
         const url = BANGS[first] ? BANGS[first](raw.slice(first.length).trim())
           : (/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(raw) && !raw.includes(' ')) ? (/^https?:\/\//i.test(raw) ? raw : `https://${raw}`)
@@ -551,122 +639,71 @@
         const bar = $('#quick-links-bar'); bar.innerHTML = '';
         links.forEach((lk, i) => {
           const a = document.createElement('a'); a.className='q-link'; a.href=lk.url; a.target='_blank'; a.rel='noopener'; a.textContent=lk.name;
-          if (editingLinks) {
-            const x = document.createElement('span'); x.className='q-del'; x.textContent='×';
-            x.addEventListener('click', ev => { ev.preventDefault(); links.splice(i,1); localStorage.setItem('suzume.links',JSON.stringify(links)); renderLinks(); });
-            a.appendChild(x);
-          }
+          if (editingLinks) { const x=document.createElement('span'); x.className='q-del'; x.textContent='×'; x.addEventListener('click',ev=>{ev.preventDefault();links.splice(i,1);localStorage.setItem('suzume.links',JSON.stringify(links));renderLinks();}); a.appendChild(x); }
           bar.appendChild(a);
         });
         const af = document.createElement('form'); af.className=`add-link-form ${editingLinks?'open':''}`;
         af.innerHTML = `<input id="lk-n" placeholder="label" /><input id="lk-u" placeholder="https://..." /><button type="submit" class="t-btn primary">[add]</button>`;
-        af.addEventListener('submit', e => {
-          e.preventDefault(); const n=$('#lk-n',af).value.trim(), u=$('#lk-u',af).value.trim(); if (!n||!u) return;
-          links.push({ name:n, url:/^https?:\/\//i.test(u)?u:`https://${u}` });
-          localStorage.setItem('suzume.links',JSON.stringify(links)); renderLinks();
-        });
+        af.addEventListener('submit', e => { e.preventDefault(); const n=$('#lk-n',af).value.trim(), u=$('#lk-u',af).value.trim(); if(!n||!u)return; links.push({name:n,url:/^https?:\/\//i.test(u)?u:`https://${u}`}); localStorage.setItem('suzume.links',JSON.stringify(links)); renderLinks(); });
         bar.appendChild(af);
         const eb = document.createElement('button'); eb.type='button'; eb.className='t-btn'; eb.textContent=editingLinks?'[done]':'[+ links]';
-        eb.addEventListener('click', () => { editingLinks=!editingLinks; renderLinks(); });
-        bar.appendChild(eb);
+        eb.addEventListener('click', () => { editingLinks=!editingLinks; renderLinks(); }); bar.appendChild(eb);
       }
       renderLinks();
 
       // Spotify Auto-Embedder
-      const DEFAULT_SP = [
-        { label: 'suzume track', type: 'track', id: '7LHAKF7pBqHch8o6Yo0ad5', fixed: true },
-        { label: 'suzume ep', type: 'album', id: '7HT4WPE6gHPxrRmgzhhTMr', fixed: true }
-      ];
+      const DEFAULT_SP = [{label:'suzume track',type:'track',id:'7LHAKF7pBqHch8o6Yo0ad5',fixed:true},{label:'suzume ep',type:'album',id:'7HT4WPE6gHPxrRmgzhhTMr',fixed:true}];
       let spList = JSON.parse(localStorage.getItem('suzume.spList') || 'null') || DEFAULT_SP;
-      function parseSpotifyInput(raw) {
-        const m = raw.trim().match(/(?:open\.spotify\.com\/(?:embed\/|intl-[a-z-]+\/)?|spotify[:/])(track|album|playlist|artist|show|episode)[:/]([a-zA-Z0-9]+)/i);
-        return m ? { type:m[1].toLowerCase(), id:m[2], url:`https://open.spotify.com/embed/${m[1].toLowerCase()}/${m[2]}?utm_source=generator&theme=0` } : null;
-      }
+      function parseSpotifyInput(raw) { const m=raw.trim().match(/(?:open\.spotify\.com\/(?:embed\/|intl-[a-z-]+\/)?|spotify[:/])(track|album|playlist|artist|show|episode)[:/]([a-zA-Z0-9]+)/i); return m?{type:m[1].toLowerCase(),id:m[2],url:`https://open.spotify.com/embed/${m[1].toLowerCase()}/${m[2]}?utm_source=generator&theme=0`}:null; }
       function renderSpPresets() {
-        const host = $('#sp-presets'); host.innerHTML = '';
-        spList.forEach((item, i) => {
-          const url = `https://open.spotify.com/embed/${item.type}/${item.id}?utm_source=generator&theme=0`;
-          const btn = document.createElement('button'); btn.type='button';
-          btn.className = `t-btn ${state.spUrl.includes(`/${item.type}/${item.id}`) ? 'primary' : ''}`;
-          btn.textContent = item.label;
-          if (!item.fixed) {
-            const del = document.createElement('span'); del.className='q-del'; del.textContent='×';
-            del.addEventListener('click', ev => { ev.stopPropagation(); spList.splice(i,1); localStorage.setItem('suzume.spList',JSON.stringify(spList)); renderSpPresets(); });
-            btn.appendChild(del);
-          }
-          btn.addEventListener('click', () => applySpotify(url, item.label));
-          host.appendChild(btn);
-        });
+        const host=$('#sp-presets'); host.innerHTML='';
+        spList.forEach((item,i)=>{ const url=`https://open.spotify.com/embed/${item.type}/${item.id}?utm_source=generator&theme=0`; const btn=document.createElement('button'); btn.type='button'; btn.className=`t-btn ${state.spUrl.includes(`/${item.type}/${item.id}`)?'primary':''}`; btn.textContent=item.label; if(!item.fixed){const del=document.createElement('span');del.className='q-del';del.textContent='×';del.addEventListener('click',ev=>{ev.stopPropagation();spList.splice(i,1);localStorage.setItem('suzume.spList',JSON.stringify(spList));renderSpPresets();});btn.appendChild(del);} btn.addEventListener('click',()=>applySpotify(url,item.label)); host.appendChild(btn); });
       }
-      function applySpotify(embedUrl, label = '') {
-        state.spUrl = embedUrl; localStorage.setItem('suzume.spotify', embedUrl);
-        $('#desktop-spotify-frame').src = embedUrl; $('#audio-spotify-frame').src = embedUrl;
-        const m = embedUrl.match(/embed\/([a-z]+)\/([a-zA-Z0-9]+)/);
-        $('#desktop-sp-label').textContent = label || (m ? `${m[1]} (${m[2].slice(0,6)})` : 'spotify');
-        renderSpPresets();
+      function applySpotify(embedUrl, label='') {
+        state.spUrl=embedUrl; localStorage.setItem('suzume.spotify',embedUrl); $('#desktop-spotify-frame').src=embedUrl; $('#audio-spotify-frame').src=embedUrl;
+        const m=embedUrl.match(/embed\/([a-z]+)\/([a-zA-Z0-9]+)/); $('#desktop-sp-label').textContent=label||(m?`${m[1]} (${m[2].slice(0,6)})`:'spotify'); renderSpPresets();
       }
-      function tryAutoEmbed(inputEl, closeBar = false) {
-        const parsed = parseSpotifyInput(inputEl.value); if (!parsed) return false;
-        const ex = spList.find(x => x.type === parsed.type && x.id === parsed.id);
-        const label = ex ? ex.label : `${parsed.type}:${parsed.id.slice(0,6)}`;
-        if (!ex) { spList.push({ label, type:parsed.type, id:parsed.id }); localStorage.setItem('suzume.spList', JSON.stringify(spList)); }
-        applySpotify(parsed.url, label); inputEl.value = '';
-        if (closeBar) $('#desktop-sp-bar').classList.remove('open');
-        toast(`embedded ${parsed.type}`); return true;
+      function tryAutoEmbed(inputEl, closeBar=false) {
+        const parsed=parseSpotifyInput(inputEl.value); if(!parsed) return false;
+        const ex=spList.find(x=>x.type===parsed.type&&x.id===parsed.id), label=ex?ex.label:`${parsed.type}:${parsed.id.slice(0,6)}`;
+        if(!ex){spList.push({label,type:parsed.type,id:parsed.id});localStorage.setItem('suzume.spList',JSON.stringify(spList));}
+        applySpotify(parsed.url,label); inputEl.value=''; if(closeBar)$('#desktop-sp-bar').classList.remove('open'); toast(`embedded ${parsed.type}`); return true;
       }
-      $('#sp-url-input').addEventListener('input', () => tryAutoEmbed($('#sp-url-input')));
-      $('#desktop-sp-input').addEventListener('input', () => tryAutoEmbed($('#desktop-sp-input'), true));
-      $('#sp-form').addEventListener('submit', e => { e.preventDefault(); if (!tryAutoEmbed($('#sp-url-input'))) toast('paste a spotify link, uri, or <iframe>'); });
-      $('#desktop-sp-toggle').addEventListener('click', () => { const b=$('#desktop-sp-bar'); if (b.classList.toggle('open')) setTimeout(()=>$('#desktop-sp-input').focus(),10); });
+      $('#sp-url-input').addEventListener('input',()=>tryAutoEmbed($('#sp-url-input')));
+      $('#desktop-sp-input').addEventListener('input',()=>tryAutoEmbed($('#desktop-sp-input'),true));
+      $('#sp-form').addEventListener('submit',e=>{e.preventDefault();if(!tryAutoEmbed($('#sp-url-input')))toast('paste a spotify link, uri, or <iframe>');});
+      $('#desktop-sp-toggle').addEventListener('click',()=>{const b=$('#desktop-sp-bar');if(b.classList.toggle('open'))setTimeout(()=>$('#desktop-sp-input').focus(),10);});
       renderSpPresets();
 
       // Unwarped Square-Pixel Engine
-      const hash2 = (x, y) => { let n = (x*374761393 + y*668265263)^0x5bf03635; n = Math.imul(n^(n>>>13), 1274126177); return ((n^(n>>>16))>>>0)/4294967295; };
-      const vnoise = (x, y) => { const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,ux=fx*fx*(3-2*fx),uy=fy*fy*(3-2*fy),a=hash2(ix,iy),b=hash2(ix+1,iy),c=hash2(ix,iy+1),d=hash2(ix+1,iy+1); return a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy; };
-      const fbm = (x, y, oct=4) => { let v=0,a=.5,f=1; for(let i=0;i<oct;i++){v+=a*vnoise(x*f,y*f);f*=2.03;a*=.5;} return v; };
-      const B4 = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => v/16 - .5);
-      function skyBandColor(ny, x, y, bands) {
-        const sc = Math.max(0, Math.min(bands.length-1.001, ny*(bands.length-1))), i = Math.floor(sc), f = sc - i, b = B4[(x&3)+((y&3)<<2)];
-        return bands[Math.min(bands.length-1, ((f>.34&&f<.66&&f+b*.45>.5)||f>=.66)?i+1:i)];
-      }
-      const PUFFS = [
-        {cx:.18,cy:.56,r:.15},{cx:.25,cy:.41,r:.13},{cx:.32,cy:.54,r:.13},{cx:.23,cy:.61,r:.11},{cx:.11,cy:.62,r:.09},
-        {cx:.59,cy:.48,r:.12},{cx:.66,cy:.34,r:.15},{cx:.73,cy:.49,r:.13},{cx:.66,cy:.58,r:.10},{cx:.91,cy:.55,r:.12},{cx:.86,cy:.60,r:.09}
-      ];
-      function sampleCloud(nx, ny, x, y, W, H, t, sp, dusk) {
-        const asp = W / H, sx = ((nx+t*sp)%1+1)%1, jit = (vnoise(sx*22*asp,ny*22)-.5)*.11; let mD = -9, tl = 0;
-        for (let i=0;i<PUFFS.length;i++) {
-          const p = PUFFS[i]; let dx = Math.abs(sx-p.cx); if (dx>.5) dx=1-dx;
-          const dy = ny-p.cy, ry = dy>0 ? p.r*.62 : p.r, rx = p.r*1.15, ins = 1 - Math.hypot((dx*asp)/rx, dy/ry) + jit;
-          if (ins > mD) { mD = ins; tl = dusk ? (dy/ry)*.65+.35 : (-dy/ry)*.72 - ((sx-p.cx)*asp/rx)*.22 + .35; }
-        }
-        if (mD <= 0) return null;
-        const sh = Math.max(0, Math.min(1, tl + mD*.28 + B4[(x&3)+((y&3)<<2)]*.15));
-        return dusk ? (sh>.76?[254,212,134]:sh>.54?[236,128,124]:sh>.32?[158,66,98]:[68,36,82]) : (sh>.74?[255,252,244]:sh>.50?[234,243,252]:sh>.28?[178,210,238]:[120,162,206]);
+      const hash2=(x,y)=>{let n=(x*374761393+y*668265263)^0x5bf03635;n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967295;};
+      const vnoise=(x,y)=>{const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,ux=fx*fx*(3-2*fx),uy=fy*fy*(3-2*fy),a=hash2(ix,iy),b=hash2(ix+1,iy),c=hash2(ix,iy+1),d=hash2(ix+1,iy+1);return a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy;};
+      const fbm=(x,y,oct=4)=>{let v=0,a=.5,f=1;for(let i=0;i<oct;i++){v+=a*vnoise(x*f,y*f);f*=2.03;a*=.5;}return v;};
+      const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>v/16-.5);
+      function skyBandColor(ny,x,y,bands){const sc=Math.max(0,Math.min(bands.length-1.001,ny*(bands.length-1))),i=Math.floor(sc),f=sc-i,b=B4[(x&3)+((y&3)<<2)];return bands[Math.min(bands.length-1,((f>.34&&f<.66&&f+b*.45>.5)||f>=.66)?i+1:i)];}
+      const PUFFS=[{cx:.18,cy:.56,r:.15},{cx:.25,cy:.41,r:.13},{cx:.32,cy:.54,r:.13},{cx:.23,cy:.61,r:.11},{cx:.11,cy:.62,r:.09},{cx:.59,cy:.48,r:.12},{cx:.66,cy:.34,r:.15},{cx:.73,cy:.49,r:.13},{cx:.66,cy:.58,r:.10},{cx:.91,cy:.55,r:.12},{cx:.86,cy:.60,r:.09}];
+      function sampleCloud(nx,ny,x,y,W,H,t,sp,dusk){
+        const asp=W/H,sx=((nx+t*sp)%1+1)%1,jit=(vnoise(sx*22*asp,ny*22)-.5)*.11;let mD=-9,tl=0;
+        for(let i=0;i<PUFFS.length;i++){const p=PUFFS[i];let dx=Math.abs(sx-p.cx);if(dx>.5)dx=1-dx;const dy=ny-p.cy,ry=dy>0?p.r*.62:p.r,rx=p.r*1.15,ins=1-Math.hypot((dx*asp)/rx,dy/ry)+jit;if(ins>mD){mD=ins;tl=dusk?(dy/ry)*.65+.35:(-dy/ry)*.72-((sx-p.cx)*asp/rx)*.22+.35;}}
+        if(mD<=0)return null;
+        const sh=Math.max(0,Math.min(1,tl+mD*.28+B4[(x&3)+((y&3)<<2)]*.15));
+        return dusk?(sh>.76?[254,212,134]:sh>.54?[236,128,124]:sh>.32?[158,66,98]:[68,36,82]):(sh>.74?[255,252,244]:sh>.50?[234,243,252]:sh>.28?[178,210,238]:[120,162,206]);
       }
       const DAY_BANDS=[[20,66,144],[34,98,180],[58,138,214],[102,178,234],[158,214,244],[218,240,248]];
       const DUSK_BANDS=[[9,11,30],[22,19,58],[62,25,74],[136,44,82],[214,96,68],[250,186,102]];
       const PAL_AUR=[[14,34,62],[24,132,126],[52,218,154],[130,248,214],[170,138,248]];
-
-      const terrainCache = new Map();
-      function getTerrain(W, H) {
-        const k=`${W}x${H}`; if(terrainCache.has(k)) return terrainCache.get(k);
-        const shore=Math.floor(H*.68), far=new Int16Array(W), near=new Int16Array(W), mtn=new Int16Array(W), tree=new Int16Array(W), city=new Int16Array(W);
-        for (let x=0;x<W;x++) {
-          const nx=x/W, r1=fbm(nx*4.2+1.7,2.3,4), r2=Math.abs(fbm(nx*9+7.1,5.1,3)-.5)*2;
-          far[x]=shore-Math.floor(H*.04)-Math.floor(fbm(nx*3.4+2.1,1.4,3)*H*.10);
-          near[x]=shore-Math.floor(H*.01)-Math.floor(fbm(nx*6+8.3,4.1,3)*H*.055);
-          mtn[x]=shore-Math.floor((Math.pow(r1,1.35)*.36+(1-r2)*.13-Math.exp(-Math.pow((nx-.38)*5.2,2))*.11)*H);
-          tree[x]=shore-Math.floor(hash2(x,19)*Math.max(2,H*.035)+(x%4===0?1:0));
-          city[x]=Math.floor(H*.76)-Math.floor((.24+hash2(Math.floor(nx*18),42)*.46)*H*.64);
-        }
-        const d={shore,far,near,mtn,tree,city}; terrainCache.set(k,d); return d;
+      const terrainCache=new Map();
+      function getTerrain(W,H){
+        const k=`${W}x${H}`;if(terrainCache.has(k))return terrainCache.get(k);
+        const shore=Math.floor(H*.68),far=new Int16Array(W),near=new Int16Array(W),mtn=new Int16Array(W),tree=new Int16Array(W),city=new Int16Array(W);
+        for(let x=0;x<W;x++){const nx=x/W,r1=fbm(nx*4.2+1.7,2.3,4),r2=Math.abs(fbm(nx*9+7.1,5.1,3)-.5)*2;far[x]=shore-Math.floor(H*.04)-Math.floor(fbm(nx*3.4+2.1,1.4,3)*H*.1);near[x]=shore-Math.floor(H*.01)-Math.floor(fbm(nx*6+8.3,4.1,3)*H*.055);mtn[x]=shore-Math.floor((Math.pow(r1,1.35)*.36+(1-r2)*.13-Math.exp(-Math.pow((nx-.38)*5.2,2))*.11)*H);tree[x]=shore-Math.floor(hash2(x,19)*Math.max(2,H*.035)+(x%4===0?1:0));city[x]=Math.floor(H*.76)-Math.floor((.24+hash2(Math.floor(nx*18),42)*.46)*H*.64);}
+        const d={shore,far,near,mtn,tree,city};terrainCache.set(k,d);return d;
       }
 
-      const bgC=$('#bg-scene-canvas'), miniPC=$('#mini-pixel-canvas'), studPC=$('#studio-pixel-canvas'), buffers=new Map();
-      function getBuf(c) { let b=buffers.get(c); if(!b||b.w!==c.width||b.h!==c.height){const ctx=c.getContext('2d');b={ctx,w:c.width,h:c.height,img:ctx.createImageData(c.width,c.height)};buffers.set(c,b);} return b; }
-      function syncPixelSizes() {
-        const bw=Math.max(80,Math.floor(innerWidth/4)), bh=Math.max(60,Math.floor(innerHeight/4));
+      const bgC=$('#bg-scene-canvas'),miniPC=$('#mini-pixel-canvas'),studPC=$('#studio-pixel-canvas'),buffers=new Map();
+      function getBuf(c){let b=buffers.get(c);if(!b||b.w!==c.width||b.h!==c.height){const ctx=c.getContext('2d');b={ctx,w:c.width,h:c.height,img:ctx.createImageData(c.width,c.height)};buffers.set(c,b);}return b;}
+      function syncPixelSizes(){
+        const bw=Math.max(80,Math.floor(innerWidth/4)),bh=Math.max(60,Math.floor(innerHeight/4));
         if(bgC.width!==bw||bgC.height!==bh){bgC.width=bw;bgC.height=bh;$('#sky-dims').textContent=`${bw}x${bh}`;}
         const mr=miniPC.parentElement.getBoundingClientRect();
         if(mr.width>20&&mr.height>20){const mw=Math.max(40,Math.floor(mr.width/3)),mh=Math.max(30,Math.floor(mr.height/3));if(miniPC.width!==mw||miniPC.height!==mh){miniPC.width=mw;miniPC.height=mh;}}
@@ -674,24 +711,19 @@
         if(sr.width>20&&sr.height>20){const sw=Math.max(60,Math.floor(sr.width/4)),sh=Math.max(40,Math.floor(sr.height/4));if(studPC.width!==sw||studPC.height!==sh){studPC.width=sw;studPC.height=sh;$('#studio-pix-dims').textContent=`${sw}x${sh} px • 4x`;}}
       }
 
-      function renderPixelTo(canvas, sc, dusk, t, isBg) {
-        const W=canvas.width, H=canvas.height; if(W<10||H<10)return;
-        const {ctx,img}=getBuf(canvas), px=img.data;
-        const setP=(x,y,r,g,b)=>{const i=(y*W+x)*4;px[i]=r;px[i+1]=g;px[i+2]=b;px[i+3]=255;};
-        if (isBg&&(state.theme==='obsidian'||state.theme==='paper')) {
+      function renderPixelTo(canvas,sc,dusk,t,isBg){
+        const W=canvas.width,H=canvas.height;if(W<10||H<10)return;
+        const{ctx,img}=getBuf(canvas),px=img.data,setP=(x,y,r,g,b)=>{const i=(y*W+x)*4;px[i]=r;px[i+1]=g;px[i+2]=b;px[i+3]=255;};
+        if(isBg&&(state.theme==='obsidian'||state.theme==='paper')){
           const c=state.theme==='paper'?[217,207,177]:[8,8,10];
           for(let i=0;i<W*H*4;i+=4){px[i]=c[0];px[i+1]=c[1];px[i+2]=c[2];px[i+3]=255;}
           if(state.theme==='obsidian')for(let s=0;s<36;s++)setP((s*73+19)%W,(s*41+7)%H,48,50,62);
-          ctx.putImageData(img,0,0); return;
+          ctx.putImageData(img,0,0);return;
         }
-        const tr=getTerrain(W,H), dBot=tr.shore;
-        if (sc==='doorway') {
-          const dH=Math.max(24,Math.floor(H*.42)), dHW=Math.max(7,Math.floor(dH*.27)), dTop=dBot-dH, dCx=isBg?Math.floor(W*.72):Math.floor(W*.54), met=(t*.22)%3.5;
-          const getSky=(x,y)=>{
-            const nx=x/W, ny=y/dBot, cld=sampleCloud(nx,ny,x,y,W,dBot,t,.010,dusk); if(cld)return cld;
-            if(dusk){if(ny<.58&&hash2(x*7+3,y*11+5)>.996)return Math.sin(t*2.5+x)>.3?[255,250,224]:[188,198,228];if(met<1){const mx=Math.floor(W*.15+met*W*.45),my=Math.floor(dBot*.12+met*dBot*.32),dx=mx-x,dy=my-y;if(dx>=0&&dx<12&&Math.abs(dy*3-dx)<=1)return dx<2?[255,252,220]:[248,180,148];}return skyBandColor(ny,x,y,DUSK_BANDS);}
-            return skyBandColor(ny,x,y,DAY_BANDS);
-          };
+        const tr=getTerrain(W,H),dBot=tr.shore;
+        if(sc==='doorway'){
+          const dH=Math.max(24,Math.floor(H*.42)),dHW=Math.max(7,Math.floor(dH*.27)),dTop=dBot-dH,dCx=isBg?Math.floor(W*.72):Math.floor(W*.54),met=(t*.22)%3.5;
+          const getSky=(x,y)=>{const nx=x/W,ny=y/dBot,cld=sampleCloud(nx,ny,x,y,W,dBot,t,.010,dusk);if(cld)return cld;if(dusk){if(ny<.58&&hash2(x*7+3,y*11+5)>.996)return Math.sin(t*2.5+x)>.3?[255,250,224]:[188,198,228];if(met<1){const mx=Math.floor(W*.15+met*W*.45),my=Math.floor(dBot*.12+met*dBot*.32),dx=mx-x,dy=my-y;if(dx>=0&&dx<12&&Math.abs(dy*3-dx)<=1)return dx<2?[255,252,220]:[248,180,148];}return skyBandColor(ny,x,y,DUSK_BANDS);}return skyBandColor(ny,x,y,DAY_BANDS);};
           for(let y=0;y<H;y++)for(let x=0;x<W;x++){
             let rgb;
             if(y>=dTop&&y<=dBot&&Math.abs(x-dCx)<=dHW){
@@ -709,8 +741,8 @@
             }
             setP(x,y,rgb[0],rgb[1],rgb[2]);
           }
-        } else if (sc==='aurora') {
-          const cabX=Math.floor(W*.76), cabY=dBot-3;
+        }else if(sc==='aurora'){
+          const cabX=Math.floor(W*.76),cabY=dBot-3;
           const getA=(x,y)=>{const nx=x/W,ny=y/dBot,b1=Math.exp(-Math.abs(ny-(.24+.12*Math.sin(nx*5.4+t*.45)+(fbm(nx*3.4-t*.18,ny*2.2,3)-.5)*.16))*13)*(.55+.65*vnoise(nx*12-t*.6,ny*6)),b2=Math.exp(-Math.abs(ny-(.38+.09*Math.cos(nx*4.1-t*.3)+(fbm(nx*4.1+t*.14,ny*2.8,3)-.5)*.14))*16)*(.45+.55*vnoise(nx*15+t*.5,ny*8)),a=Math.min(1,b1*.95+b2*.75);return a>.16?skyBandColor(a,x,y,PAL_AUR):hash2(x*3+7,y*5+11)>.991?[226,232,240]:skyBandColor(ny,x,y,[[8,14,32],[12,24,48],[18,36,68]]);};
           for(let y=0;y<H;y++)for(let x=0;x<W;x++){
             let rgb;
@@ -721,8 +753,8 @@
             else{const d=y-dBot,rx=Math.max(0,Math.min(W-1,Math.round(x+Math.sin(d*.45-t*2.4+x*.08)*1.5))),my=dBot-d;rgb=(Math.abs(rx-cabX)<=2&&d<H*.2&&hash2(x,y+Math.floor(t*6))>.35)?[245,168,48]:(my>=0&&my<tr.mtn[rx])?(()=>{const s=getA(rx,my);return[Math.round(s[0]*.72),Math.round(s[1]*.78),Math.round(s[2]*.84)];})():[12,22,40];}
             setP(x,y,rgb[0],rgb[1],rgb[2]);
           }
-        } else if (sc==='rain') {
-          const stY=Math.floor(H*.77), nX=Math.floor(W*.25);
+        }else if(sc==='rain'){
+          const stY=Math.floor(H*.77),nX=Math.floor(W*.25);
           for(let y=0;y<H;y++)for(let x=0;x<W;x++){
             const sy=tr.city[x],rf=((y*.8-x*.4-t*22+hash2(x,1)*16)%12+12)%12;
             let rgb=skyBandColor(y/stY,x,y,[[10,12,26],[18,22,44],[30,28,58]]);
@@ -732,15 +764,15 @@
             if(rf<1.1&&(x%3===0))rgb=(x%9===0)?[244,114,182]:[96,185,248];
             setP(x,y,rgb[0],rgb[1],rgb[2]);
           }
-        } else if (sc==='train') {
-          const seaY=Math.floor(H*.53), trY=Math.floor(H*.73), trX=Math.floor(((t*36)%(W+140))-120);
+        }else if(sc==='train'){
+          const seaY=Math.floor(H*.53),trY=Math.floor(H*.73),trX=Math.floor(((t*36)%(W+140))-120);
           for(let y=0;y<H;y++)for(let x=0;x<W;x++){
             let rgb=y<seaY?(sampleCloud(x/W,y/seaY,x,y,W,seaY,t,.008,false)||skyBandColor(y/seaY,x,y,DAY_BANDS)):y<trY?((Math.abs(x-W*.7)<W*.14&&hash2(x,y+Math.floor(t*5))>.72)?[255,248,210]:skyBandColor((y-seaY)/(trY-seaY),x,y,[[32,110,178],[46,138,202],[92,174,218]])):y<trY+3?[76,72,68]:skyBandColor((y-trY)/(H-trY),x,y,[[48,92,62],[34,68,48]]);
             if(y>=trY-12&&y<trY&&x>=trX&&x<trX+108){const rx=(x-trX)%36;rgb=rx>=33?[30,32,36]:(y===trY-12||y===trY-1)?[54,58,64]:(y>=trY-9&&y<=trY-6&&rx>=4&&rx<=29&&rx%6>=1&&rx%6<=4)?[56,128,184]:y===trY-4?[194,59,43]:[244,236,214];}
             const pX=Math.floor((x+t*48)%80);if(pX<2&&y>Math.floor(H*.14)&&y<trY+14)rgb=[38,34,32];if(y===Math.floor(H*.18)+Math.round(Math.sin((pX/80)*Math.PI)*6))rgb=[46,44,48];
             setP(x,y,rgb[0],rgb[1],rgb[2]);
           }
-        } else if (sc==='torus') {
+        }else if(sc==='torus'){
           for(let i=0;i<W*H*4;i+=4){px[i]=10;px[i+1]=12;px[i+2]=22;px[i+3]=255;}
           const zb=new Float32Array(W*H),A=t*.9,B=t*.45,scR=Math.min(W,H)*.54;
           for(let j=0;j<6.283;j+=.035)for(let i=0;i<6.283;i+=.016){
@@ -752,13 +784,13 @@
         ctx.putImageData(img,0,0);
       }
 
-      // Daijin & 3-Legged Chair inside Neofetch
+      // Daijin & 3-Legged Chair
       const daijinC=$('#daijin-canvas'), djX=daijinC.getContext('2d');
       const QUOTES=['"three legs are enough to stand on."','"the doors don\'t close themselves."','"clouds move slower when you stop watching the clock."','"some doors stay shut for a reason."','"sit down. the train isn\'t here yet."','"rain sounds better from the inside."','"keep the keystone warm."','"still awake? the sky doesn\'t care."'];
       let qIdx=0;
-      function drawDaijinAndChair(t) {
+      function drawDaijinAndChair(t){
         djX.clearRect(0,0,64,32);
-        const awake=Date.now()<state.daijinAwakeUntil, r=(x,y,w,h,c)=>{djX.fillStyle=c;djX.fillRect(x,y,w,h);};
+        const awake=Date.now()<state.daijinAwakeUntil,r=(x,y,w,h,c)=>{djX.fillStyle=c;djX.fillRect(x,y,w,h);};
         const ink='#241e19',wood='#e6a83e',wd='#9c641c',wl='#fad472';
         r(4,6,13,14,ink);r(5,7,2,12,wd);r(14,7,2,24,wd);r(5,7,11,3,wood);r(6,7,9,1,wl);r(5,12,11,3,wood);r(6,12,9,1,wl);
         djX.clearRect(7,10,7,2);djX.clearRect(7,15,7,4);r(3,19,15,4,ink);r(4,20,13,2,wood);r(4,20,11,1,wl);
@@ -775,7 +807,7 @@
       $('#daijin-perch').addEventListener('click',()=>{state.daijinAwakeUntil=Date.now()+3200;$('#daijin-quote').textContent=`${QUOTES[qIdx++%QUOTES.length]} — daijin`;audioEngine.playCatChime();});
 
       // Pomodoro, Clock, Sidebar
-      let pomoSec=25*60, pomoRunning=false, pomoBreak=false, pomoTimer=null;
+      let pomoSec=25*60,pomoRunning=false,pomoBreak=false,pomoTimer=null;
       function renderPomo(){$('#pomo-time').textContent=`${String(Math.floor(pomoSec/60)).padStart(2,'0')}:${String(pomoSec%60).padStart(2,'0')}`;$('#pomo-mode-lbl').textContent=pomoBreak?'break':'focus';$('#pomo-toggle-btn').classList.toggle('on',pomoRunning);}
       function togglePomo(){pomoRunning=!pomoRunning;if(pomoRunning)pomoTimer=setInterval(()=>{if(pomoSec>0){pomoSec--;renderPomo();}else{audioEngine.playDoorChime(false);pomoBreak=!pomoBreak;pomoSec=(pomoBreak?5:25)*60;toast(pomoBreak?'focus done':'break done');renderPomo();}},1000);else clearInterval(pomoTimer);renderPomo();}
       $('#pomo-toggle-btn').addEventListener('click',togglePomo);
@@ -789,10 +821,10 @@
       const updateVp=()=>{$('#vp-size').textContent=`${innerWidth}x${innerHeight}`;syncPixelSizes();};
       window.addEventListener('resize',()=>{updateVp();resizeViz();});
       $('#sidebar-filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();$$('.tree-item',$('#sidebar-tree')).forEach(i=>i.classList.toggle('hidden-by-filter',!i.textContent.toLowerCase().includes(q)));});
-      $$('.tree-item',$('#sidebar-tree')).forEach(i=>i.addEventListener('click',()=>{const [k,v]=i.dataset.action.split(':');if(k==='ws')setWorkspace(v);if(k==='theme')setTheme(v);if(k==='scene')setScene(v);}));
+      $$('.tree-item',$('#sidebar-tree')).forEach(i=>i.addEventListener('click',()=>{const[k,v]=i.dataset.action.split(':');if(k==='ws')setWorkspace(v);if(k==='theme')setTheme(v);if(k==='scene')setScene(v);}));
 
       // Neofetch & Terminal
-      function renderNeofetch() {
+      function renderNeofetch(){
         const s=Math.floor((Date.now()-state.startTime)/1000),p=state.profile;
         $('#term-title-host').textContent=p.host;$('#term-prompt-prefix').textContent=`${p.host}:~$`;
         const sw=['#2a74be','#f6eeda','#c23b2b','#f4b476','#22d3ee','#7a2048','#1b2229'];
@@ -807,10 +839,12 @@
       const pTerm=(t,c='')=>{const d=document.createElement('div');d.className=`term-line ${c}`;d.textContent=t;termOut.appendChild(d);termOut.scrollTop=termOut.scrollHeight;};
       function runCmd(raw){
         const line=raw.trim();if(!line)return;hist.unshift(line);hIdx=-1;pTerm(`${state.profile.host}:~$ ${line}`,'term-cmd');
-        const [cmd,...args]=line.split(/\s+/),rest=args.join(' ');
+        const[cmd,...args]=line.split(/\s+/),rest=args.join(' ');
         switch(cmd.toLowerCase()){
-          case 'help':pTerm('help | lock | unlock | peek | rain | pomo | theme <name> | scene <name> | go <ws> | play | pause | calc <expr> | clear','term-muted');break;
+          case 'help':pTerm('help | wx [city] | bat | lock | unlock | peek | rain | pomo | theme <name> | scene <name> | go <ws> | play | pause | calc <expr> | clear','term-muted');break;
           case 'clear':termOut.innerHTML='';break;
+          case 'wx':rest?(setWxCity(rest),pTerm(`fetching weather for ${rest}...`,'term-ok')):(fetchWeather(false),pTerm(lastWxSummary,'term-ok'));break;
+          case 'bat':pTerm(batRef?`battery: ${Math.round(batRef.level*100)}% (${batRef.charging?'charging':'discharging'})`:'battery api unsupported','term-ok');break;
           case 'lock':setDoorLocked(true);pTerm('door sealed (戸締まり).','term-ok');break;
           case 'unlock':case 'open':setDoorLocked(false);pTerm('door opened.','term-ok');break;
           case 'peek':togglePeek();break;
@@ -826,211 +860,85 @@
         }
       }
       $('#term-form').addEventListener('submit',e=>{e.preventDefault();runCmd(termIn.value);termIn.value='';});
-      termIn.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&hIdx<hist.length-1){e.preventDefault();termIn.value=hist[++hIdx];}else if(e.key==='ArrowDown'){e.preventDefault();termIn.value=hIdx>0?hist[--hIdx]:(hIdx=-1,'');}else if(e.key==='Tab'){e.preventDefault();const h=['help','lock','unlock','peek','rain','pomo','theme ','scene ','go ','play','pause','calc ','clear'].find(c=>c.startsWith(termIn.value.trim()));if(h)termIn.value=h;}});
+      termIn.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&hIdx<hist.length-1){e.preventDefault();termIn.value=hist[++hIdx];}else if(e.key==='ArrowDown'){e.preventDefault();termIn.value=hIdx>0?hist[--hIdx]:(hIdx=-1,'');}else if(e.key==='Tab'){e.preventDefault();const h=['help','wx ','bat','lock','unlock','peek','rain','pomo','theme ','scene ','go ','play','pause','calc ','clear'].find(c=>c.startsWith(termIn.value.trim()));if(h)termIn.value=h;}});
       $('#term-help-btn').addEventListener('click',()=>runCmd('help'));$('#term-clear-btn').addEventListener('click',()=>runCmd('clear'));
-      pTerm('suzume.sh — ready. secret diary + auto spotify embed active.','term-ok');
+      pTerm('suzume.sh — weather, battery, secret diary & pixel sky ready.','term-ok');
 
-      /* =====================================================================
-       * FIXED DAILY DIARY + ENCRYPTED PASSWORD PROTECTION
-       * =================================================================== */
-      const DIARY_TAGS=['clear','rain','dusk','locked'], K_DIARY='suzume.diary', K_AUTH='suzume.diaryAuth';
-      const strB = s => new TextEncoder().encode(s), bStr = b => new TextDecoder().decode(b);
-      function keyStream(pass, salt, len) {
-        const out=new Uint8Array(len), seed=pass+':'+salt; let h1=0x811c9dc5, h2=0x9e3779b9;
-        for(let i=0;i<seed.length;i++){h1=Math.imul(h1^seed.charCodeAt(i),0x01000193);h2=Math.imul(h2^(seed.charCodeAt(i)+i),0x85ebca6b);}
-        for(let i=0;i<len;i++){h1=Math.imul(h1^(i&255),0x01000193)^(h2>>>13);h2=Math.imul(h2^((i>>8)&255),0xc2b2ae35)^(h1>>>11);out[i]=(h1^h2)&255;}
-        return out;
-      }
-      function passDigest(pass, salt) {
-        const ks=keyStream(pass,salt,16); return Array.from(ks,v=>v.toString(16).padStart(2,'0')).join('');
-      }
-      function encText(txt, pass, salt) {
-        const b=strB('SUZUME_OK:'+txt), ks=keyStream(pass,salt,b.length);
-        for(let i=0;i<b.length;i++) b[i]^=ks[i];
-        let bin=''; for(let i=0;i<b.length;i++) bin+=String.fromCharCode(b[i]);
-        return btoa(bin);
-      }
-      function decText(b64, pass, salt) {
-        try {
-          const bin=atob(b64), b=new Uint8Array(bin.length);
-          for(let i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i);
-          const ks=keyStream(pass,salt,b.length); for(let i=0;i<b.length;i++) b[i]^=ks[i];
-          const s=bStr(b); return s.startsWith('SUZUME_OK:') ? s.slice(10) : null;
-        } catch { return null; }
-      }
+      // Encrypted Secret Daily Diary
+      const DIARY_TAGS=['clear','rain','dusk','locked'],K_DIARY='suzume.diary',K_AUTH='suzume.diaryAuth';
+      const strB=s=>new TextEncoder().encode(s),bStr=b=>new TextDecoder().decode(b);
+      function keyStream(pass,salt,len){const out=new Uint8Array(len),seed=pass+':'+salt;let h1=0x811c9dc5,h2=0x9e3779b9;for(let i=0;i<seed.length;i++){h1=Math.imul(h1^seed.charCodeAt(i),0x01000193);h2=Math.imul(h2^(seed.charCodeAt(i)+i),0x85ebca6b);}for(let i=0;i<len;i++){h1=Math.imul(h1^(i&255),0x01000193)^(h2>>>13);h2=Math.imul(h2^((i>>8)&255),0xc2b2ae35)^(h1>>>11);out[i]=(h1^h2)&255;}return out;}
+      const passDigest=(p,s)=>Array.from(keyStream(p,s,16),v=>v.toString(16).padStart(2,'0')).join('');
+      function encText(txt,p,s){const b=strB('SUZUME_OK:'+txt),ks=keyStream(p,s,b.length);for(let i=0;i<b.length;i++)b[i]^=ks[i];let bin='';for(let i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);return btoa(bin);}
+      function decText(b64,p,s){try{const bin=atob(b64),b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);const ks=keyStream(p,s,b.length);for(let i=0;i<b.length;i++)b[i]^=ks[i];const st=bStr(b);return st.startsWith('SUZUME_OK:')?st.slice(10):null;}catch{return null;}}
 
-      const mkDefaultDiary = () => ({ [TODAY]: { tag:'clear', body:`# ${TODAY} — tojime log\n\n- Click [set pass] to encrypt your secret diary.\n- [+ today] opens today; [+ new] creates another entry.` } });
-      let authMeta = null; try { authMeta = JSON.parse(localStorage.getItem(K_AUTH) || 'null'); } catch {}
-      let sessionPass = null, diaryLocked = !!(authMeta && authMeta.hash), diary = {}, activeDate = TODAY;
+      const mkDefaultDiary=()=>({[TODAY]:{tag:'clear',body:`# ${TODAY} — tojime log\n\n- Click [set pass] to encrypt your secret diary.\n- [+ today] opens today; [+ new] creates another entry.`}});
+      let authMeta=null;try{authMeta=JSON.parse(localStorage.getItem(K_AUTH)||'null');}catch{}
+      let sessionPass=null,diaryLocked=!!(authMeta&&authMeta.hash),diary={},activeDate=TODAY;
+      function loadPlainDiary(){try{const d=JSON.parse(localStorage.getItem(K_DIARY)||'null');if(d&&typeof d==='object'&&Object.keys(d).length)return d;}catch{}return mkDefaultDiary();}
+      if(!diaryLocked){diary=loadPlainDiary();activeDate=Object.keys(diary).sort().reverse()[0]||TODAY;}
 
-      function loadPlainDiary() {
-        try { const d=JSON.parse(localStorage.getItem(K_DIARY)||'null'); if(d&&typeof d==='object'&&Object.keys(d).length) return d; } catch {}
-        return mkDefaultDiary();
+      const nEl=$('#notes-editor'),nGut=$('#notes-gutter'),mnEl=$('#mini-notes-editor'),mnGut=$('#mini-notes-gutter');
+      function saveDiary(){if(diaryLocked)return;if(authMeta&&sessionPass)localStorage.setItem(K_DIARY,encText(JSON.stringify(diary),sessionPass,authMeta.salt));else localStorage.setItem(K_DIARY,JSON.stringify(diary));}
+      function renderDiaryLockUI(){
+        const has=!!(authMeta&&authMeta.hash);
+        $('#mini-lock-gate').classList.toggle('open',diaryLocked);$('#full-lock-gate').classList.toggle('open',diaryLocked);
+        $('#mini-editor-wrap').style.display=diaryLocked?'none':'grid';$('#full-editor-wrap').style.display=diaryLocked?'none':'grid';
+        $('#diary-list').style.display=diaryLocked?'none':'flex';
+        $('#mini-pass-btn').textContent=has?'[pass]':'[set pass]';$('#diary-pass-btn').textContent=has?'[pass]':'[set pass]';
+        $('#mini-lock-btn').style.display=(has&&!diaryLocked)?'inline-block':'none';$('#diary-lock-btn').style.display=(has&&!diaryLocked)?'inline-block':'none';
+        $('#pass-rm-btn').style.display=has?'inline-block':'none';
+        if(diaryLocked){$('#mini-diary-date').textContent='locked';$('#diary-active-title').textContent='locked';$('#notes-save-state').textContent='encrypted';}
       }
-      if (!diaryLocked) { diary = loadPlainDiary(); activeDate = Object.keys(diary).sort().reverse()[0] || TODAY; }
-
-      const nEl=$('#notes-editor'), nGut=$('#notes-gutter'), mnEl=$('#mini-notes-editor'), mnGut=$('#mini-notes-gutter');
-      function saveDiary() {
-        if (diaryLocked) return;
-        if (authMeta && sessionPass) localStorage.setItem(K_DIARY, encText(JSON.stringify(diary), sessionPass, authMeta.salt));
-        else localStorage.setItem(K_DIARY, JSON.stringify(diary));
+      function renderDiaryList(){
+        if(diaryLocked)return;const q=($('#diary-search').value||'').trim().toLowerCase(),list=$('#diary-list');list.innerHTML='';
+        Object.keys(diary).sort().reverse().forEach(dt=>{const it=diary[dt];if(q&&!dt.includes(q)&&!it.body.toLowerCase().includes(q)&&!it.tag.includes(q))return;const b=document.createElement('button');b.className=`diary-entry-btn ${dt===activeDate?'active':''}`;const pv=(it.body.split('\n').find(l=>l.trim()&&!l.startsWith('#'))||'(empty)').trim();b.innerHTML=`<div class="diary-entry-top"><span>${dt}</span><span>[${it.tag}]</span></div><div class="diary-entry-prev">${pv}</div>`;b.addEventListener('click',()=>openDiaryDate(dt));list.appendChild(b);});
       }
-
-      function renderDiaryLockUI() {
-        const hasPass = !!(authMeta && authMeta.hash);
-        $('#mini-lock-gate').classList.toggle('open', diaryLocked);
-        $('#full-lock-gate').classList.toggle('open', diaryLocked);
-        $('#mini-editor-wrap').style.display = diaryLocked ? 'none' : 'grid';
-        $('#full-editor-wrap').style.display = diaryLocked ? 'none' : 'grid';
-        $('#diary-list').style.display = diaryLocked ? 'none' : 'flex';
-        $('#mini-pass-btn').textContent = hasPass ? '[pass]' : '[set pass]';
-        $('#diary-pass-btn').textContent = hasPass ? '[pass]' : '[set pass]';
-        $('#mini-lock-btn').style.display = (hasPass && !diaryLocked) ? 'inline-block' : 'none';
-        $('#diary-lock-btn').style.display = (hasPass && !diaryLocked) ? 'inline-block' : 'none';
-        $('#pass-rm-btn').style.display = hasPass ? 'inline-block' : 'none';
-        if (diaryLocked) {
-          $('#mini-diary-date').textContent = 'locked';
-          $('#diary-active-title').textContent = 'locked';
-          $('#notes-save-state').textContent = 'encrypted';
-        }
+      function openDiaryDate(dt,focusEd=false){
+        if(diaryLocked)return;if(!diary[dt])diary[dt]={tag:'clear',body:`# ${dt}\n\n`};activeDate=dt;
+        $('#diary-active-title').textContent=dt;$('#mini-diary-date').textContent=dt===TODAY?'today':dt;$('#diary-tag-btn').textContent=`[sky: ${diary[dt].tag}]`;
+        nEl.value=diary[dt].body;mnEl.value=diary[dt].body;updateCursorGutter(nEl);renderDiaryList();if(focusEd)(state.ws==='notes'?nEl:mnEl).focus();
       }
-
-      function renderDiaryList() {
-        if (diaryLocked) return;
-        const q=($('#diary-search').value||'').trim().toLowerCase(), list=$('#diary-list'); list.innerHTML='';
-        Object.keys(diary).sort().reverse().forEach(dt => {
-          const it=diary[dt]; if(q&&!dt.includes(q)&&!it.body.toLowerCase().includes(q)&&!it.tag.includes(q)) return;
-          const b=document.createElement('button'); b.className=`diary-entry-btn ${dt===activeDate?'active':''}`;
-          const pv=(it.body.split('\n').find(l=>l.trim()&&!l.startsWith('#'))||'(empty)').trim();
-          b.innerHTML=`<div class="diary-entry-top"><span>${dt}</span><span>[${it.tag}]</span></div><div class="diary-entry-prev">${pv}</div>`;
-          b.addEventListener('click',()=>openDiaryDate(dt)); list.appendChild(b);
-        });
-      }
-
-      function openDiaryDate(dt, focusEd = false) {
-        if (diaryLocked) return;
-        if (!diary[dt]) diary[dt]={tag:'clear',body:`# ${dt}\n\n`};
-        activeDate=dt;
-        $('#diary-active-title').textContent=dt;
-        $('#mini-diary-date').textContent=dt===TODAY?'today':dt;
-        $('#diary-tag-btn').textContent=`[sky: ${diary[dt].tag}]`;
-        nEl.value=diary[dt].body; mnEl.value=diary[dt].body;
-        updateCursorGutter(nEl); renderDiaryList();
-        if (focusEd) (state.ws==='notes'?nEl:mnEl).focus();
-      }
-
-      function updateCursorGutter(src) {
-        const v=src.value, g=v.split('\n').map((_,i)=>i+1).join('<br>');
-        nGut.innerHTML=g; mnGut.innerHTML=g;
-        nGut.scrollTop=nEl.scrollTop; mnGut.scrollTop=mnEl.scrollTop;
-        const bf=v.slice(0,src.selectionStart||0).split('\n'), w=v.trim()?v.trim().split(/\s+/).length:0;
-        $('#notes-cursor-info').textContent=`Ln ${bf.length}, Col ${bf[bf.length-1].length+1} • ${v.split('\n').length} lines • ${w} words`;
-      }
-
-      function onEditorInput(src) {
-        if (diaryLocked) return;
-        const v=src.value;
-        if (src!==nEl) nEl.value=v; if (src!==mnEl) mnEl.value=v;
-        diary[activeDate].body=v; saveDiary();
-        $('#notes-save-state').textContent=authMeta?'encrypted & saved':'saved';
-        updateCursorGutter(src); renderDiaryList();
-      }
-
-      nEl.addEventListener('input',()=>onEditorInput(nEl)); mnEl.addEventListener('input',()=>onEditorInput(mnEl));
-      nEl.addEventListener('scroll',()=>nGut.scrollTop=nEl.scrollTop); mnEl.addEventListener('scroll',()=>mnGut.scrollTop=mnEl.scrollTop);
-      nEl.addEventListener('click',()=>updateCursorGutter(nEl)); nEl.addEventListener('keyup',()=>updateCursorGutter(nEl));
+      function updateCursorGutter(src){const v=src.value,g=v.split('\n').map((_,i)=>i+1).join('<br>');nGut.innerHTML=g;mnGut.innerHTML=g;nGut.scrollTop=nEl.scrollTop;mnGut.scrollTop=mnEl.scrollTop;const bf=v.slice(0,src.selectionStart||0).split('\n'),w=v.trim()?v.trim().split(/\s+/).length:0;$('#notes-cursor-info').textContent=`Ln ${bf.length}, Col ${bf[bf.length-1].length+1} • ${v.split('\n').length} lines • ${w} words`;}
+      function onEditorInput(src){if(diaryLocked)return;const v=src.value;if(src!==nEl)nEl.value=v;if(src!==mnEl)mnEl.value=v;diary[activeDate].body=v;saveDiary();$('#notes-save-state').textContent=authMeta?'encrypted & saved':'saved';updateCursorGutter(src);renderDiaryList();}
+      nEl.addEventListener('input',()=>onEditorInput(nEl));mnEl.addEventListener('input',()=>onEditorInput(mnEl));
+      nEl.addEventListener('scroll',()=>nGut.scrollTop=nEl.scrollTop);mnEl.addEventListener('scroll',()=>mnGut.scrollTop=mnEl.scrollTop);
+      nEl.addEventListener('click',()=>updateCursorGutter(nEl));nEl.addEventListener('keyup',()=>updateCursorGutter(nEl));
       $('#diary-search').addEventListener('input',renderDiaryList);
-
-      $('#diary-today-btn').addEventListener('click',()=>{
-        if(diaryLocked) return toast('unlock diary first');
-        $('#diary-search').value='';
-        openDiaryDate(TODAY,true); saveDiary(); toast(`today (${TODAY})`);
-      });
-      $('#diary-new-btn').addEventListener('click',()=>{
-        if(diaryLocked) return toast('unlock diary first');
-        $('#diary-search').value='';
-        let key=TODAY, n=2; while(diary[key]) key=`${TODAY}_${n++}`;
-        diary[key]={tag:'clear',body:`# ${key}\n\n`};
-        openDiaryDate(key,true); saveDiary(); toast(`created ${key}`);
-      });
+      $('#diary-today-btn').addEventListener('click',()=>{if(diaryLocked)return toast('unlock diary first');$('#diary-search').value='';openDiaryDate(TODAY,true);saveDiary();toast(`today (${TODAY})`);});
+      $('#diary-new-btn').addEventListener('click',()=>{if(diaryLocked)return toast('unlock diary first');$('#diary-search').value='';let k=TODAY,n=2;while(diary[k])k=`${TODAY}_${n++}`;diary[k]={tag:'clear',body:`# ${k}\n\n`};openDiaryDate(k,true);saveDiary();toast(`created ${k}`);});
       $('#diary-tag-btn').addEventListener('click',()=>{if(diaryLocked)return;diary[activeDate].tag=DIARY_TAGS[(DIARY_TAGS.indexOf(diary[activeDate].tag)+1)%DIARY_TAGS.length];saveDiary();openDiaryDate(activeDate);});
       $('#diary-del-btn').addEventListener('click',()=>{if(diaryLocked)return;if(Object.keys(diary).length<=1){diary[activeDate].body='';nEl.value='';mnEl.value='';saveDiary();updateCursorGutter(nEl);renderDiaryList();return;}if(!confirm(`Delete ${activeDate}?`))return;delete diary[activeDate];saveDiary();openDiaryDate(Object.keys(diary).sort().reverse()[0]);toast('deleted');});
       $('#mini-notes-copy').addEventListener('click',()=>diaryLocked?toast('locked'):copyText(nEl.value,'copied'));
       $('#notes-copy-btn').addEventListener('click',()=>diaryLocked?toast('locked'):copyText(nEl.value,'copied'));
       $('#notes-export-btn').addEventListener('click',()=>{if(diaryLocked)return toast('locked');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([nEl.value],{type:'text/markdown'}));a.download=`${activeDate}.md`;a.click();});
 
-      function tryUnlock(pass, msgEl) {
-        if (!authMeta) return;
-        if (passDigest(pass, authMeta.salt) !== authMeta.hash) { msgEl.textContent='wrong passcode'; return; }
-        const raw = localStorage.getItem(K_DIARY);
-        if (raw && !raw.trim().startsWith('{')) {
-          const dec = decText(raw, pass, authMeta.salt);
-          if (!dec) { msgEl.textContent='decrypt error'; return; }
-          diary = JSON.parse(dec);
-        } else diary = loadPlainDiary();
-        sessionPass = pass; diaryLocked = false; msgEl.textContent='';
-        activeDate = Object.keys(diary).sort().reverse()[0] || TODAY;
-        renderDiaryLockUI(); openDiaryDate(activeDate); toast('diary unlocked');
+      function tryUnlock(pass,msgEl){
+        if(!authMeta)return;if(passDigest(pass,authMeta.salt)!==authMeta.hash){msgEl.textContent='wrong passcode';return;}
+        const raw=localStorage.getItem(K_DIARY);
+        if(raw&&!raw.trim().startsWith('{')){const dec=decText(raw,pass,authMeta.salt);if(!dec){msgEl.textContent='decrypt error';return;}diary=JSON.parse(dec);}else diary=loadPlainDiary();
+        sessionPass=pass;diaryLocked=false;msgEl.textContent='';activeDate=Object.keys(diary).sort().reverse()[0]||TODAY;
+        renderDiaryLockUI();openDiaryDate(activeDate);toast('diary unlocked');
       }
-      function lockDiaryNow() {
-        if (!authMeta) return;
-        saveDiary(); sessionPass=null; diaryLocked=true; diary={}; nEl.value=''; mnEl.value='';
-        $('#pass-bar').classList.remove('open');
-        renderDiaryLockUI(); toast('diary locked');
-      }
-
+      function lockDiaryNow(){if(!authMeta)return;saveDiary();sessionPass=null;diaryLocked=true;diary={};nEl.value='';mnEl.value='';$('#pass-bar').classList.remove('open');renderDiaryLockUI();toast('diary locked');}
       $('#mini-unlock-form').addEventListener('submit',e=>{e.preventDefault();tryUnlock($('#mini-unlock-in').value,$('#mini-lock-msg'));$('#mini-unlock-in').value='';});
       $('#full-unlock-form').addEventListener('submit',e=>{e.preventDefault();tryUnlock($('#full-unlock-in').value,$('#full-lock-msg'));$('#full-unlock-in').value='';});
-      $('#mini-lock-btn').addEventListener('click',lockDiaryNow);
-      $('#diary-lock-btn').addEventListener('click',lockDiaryNow);
-
-      const openPassBar = () => {
-        if (diaryLocked) return toast('unlock diary first');
-        setWorkspace('notes');
-        $('#pass-bar').classList.add('open');
-        $('#pass-in-1').value=''; $('#pass-in-2').value='';
-        $('#pass-in-1').focus();
-      };
-      $('#mini-pass-btn').addEventListener('click',openPassBar);
-      $('#diary-pass-btn').addEventListener('click',openPassBar);
+      $('#mini-lock-btn').addEventListener('click',lockDiaryNow);$('#diary-lock-btn').addEventListener('click',lockDiaryNow);
+      const openPassBar=()=>{if(diaryLocked)return toast('unlock diary first');setWorkspace('notes');$('#pass-bar').classList.add('open');$('#pass-in-1').value='';$('#pass-in-2').value='';$('#pass-in-1').focus();};
+      $('#mini-pass-btn').addEventListener('click',openPassBar);$('#diary-pass-btn').addEventListener('click',openPassBar);
       $('#pass-cancel-btn').addEventListener('click',()=>$('#pass-bar').classList.remove('open'));
-      $('#pass-bar').addEventListener('submit',e=>{
-        e.preventDefault();
-        const p1=$('#pass-in-1').value, p2=$('#pass-in-2').value;
-        if (!p1) return toast('enter a passcode');
-        if (p1 !== p2) return toast('passcodes do not match');
-        const salt = Math.random().toString(36).slice(2,10);
-        authMeta = { salt, hash: passDigest(p1, salt) };
-        sessionPass = p1;
-        localStorage.setItem(K_AUTH, JSON.stringify(authMeta));
-        saveDiary();
-        $('#pass-bar').classList.remove('open');
-        renderDiaryLockUI();
-        toast('diary encrypted & protected');
-      });
-      $('#pass-rm-btn').addEventListener('click',()=>{
-        if (diaryLocked) return;
-        authMeta=null; sessionPass=null;
-        localStorage.removeItem(K_AUTH);
-        saveDiary();
-        $('#pass-bar').classList.remove('open');
-        renderDiaryLockUI();
-        toast('password removed');
-      });
-
-      renderDiaryLockUI();
-      if (!diaryLocked) openDiaryDate(activeDate);
+      $('#pass-bar').addEventListener('submit',e=>{e.preventDefault();const p1=$('#pass-in-1').value,p2=$('#pass-in-2').value;if(!p1)return toast('enter a passcode');if(p1!==p2)return toast('passcodes do not match');const salt=Math.random().toString(36).slice(2,10);authMeta={salt,hash:passDigest(p1,salt)};sessionPass=p1;localStorage.setItem(K_AUTH,JSON.stringify(authMeta));saveDiary();$('#pass-bar').classList.remove('open');renderDiaryLockUI();toast('diary encrypted & protected');});
+      $('#pass-rm-btn').addEventListener('click',()=>{if(diaryLocked)return;authMeta=null;sessionPass=null;localStorage.removeItem(K_AUTH);saveDiary();$('#pass-bar').classList.remove('open');renderDiaryLockUI();toast('password removed');});
+      renderDiaryLockUI();if(!diaryLocked)openDiaryDate(activeDate);
 
       // Audio Synth + Rain + Cava
-      const TRACKS = [
-        { title:'SUZUME', artist:'Dm • 78 bpm • OST synth arrangement', tempo:78, suzumeSeq:true,
-          lead:[440,349.23,392,440,587.33,440,392,349.23,349.23,293.66,349.23,392,440,392,349.23,329.63,440,523.25,587.33,523.25,440,392,349.23,392,329.63,392,440,392,329.63,293.66,277.18,329.63],
-          chords:[[73.42,146.83,220,349.23],[58.27,116.54,174.61,293.66],[87.31,174.61,261.63,440],[65.41,130.81,196,329.63]] },
-        { title:'02. sky doorway', artist:'web synth • pentatonic • 84 bpm', tempo:84, notes:[293.66,329.63,392,440,587.33], type:'triangle' },
-        { title:'03. ever-after — tokoyo', artist:'web synth • twilight pad • 70 bpm', tempo:70, notes:[220,261.63,329.63,440,523.25], type:'sine' }
+      const TRACKS=[
+        {title:'SUZUME',artist:'Dm • 78 bpm • OST synth arrangement',tempo:78,suzumeSeq:true,lead:[440,349.23,392,440,587.33,440,392,349.23,349.23,293.66,349.23,392,440,392,349.23,329.63,440,523.25,587.33,523.25,440,392,349.23,392,329.63,392,440,392,329.63,293.66,277.18,329.63],chords:[[73.42,146.83,220,349.23],[58.27,116.54,174.61,293.66],[87.31,174.61,261.63,440],[65.41,130.81,196,329.63]]},
+        {title:'02. sky doorway',artist:'web synth • pentatonic • 84 bpm',tempo:84,notes:[293.66,329.63,392,440,587.33],type:'triangle'},
+        {title:'03. ever-after — tokoyo',artist:'web synth • twilight pad • 70 bpm',tempo:70,notes:[220,261.63,329.63,440,523.25],type:'sine'}
       ];
-      const audioEngine = (() => {
-        let ctx=null, gain=null, echo=null, analyser=null, timer=null, step=0, playing=false, muted=false, vol=.65, idx=0, viz='bars', url=null, name='', el=null, src=null, rainOn=false, rainGain=null, rainSrc=null;
+      const audioEngine=(()=>{
+        let ctx=null,gain=null,echo=null,analyser=null,timer=null,step=0,playing=false,muted=false,vol=.65,idx=0,viz='bars',url=null,name='',el=null,src=null,rainOn=false,rainGain=null,rainSrc=null;
         const ensure=()=>{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=muted?0:vol;analyser=ctx.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.82;const dly=ctx.createDelay(1),fb=ctx.createGain(),lp=ctx.createBiquadFilter();dly.delayTime.value=.38;fb.gain.value=.28;lp.type='lowpass';lp.frequency.value=1700;echo=ctx.createGain();echo.gain.value=.32;echo.connect(dly);dly.connect(lp);lp.connect(fb);fb.connect(dly);lp.connect(gain);gain.connect(analyser);analyser.connect(ctx.destination);}if(ctx.state==='suspended')ctx.resume();};
         const tone=(f,t,dur,amp,lp,rev,now=ctx.currentTime)=>{const o=ctx.createOscillator(),fl=ctx.createBiquadFilter(),g=ctx.createGain();o.type=t;o.frequency.setValueAtTime(f,now);fl.type='lowpass';fl.frequency.setValueAtTime(lp,now);g.gain.setValueAtTime(.001,now);g.gain.exponentialRampToValueAtTime(amp,now+.035);g.gain.exponentialRampToValueAtTime(.001,now+dur);o.connect(fl);fl.connect(g);g.connect(gain);if(rev)g.connect(echo);o.start(now);o.stop(now+dur+.04);};
         const tick=()=>{if(!ctx||!playing||url)return;const tr=TRACKS[idx],now=ctx.currentTime;if(tr.suzumeSeq){const s=step%32,f=tr.lead[s];tone(f,'sine',.78,.16,1500,true,now);tone(f*2,'triangle',.32,.03,2200,true,now);if(s%8===0)tr.chords[Math.floor(s/8)].forEach((cf,ci)=>tone(cf,ci===0?'sine':'triangle',2.4,ci===0?.2:.045,720,false,now));if(s%4===0)tone(tr.chords[Math.floor(s/8)][0],'sine',.45,.14,320,false,now);}else{const pat=[0,2,4,2,1,3,4,1];tone(tr.notes[pat[step%pat.length]],tr.type,.65,.16,1650,true,now);if(step%4===0)tone(tr.notes[0]/2,'sine',.55,.22,420,false,now);}step++;};
@@ -1073,7 +981,7 @@
       av.addEventListener('dragleave',()=>av.classList.remove('drop-over'));
       av.addEventListener('drop',e=>{e.preventDefault();av.classList.remove('drop-over');const f=e.dataTransfer?.files?.[0];if(f&&f.type.startsWith('audio/'))audioEngine.loadLocalFile(f);});
 
-      const vizC=$('#viz-canvas'), vizX=vizC.getContext('2d'), fBuf=new Uint8Array(128);
+      const vizC=$('#viz-canvas'),vizX=vizC.getContext('2d'),fBuf=new Uint8Array(128);
       function resizeViz(){const r=vizC.parentElement.getBoundingClientRect();if(r.width>=10){vizC.width=Math.floor(r.width*devicePixelRatio);vizC.height=Math.floor(r.height*devicePixelRatio);}}
       function drawViz(t){
         if(state.ws==='audio'){
@@ -1104,6 +1012,8 @@
       // Command Palette & Shortcuts
       const pBack=$('#palette-backdrop'),pIn=$('#palette-input'),pList=$('#palette-list');let pIdx=0;
       const ACTIONS=[
+        {l:'weather: refresh & toggle auto-sky',t:'wx',r:()=>$('#wx-btn').click()},
+        {l:'battery: check power status',t:'bat',r:()=>$('#bat-btn').click()},
         {l:'door: toggle lock / open (戸締まり)',t:'key',r:()=>setDoorLocked(!state.doorLocked)},
         {l:'diary: lock secret diary',t:'pass',r:()=>authMeta?lockDiaryNow():openPassBar()},
         {l:'sky: toggle peek mode',t:'h',r:()=>togglePeek()},
@@ -1144,8 +1054,8 @@
         else if(e.key===' '&&state.ws==='audio'){e.preventDefault();audioEngine.toggle();}
       });
 
-      applySpotify(state.spUrl); setDoorLocked(state.doorLocked,true); setTheme(state.theme); setScene(state.scene); setWorkspace(state.ws);
-      syncPixelSizes(); renderPixelTo(bgC,'doorway',state.theme==='tokoyo',0,true); drawDaijinAndChair(0);
+      applySpotify(state.spUrl);setDoorLocked(state.doorLocked,true);setTheme(state.theme);setScene(state.scene);setWorkspace(state.ws);
+      syncPixelSizes();renderPixelTo(bgC,'doorway',state.theme==='tokoyo',0,true);drawDaijinAndChair(0);
     })();
   </script>
 </body>
